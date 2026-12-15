@@ -1,17 +1,73 @@
+import { useLocation } from "@solidjs/router";
+import { createEffect, createSignal, onCleanup, onMount } from "solid-js";
 import BackToTop from "~/components/BackToTop";
-import ThemeToggle from "~/components/ThemeToggle";
+import { siteContent } from "~/content/site-content";
 
 export default function Footer() {
+  let footerEl!: HTMLElement;
+  const location = useLocation();
+  const [nearBottom, setNearBottom] = createSignal(false);
+
+  onMount(() => {
+    let rafId = 0;
+
+    createEffect(() => {
+      if (footerEl) footerEl.inert = !nearBottom();
+    });
+
+    const checkProximity = () => {
+      rafId = 0;
+      const scrollHeight = document.documentElement.scrollHeight;
+      const distanceFromBottom = scrollHeight - (window.scrollY + window.innerHeight);
+      setNearBottom(distanceFromBottom <= 160);
+    };
+
+    const scheduleCheck = () => {
+      if (!rafId) rafId = requestAnimationFrame(checkProximity);
+    };
+
+    window.addEventListener("scroll", scheduleCheck, { passive: true });
+    window.addEventListener("resize", scheduleCheck, { passive: true });
+
+    let resizeObserver: ResizeObserver | undefined;
+    if (typeof ResizeObserver !== "undefined") {
+      resizeObserver = new ResizeObserver(scheduleCheck);
+      resizeObserver.observe(document.body);
+    }
+
+    createEffect(() => {
+      location.pathname;
+      scheduleCheck();
+    });
+
+    checkProximity();
+
+    onCleanup(() => {
+      cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", scheduleCheck);
+      window.removeEventListener("resize", scheduleCheck);
+      resizeObserver?.disconnect();
+    });
+  });
+
   return (
-    <footer class="w-full border-t border-t-black/10 bg-white px-4 py-4 text-xs text-black/65 sm:px-6 sm:py-6 dark:border-t-white/10 dark:bg-black dark:text-white/65">
-      <div class="mx-auto grid w-full max-w-7xl grid-cols-[auto_auto_1fr] items-center gap-x-3">
-        <span class="justify-self-start text-xl">
-          <ThemeToggle />
+    <footer
+      ref={footerEl}
+      aria-hidden={!nearBottom()}
+      class={`fixed inset-x-0 bottom-0 z-40 w-full border-t border-black/15 bg-white text-black transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] dark:border-white/15 dark:bg-black dark:text-white ${
+        nearBottom()
+          ? "pointer-events-auto translate-y-0"
+          : "pointer-events-none translate-y-full"
+      }`}
+    >
+      <div class="mx-auto flex w-full max-w-7xl items-center justify-between gap-3 px-6 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] text-black/75 dark:text-white/75 sm:py-3.5">
+        <span class="inline-flex min-h-11 items-center whitespace-nowrap text-xs tracking-wider text-black/65 dark:text-white/65">
+          © 2026 {siteContent.name}
         </span>
-        <div class="justify-self-start">
+
+        <div class="flex shrink-0 justify-end">
           <BackToTop />
         </div>
-        <div class="whitespace-nowrap text-right leading-relaxed">Copyright 2026 Mike Angelo</div>
       </div>
     </footer>
   );

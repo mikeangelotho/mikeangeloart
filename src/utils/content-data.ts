@@ -70,6 +70,33 @@ function dimensions(object: RecordValue, path: string) {
   }
 }
 
+function link(value: unknown, path: string) {
+  const item = record(value, path, ["label", "href"]);
+  string(item.label, `${path}.label`);
+  url(item.href, `${path}.href`);
+}
+
+function architecture(value: unknown, path: string) {
+  const item = record(value, path, ["title", "steps"], ["decisions"]);
+  string(item.title, `${path}.title`);
+  const steps = array(item.steps, `${path}.steps`);
+  if (!steps.length) invalid(`${path}.steps`, "must contain at least one step");
+  steps.forEach((entry, index) => {
+    const stepPath = `${path}.steps[${index}]`;
+    const step = record(entry, stepPath, ["label", "detail"]);
+    strings(step, ["label", "detail"], stepPath);
+  });
+  if ("decisions" in item) textArray(item.decisions, `${path}.decisions`);
+}
+
+function demoVideo(value: unknown, path: string) {
+  const item = record(value, path, ["src", "alt"], ["poster", "caption", "width", "height"]);
+  url(item.src, `${path}.src`);
+  strings(item, ["alt", "caption"], path);
+  if (item.poster !== undefined) url(item.poster, `${path}.poster`);
+  dimensions(item, path);
+}
+
 function media(value: unknown, path: string, imageOnly = false): RecordValue {
   const item = record(value, path, ["id", "type", "src", "alt"], ["width", "height", "poster", "title", "caption", "client", "showOnHomepage"]);
   identifier(item.id, `${path}.id`);
@@ -104,7 +131,12 @@ function datedEntry(item: RecordValue, path: string) {
 }
 
 function caseStudy(value: unknown, path: string) {
-  const item = record(value, path, ["id", "slug", "title", "tags", "publishedAt", "updatedAt", "visibility", "client", "cover", "objective", "intro", "contribution", "results", "featuredMediaIds", "sections", "videos"], ["hero"]);
+  const item = record(
+    value,
+    path,
+    ["id", "slug", "title", "tags", "publishedAt", "updatedAt", "visibility", "client", "cover", "objective", "intro", "contribution", "results", "featuredMediaIds", "sections", "videos"],
+    ["hero", "architecture", "liveUrl"],
+  );
   datedEntry(item, path);
   strings(item, ["title", "objective"], path);
   textArray(item.intro, `${path}.intro`, true);
@@ -113,6 +145,8 @@ function caseStudy(value: unknown, path: string) {
   media(client.logo, `${path}.client.logo`, true);
   media(item.cover, `${path}.cover`, true);
   if (item.hero !== undefined) media(item.hero, `${path}.hero`);
+  if (item.architecture !== undefined) architecture(item.architecture, `${path}.architecture`);
+  if (item.liveUrl !== undefined) link(item.liveUrl, `${path}.liveUrl`);
   const contribution = record(item.contribution, `${path}.contribution`, ["role", "summary", "responsibilities", "collaborators", "deliverables"], ["duration", "tools"]);
   strings(contribution, ["role", "summary", "duration"], `${path}.contribution`);
   for (const field of ["responsibilities", "collaborators", "deliverables", "tools"]) {
@@ -158,10 +192,20 @@ function caseStudy(value: unknown, path: string) {
 }
 
 function personalProject(value: unknown, path: string) {
-  const item = record(value, path, ["id", "title", "category", "summary", "visibility", "screenshots"], ["status", "link", "presentation", "showScreenshotPlaceholders"]);
+  const item = record(
+    value,
+    path,
+    ["id", "title", "category", "summary", "visibility", "screenshots"],
+    ["status", "stack", "highlights", "architecture", "demoVideo", "link", "presentation", "showScreenshotPlaceholders"],
+  );
   identifier(item.id, `${path}.id`);
   visibility(item.visibility, `${path}.visibility`);
   strings(item, ["title", "category", "summary", "status"], path);
+  for (const field of ["stack", "highlights"]) {
+    if (field in item) textArray(item[field], `${path}.${field}`);
+  }
+  if (item.architecture !== undefined) architecture(item.architecture, `${path}.architecture`);
+  if (item.demoVideo !== undefined) demoVideo(item.demoVideo, `${path}.demoVideo`);
   if (item.presentation !== undefined && !["featured", "compact"].includes(item.presentation as string)) invalid(`${path}.presentation`, "must be featured or compact");
   if (item.showScreenshotPlaceholders !== undefined && typeof item.showScreenshotPlaceholders !== "boolean") invalid(`${path}.showScreenshotPlaceholders`, "must be a boolean");
   unique(item.screenshots, `${path}.screenshots`, "id").forEach((entry, index) => {
@@ -173,11 +217,7 @@ function personalProject(value: unknown, path: string) {
     if (entry.src !== undefined) url(entry.src, `${entryPath}.src`);
     dimensions(entry, entryPath);
   });
-  if (item.link !== undefined) {
-    const link = record(item.link, `${path}.link`, ["label", "href"]);
-    string(link.label, `${path}.link.label`);
-    url(link.href, `${path}.link.href`);
-  }
+  if (item.link !== undefined) link(item.link, `${path}.link`);
 }
 
 function creativePiece(value: unknown, path: string) {

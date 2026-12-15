@@ -1,4 +1,4 @@
-import type { ProjectResult } from "./content/content-model";
+import type { ArchitectureStep, ProjectResult, SystemArchitecture } from "./content/content-model";
 
 interface Collection {
   id: string;
@@ -27,6 +27,8 @@ interface PortfolioCollection extends Collection {
   projectKeypoints: PortfolioKeypoint[];
   projectVideos: Media[];
   caseStudy?: CaseStudyProfile;
+  architecture?: SystemArchitecture;
+  liveUrl?: { label: string; href: string };
 }
 
 interface CaseStudyProfile {
@@ -67,9 +69,11 @@ interface Media {
 }
 
 export type {
+  ArchitectureStep,
   Collection,
   PortfolioCollection,
   PortfolioKeypoint,
   CaseStudyProfile,
   Media,
+  SystemArchitecture,
 };

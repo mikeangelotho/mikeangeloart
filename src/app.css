@@ -25,6 +25,16 @@
 @theme {
   --font-heading: "VT323", Arial, sans-serif;
   --font-sans: "Handjet", Arial, sans-serif;
+  /* Optical compensation for Handjet's smaller x-height and narrower glyph width.
+   * Unified 1.25rem (20px) baseline shared by logo type, navlinks, buttons, and body copy. */
+  --text-xs: 1.0625rem;
+  --text-xs--line-height: 1.45;
+  --text-sm: 1.25rem;
+  --text-sm--line-height: 1.5;
+  --text-base: 1.25rem;
+  --text-base--line-height: 1.5;
+  --text-lg: 1.4375rem;
+  --text-lg--line-height: 1.45;
 }
 
 /* Square corners are a site-wide rule, including lazy-loaded video controls. */
@@ -35,11 +45,24 @@
 }
 
 @layer base {
+  :root {
+    /* Dedicated global bottom clearance for the floating footer (~62px pill + inset + breathing room). */
+    --footer-space: 6.5rem;
+  }
+
+  @media (min-width: 640px) {
+    :root {
+      --footer-space: 7rem;
+    }
+  }
+
   body {
     color: #000;
     font-family: var(--font-sans);
+    font-size: 1.25rem;
     font-weight: 400;
-    line-height: 1.6;
+    font-variation-settings: "ELGR" 2, "ELSH" 2;
+    line-height: 1.55;
   }
 
   .dark body {
@@ -54,78 +77,128 @@
   h6 {
     font-family: var(--font-heading);
     font-weight: 700;
-    line-height: 1.15;
-    letter-spacing: -0.03em;
+    line-height: 1.12;
+    letter-spacing: -0.02em;
   }
 }
 
-/* Compact editorial type leaves the image and video galleries in the foreground. */
+/* Editorial type scale anchored to the 1.25rem (20px) body/UI/logo baseline. */
 @utility type-display {
   font-family: var(--font-heading);
   font-weight: 700;
-  font-size: clamp(1.75rem, 1.25rem + 2vw, 2.75rem);
-  line-height: 1.1;
-  letter-spacing: -0.04em;
+  font-size: clamp(2.25rem, 1.45rem + 2.5vw, 3.625rem);
+  line-height: 1.04;
+  letter-spacing: -0.02em;
   text-wrap: balance;
 }
 
 @utility type-title {
   font-family: var(--font-heading);
   font-weight: 700;
-  font-size: clamp(2rem, 1.25rem + 1vw, 2.5rem);
-  line-height: 1.15;
-  letter-spacing: -0.035em;
+  font-size: clamp(2rem, 1.55rem + 1.45vw, 2.875rem);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
   text-wrap: balance;
 }
 
 @utility type-heading {
   font-family: var(--font-heading);
   font-weight: 700;
-  font-size: clamp(2rem, 1.125rem + 0.5vw, 2.5rem);
-  line-height: 1.2;
-  letter-spacing: -0.025em;
+  font-size: clamp(1.75rem, 1.45rem + 1.05vw, 2.375rem);
+  line-height: 1.12;
+  letter-spacing: -0.015em;
   text-wrap: balance;
 }
 
 @utility type-card-title {
   font-family: var(--font-heading);
   font-weight: 700;
-  font-size: clamp(1.25rem, 1rem + 0.75vw, 1.625rem);
-  line-height: 1.2;
-  letter-spacing: -0.025em;
+  font-size: clamp(1.5rem, 1.3rem + 0.65vw, 1.875rem);
+  line-height: 1.16;
+  letter-spacing: -0.015em;
   text-wrap: balance;
-}
-
-@utility type-body {
-  font-family: var(--font-sans);
-  font-weight: 400;
-  font-size: 1.5rem;
-  line-height: 1.5;
 }
 
 @utility type-intro {
   font-family: var(--font-sans);
   font-weight: 400;
-  font-size: clamp(1.5rem, 0.95rem + 0.25vw, 1.75rem);
-  line-height: 1.3;
+  font-size: 1.25rem;
+  line-height: 1.45;
+  letter-spacing: 0.01em;
+}
+
+@utility type-body {
+  font-family: var(--font-sans);
+  font-weight: 450;
+  font-variation-settings: "ELGR" 2, "ELSH" 2;
+  font-size: 1.25rem;
+  line-height: 1.55;
+  letter-spacing: 0.02em;
 }
 
 @utility type-label {
   font-family: var(--font-sans);
   font-weight: 500;
-  font-size: 0.75rem;
-  line-height: 1.4;
-  letter-spacing: 0.12em;
+  font-size: 1.125rem;
+  line-height: 1.35;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
 }
 
 @utility type-section-label {
   font-family: var(--font-heading);
   font-weight: 700;
-  font-size: 0.75rem;
-  line-height: 1.4;
-  letter-spacing: 0.12em;
+  font-size: 1.125rem;
+  line-height: 1.35;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
+}
+
+/* Visually hidden until keyboard focus; sits above the fixed navbar. */
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 200;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: 0.75rem 1.25rem;
+  overflow: visible;
+  clip-path: none;
+  white-space: normal;
+  background-color: #000;
+  color: #fff;
+  border: 1px solid #fff;
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.dark .skip-link:focus,
+.dark .skip-link:focus-visible {
+  background-color: #fff;
+  color: #000;
+  border-color: #000;
+}
+
+.has-global-footer {
+  padding-bottom: var(--footer-space);
 }
 
 .home-intro-height {
@@ -134,10 +207,1333 @@
   height: 100dvh;
 }
 
+/* Camera rack-focus lens blur + contour glow on the 3D fractal hologram logo
+ * (synchronized dynamically with 3D particle dispersion inside SceneManager) */
+.hero-3d-lens {
+  filter: blur(0px) drop-shadow(0 0 8px rgba(255, 255, 255, 0.68)) drop-shadow(0 0 20px rgba(210, 210, 210, 0.36));
+  opacity: 0.34;
+  will-change: filter, opacity;
+}
+
+/* Subtle upward holographic projection ray anchored to the bottom of the hero,
+ * widening gently and fading out into the 3D hologram.
+ * Uses luminous light tones + screen blending in BOTH light and dark mode so it always
+ * projects light upward rather than inverting into a shadow in light mode. */
+.hero-holo-beam {
+  --beam-outer-start: rgba(255, 255, 255, 0.34);
+  --beam-outer-mid: rgba(255, 255, 255, 0.16);
+  --beam-core-start: rgba(255, 255, 255, 0.44);
+  --beam-core-mid: rgba(255, 255, 255, 0.18);
+  --beam-grain: rgba(255, 255, 255, 0.36);
+  --beam-emitter: rgba(255, 255, 255, 0.52);
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: min(40rem, 90vw);
+  height: 66%;
+  transform: translateX(-50%);
+  mix-blend-mode: screen;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.dark .hero-holo-beam {
+  --beam-outer-start: rgba(230, 230, 230, 0.14);
+  --beam-outer-mid: rgba(185, 185, 185, 0.065);
+  --beam-core-start: rgba(255, 255, 255, 0.145);
+  --beam-core-mid: rgba(215, 215, 215, 0.055);
+  --beam-grain: rgba(240, 240, 240, 0.15);
+  --beam-emitter: rgba(235, 235, 235, 0.22);
+}
+
+.hero-holo-beam__cone,
+.hero-holo-beam__core,
+.hero-holo-beam__grain {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+
+/* Soft outer volumetric cone widening seamlessly from the bottom emitter up to the 3D model */
+.hero-holo-beam__cone {
+  background: conic-gradient(
+    from 316deg at 50% 108%,
+    transparent 0deg,
+    var(--beam-outer-mid) 22deg,
+    var(--beam-outer-start) 44deg,
+    var(--beam-outer-mid) 66deg,
+    transparent 88deg
+  );
+  filter: blur(18px);
+  -webkit-mask-image: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.85) 0%,
+    rgba(0, 0, 0, 0.5) 34%,
+    rgba(0, 0, 0, 0.14) 68%,
+    transparent 94%
+  );
+  mask-image: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.85) 0%,
+    rgba(0, 0, 0, 0.5) 34%,
+    rgba(0, 0, 0, 0.14) 68%,
+    transparent 94%
+  );
+}
+
+/* Narrower luminous inner projection ray fading out right into the model center */
+.hero-holo-beam__core {
+  top: 14%;
+  background: conic-gradient(
+    from 334deg at 50% 108%,
+    transparent 0deg,
+    var(--beam-core-mid) 14deg,
+    var(--beam-core-start) 26deg,
+    var(--beam-core-mid) 38deg,
+    transparent 52deg
+  );
+  filter: blur(14px);
+  -webkit-mask-image: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.8) 0%,
+    rgba(0, 0, 0, 0.42) 44%,
+    transparent 90%
+  );
+  mask-image: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.8) 0%,
+    rgba(0, 0, 0, 0.42) 44%,
+    transparent 90%
+  );
+}
+
+/* Whisper-faint upward-drifting micro-dither dust inside the light cone:
+ * Stationary conic/linear mask on the host + GPU-composited translate3d drift
+ * on ::before (eliminates 60fps main-thread background-position repaints). */
+.hero-holo-beam__grain {
+  overflow: hidden;
+  opacity: 0.32;
+  -webkit-mask-image:
+    conic-gradient(
+      from 324deg at 50% 108%,
+      transparent 0deg,
+      rgba(0, 0, 0, 0.75) 36deg,
+      transparent 72deg
+    ),
+    linear-gradient(to top, rgba(0, 0, 0, 0.65) 0%, rgba(0, 0, 0, 0.2) 44%, transparent 82%);
+  mask-image:
+    conic-gradient(
+      from 324deg at 50% 108%,
+      transparent 0deg,
+      rgba(0, 0, 0, 0.75) 36deg,
+      transparent 72deg
+    ),
+    linear-gradient(to top, rgba(0, 0, 0, 0.65) 0%, rgba(0, 0, 0, 0.2) 44%, transparent 82%);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+
+.hero-holo-beam__grain::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 -24px 0;
+  background-image: repeating-conic-gradient(
+    var(--beam-grain) 0 25%,
+    transparent 0 50%
+  );
+  background-size: 4px 4px;
+  will-change: transform;
+}
+
+/* Subtle emitter focal glow resting right on the bottom edge of the hero */
+.hero-holo-beam__emitter {
+  position: absolute;
+  left: 50%;
+  bottom: -8px;
+  width: 9rem;
+  height: 1.5rem;
+  transform: translateX(-50%);
+  background: radial-gradient(ellipse at 50% 80%, var(--beam-emitter) 0%, transparent 72%);
+  filter: blur(12px);
+}
+
+@keyframes holo-beam-rise {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(0, -24px, 0);
+  }
+}
+
+@keyframes holo-beam-breathe {
+  0%, 100% {
+    opacity: 0.85;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-holo-beam__cone,
+  .hero-holo-beam__core {
+    animation: holo-beam-breathe 14s ease-in-out infinite;
+  }
+
+  .hero-holo-beam__grain::before {
+    animation: holo-beam-rise 9s linear infinite;
+  }
+}
+
+.home-intro-logo[data-hero-offscreen="true"] {
+  visibility: hidden;
+}
+
+.home-intro-logo[data-hero-offscreen="true"] .hero-holo-beam__cone,
+.home-intro-logo[data-hero-offscreen="true"] .hero-holo-beam__core,
+.home-intro-logo[data-hero-offscreen="true"] .hero-holo-beam__grain::before {
+  animation-play-state: paused;
+}
+
+/* Signature 2-row micro-square equalizer underline:
+ * 2 stacked rows of 2x2px squares (1px gaps, ~55% smaller area than 3x3px).
+ * Each row starts with 3 resting tiles (8px), expands & fills at a different cadence,
+ * and both rows converge to finish at the exact same moment (300ms). */
+.eq-link {
+  --eq-tile: 2px;
+  --eq-gap: 1px;
+  --eq-step: 3px;
+  --eq-rest: #c8c8c8;
+  --eq-fill: #141414;
+  position: relative;
+  display: inline-block;
+  width: fit-content;
+  line-height: 1.1;
+  text-decoration: none;
+  padding-bottom: 6px;
+}
+
+.dark .eq-link {
+  --eq-rest: #d4d4d4;
+  --eq-fill: #4f4f4f;
+}
+
+.dark .eq-link--hero {
+  --eq-rest: rgba(255, 255, 255, 0.45);
+  --eq-fill: #ffffff;
+}
+
+html:not(.dark) .eq-link--hero {
+  --eq-rest: rgba(15, 23, 42, 0.35);
+  --eq-fill: #0a0a0a;
+}
+
+.eq-link::before,
+.eq-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  height: var(--eq-tile);
+  pointer-events: none;
+  background-image:
+    repeating-linear-gradient(
+      to right,
+      var(--eq-fill) 0 var(--eq-tile),
+      transparent var(--eq-tile) var(--eq-step)
+    ),
+    repeating-linear-gradient(
+      to right,
+      var(--eq-rest) 0 var(--eq-tile),
+      transparent var(--eq-tile) var(--eq-step)
+    );
+  background-repeat: no-repeat, no-repeat;
+  background-size: 0% 100%, 100% 100%;
+}
+
+/* Top row: 5 resting squares (14px), glides out first */
+.eq-link::before {
+  bottom: 3px;
+  width: 14px;
+  transition:
+    width 190ms steps(14, end) 20ms,
+    background-size 160ms steps(14, end);
+}
+
+/* Bottom row: 3 resting squares (8px), half opacity with slight stagger on retract */
+.eq-link::after {
+  bottom: 0;
+  width: 8px;
+  opacity: 0.5;
+  transition:
+    width 160ms steps(14, end) 0ms,
+    background-size 140ms steps(14, end) 10ms;
+}
+
+/* Hover-only variant for card titles: clean at rest, full 2-row equalizer sweep on card hover */
+.eq-link--hover-only::before,
+.eq-link--hover-only::after {
+  width: 0;
+}
+
+/* Positioned host for the interactive digital dither canvas behind homepage cards.
+ * No z-index on .dither-card (and no isolate on parent grids) so its z-1 mix-blend-overlay
+ * canvas blends directly with the live BgGradient while staying strictly behind every
+ * sibling card's z-2 surface. */
+.dither-card {
+  position: relative;
+}
+
+/* Homepage Software & Creative Tech section: significantly darker obsidian lift off pure
+ * black with a whisper-subtle blue canvas gradient */
+.builds-section-surface {
+  background-color: #f6f8fa;
+  background-image:
+    radial-gradient(
+      85% 95% at 88% 100%,
+      rgba(34, 211, 238, 0.08) 0%,
+      rgba(59, 130, 246, 0.035) 45%,
+      transparent 76%
+    ),
+    radial-gradient(
+      65% 80% at 12% 0%,
+      rgba(56, 189, 248, 0.045) 0%,
+      transparent 70%
+    );
+}
+
+.dark .builds-section-surface {
+  background-color: #020305;
+  background-image:
+    radial-gradient(
+      85% 95% at 88% 100%,
+      rgba(48, 92, 198, 0.065) 0%,
+      rgba(62, 74, 168, 0.025) 44%,
+      transparent 74%
+    ),
+    radial-gradient(
+      65% 80% at 12% 0%,
+      rgba(28, 58, 155, 0.035) 0%,
+      transparent 68%
+    );
+}
+
+.card-slide-layer {
+  contain: layout paint;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* Prevent the global picture transition from fighting GPU-composited slide crossfades. */
+.card-slide-layer picture {
+  transition: none;
+}
+
+/* Cross-browser frosted glass blur overlay for 4:5 homepage cards:
+ * combines -webkit-backdrop-filter + standard backdrop-filter with a high-contrast
+ * tinted scrim + @supports fallback so text stays crisp over both bright and dark images. */
+.card-info-overlay {
+  background-color: rgba(255, 255, 255, 0.82);
+  background-image:
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.78) 0%,
+      rgba(248, 250, 252, 0.9) 100%
+    ),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36' shape-rendering='crispEdges'%3E%3Cg fill='%23000' fill-opacity='0.018'%3E%3Crect x='3' y='2' width='2' height='1'/%3E%3Crect x='14' y='1' width='1' height='1'/%3E%3Crect x='26' y='3' width='2' height='2'/%3E%3Crect x='8' y='7' width='1' height='2'/%3E%3Crect x='19' y='6' width='2' height='1'/%3E%3Crect x='12' y='14' width='2' height='2'/%3E%3Crect x='30' y='16' width='2' height='1'/%3E%3Crect x='6' y='20' width='2' height='1'/%3E%3Crect x='17' y='19' width='1' height='2'/%3E%3Crect x='3' y='27' width='2' height='2'/%3E%3Crect x='21' y='28' width='2' height='1'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 100% 100%, 36px 36px;
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(18px) saturate(140%);
+}
+
+.dark .card-info-overlay {
+  background-color: rgba(4, 5, 8, 0.82);
+  background-image:
+    linear-gradient(
+      180deg,
+      rgba(6, 8, 12, 0.76) 0%,
+      rgba(3, 4, 6, 0.9) 100%
+    ),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36' shape-rendering='crispEdges'%3E%3Cg fill='%23fff' fill-opacity='0.022'%3E%3Crect x='3' y='2' width='2' height='1'/%3E%3Crect x='14' y='1' width='1' height='1'/%3E%3Crect x='26' y='3' width='2' height='2'/%3E%3Crect x='8' y='7' width='1' height='2'/%3E%3Crect x='19' y='6' width='2' height='1'/%3E%3Crect x='12' y='14' width='2' height='2'/%3E%3Crect x='30' y='16' width='2' height='1'/%3E%3Crect x='6' y='20' width='2' height='1'/%3E%3Crect x='17' y='19' width='1' height='2'/%3E%3Crect x='3' y='27' width='2' height='2'/%3E%3Crect x='21' y='28' width='2' height='1'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 100% 100%, 36px 36px;
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .card-info-overlay {
+    background-color: rgba(255, 255, 255, 0.95);
+    background-image: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.94) 0%,
+      rgba(248, 250, 252, 0.98) 100%
+    );
+  }
+
+  .dark .card-info-overlay {
+    background-color: rgba(4, 5, 8, 0.95);
+    background-image: linear-gradient(
+      180deg,
+      rgba(6, 8, 12, 0.94) 0%,
+      rgba(3, 4, 6, 0.98) 100%
+    );
+  }
+}
+
+/* Top-only curved glass optical bend & progressive blur edge (sits at z-30 below Navbar z-100).
+ * Real SVG feDisplacementMap cylindrical/bevel refraction bends content off-screen behind
+ * the navbar (Chromium), layered with 5 transparent progressive blur strata across all
+ * browsers — no milky white overlay tint. */
+.viewport-edge-lens {
+  --lens-depth-top: rgba(255, 255, 255, 0.84);
+  --lens-depth-mid: rgba(255, 255, 255, 0.52);
+  --lens-depth-low: rgba(255, 255, 255, 0.16);
+  --lens-l1-brightness: 1.08;
+  --lens-l2-brightness: 1.16;
+  --lens-l3-brightness: 1.26;
+  --lens-l4-brightness: 1.38;
+  --lens-l5-brightness: 1.52;
+  --lens-l1-contrast: 0.96;
+  --lens-l2-contrast: 0.91;
+  --lens-l3-contrast: 0.86;
+  --lens-l4-contrast: 0.8;
+  --lens-l5-contrast: 0.74;
+  overflow: hidden;
+}
+
+.dark .viewport-edge-lens {
+  --lens-depth-top: rgba(0, 0, 0, 0.58);
+  --lens-depth-mid: rgba(0, 0, 0, 0.22);
+  --lens-depth-low: rgba(0, 0, 0, 0.03);
+  --lens-l1-brightness: 0.92;
+  --lens-l2-brightness: 0.84;
+  --lens-l3-brightness: 0.74;
+  --lens-l4-brightness: 0.62;
+  --lens-l5-brightness: 0.48;
+  --lens-l1-contrast: 1.08;
+  --lens-l2-contrast: 1.16;
+  --lens-l3-contrast: 1.26;
+  --lens-l4-contrast: 1.36;
+  --lens-l5-contrast: 1.48;
+}
+
+.viewport-edge-lens--top {
+  height: 4.5rem;
+}
+
+@media (min-width: 1024px) {
+  .viewport-edge-lens--top {
+    height: 5.25rem;
+  }
+}
+
+.viewport-edge-lens__refract,
+.viewport-edge-lens__layer,
+.viewport-edge-lens__bevel {
+  position: absolute;
+  inset: 0;
+  display: block;
+  opacity: var(--lens-opacity, 0);
+  transition: opacity 320ms ease-out;
+}
+
+/* Real pixel-level optical bend via SVG feDisplacementMap (Chromium; safe no-op in Safari/Firefox) */
+.viewport-edge-lens__refract {
+  -webkit-backdrop-filter: url(#viewport-edge-bend);
+  backdrop-filter: url(#viewport-edge-bend);
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    rgba(0, 0, 0, 0.86) 34%,
+    rgba(0, 0, 0, 0.42) 66%,
+    rgba(0, 0, 0, 0.1) 86%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    rgba(0, 0, 0, 0.86) 34%,
+    rgba(0, 0, 0, 0.42) 66%,
+    rgba(0, 0, 0, 0.1) 86%,
+    transparent 100%
+  );
+}
+
+/* 5 progressive Gaussian blur + smoked-glass darkening/contrast strata ramping into
+ * the curved top edge so bent content gains rich optical depth instead of flattening. */
+.viewport-edge-lens__layer--l1 {
+  -webkit-backdrop-filter: blur(0.8px) brightness(var(--lens-l1-brightness)) contrast(var(--lens-l1-contrast));
+  backdrop-filter: blur(0.8px) brightness(var(--lens-l1-brightness)) contrast(var(--lens-l1-contrast));
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    rgba(0, 0, 0, 0.72) 40%,
+    rgba(0, 0, 0, 0.2) 72%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    rgba(0, 0, 0, 0.72) 40%,
+    rgba(0, 0, 0, 0.2) 72%,
+    transparent 100%
+  );
+}
+
+.viewport-edge-lens__layer--l2 {
+  -webkit-backdrop-filter: blur(2px) brightness(var(--lens-l2-brightness)) contrast(var(--lens-l2-contrast));
+  backdrop-filter: blur(2px) brightness(var(--lens-l2-brightness)) contrast(var(--lens-l2-contrast));
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    rgba(0, 0, 0, 0.62) 30%,
+    rgba(0, 0, 0, 0.14) 56%,
+    transparent 80%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    rgba(0, 0, 0, 0.62) 30%,
+    rgba(0, 0, 0, 0.14) 56%,
+    transparent 80%
+  );
+}
+
+.viewport-edge-lens__layer--l3 {
+  -webkit-backdrop-filter: blur(4.5px) brightness(var(--lens-l3-brightness)) contrast(var(--lens-l3-contrast));
+  backdrop-filter: blur(4.5px) brightness(var(--lens-l3-brightness)) contrast(var(--lens-l3-contrast));
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    rgba(0, 0, 0, 0.54) 22%,
+    rgba(0, 0, 0, 0.1) 44%,
+    transparent 64%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    rgba(0, 0, 0, 0.54) 22%,
+    rgba(0, 0, 0, 0.1) 44%,
+    transparent 64%
+  );
+}
+
+.viewport-edge-lens__layer--l4 {
+  -webkit-backdrop-filter: blur(8.5px) brightness(var(--lens-l4-brightness)) contrast(var(--lens-l4-contrast));
+  backdrop-filter: blur(8.5px) brightness(var(--lens-l4-brightness)) contrast(var(--lens-l4-contrast));
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    rgba(0, 0, 0, 0.46) 14%,
+    rgba(0, 0, 0, 0.08) 32%,
+    transparent 48%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    rgba(0, 0, 0, 0.46) 14%,
+    rgba(0, 0, 0, 0.08) 32%,
+    transparent 48%
+  );
+}
+
+.viewport-edge-lens__layer--l5 {
+  -webkit-backdrop-filter: blur(14px) brightness(var(--lens-l5-brightness)) contrast(var(--lens-l5-contrast));
+  backdrop-filter: blur(14px) brightness(var(--lens-l5-brightness)) contrast(var(--lens-l5-contrast));
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    rgba(0, 0, 0, 0.4) 8%,
+    transparent 26%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    rgba(0, 0, 0, 0.4) 8%,
+    transparent 26%
+  );
+}
+
+/* Light mode runs contrast(<1) BEFORE brightness(>1) to lift pure-black shadows upward
+ * (exposure + black-point lift) while keeping white highlights clean at 100% white. */
+html:not(.dark) .viewport-edge-lens__layer--l1 {
+  -webkit-backdrop-filter: blur(0.8px) contrast(var(--lens-l1-contrast)) brightness(var(--lens-l1-brightness));
+  backdrop-filter: blur(0.8px) contrast(var(--lens-l1-contrast)) brightness(var(--lens-l1-brightness));
+}
+
+html:not(.dark) .viewport-edge-lens__layer--l2 {
+  -webkit-backdrop-filter: blur(2px) contrast(var(--lens-l2-contrast)) brightness(var(--lens-l2-brightness));
+  backdrop-filter: blur(2px) contrast(var(--lens-l2-contrast)) brightness(var(--lens-l2-brightness));
+}
+
+html:not(.dark) .viewport-edge-lens__layer--l3 {
+  -webkit-backdrop-filter: blur(4.5px) contrast(var(--lens-l3-contrast)) brightness(var(--lens-l3-brightness));
+  backdrop-filter: blur(4.5px) contrast(var(--lens-l3-contrast)) brightness(var(--lens-l3-brightness));
+}
+
+html:not(.dark) .viewport-edge-lens__layer--l4 {
+  -webkit-backdrop-filter: blur(8.5px) contrast(var(--lens-l4-contrast)) brightness(var(--lens-l4-brightness));
+  backdrop-filter: blur(8.5px) contrast(var(--lens-l4-contrast)) brightness(var(--lens-l4-brightness));
+}
+
+html:not(.dark) .viewport-edge-lens__layer--l5 {
+  -webkit-backdrop-filter: blur(14px) contrast(var(--lens-l5-contrast)) brightness(var(--lens-l5-brightness));
+  backdrop-filter: blur(14px) contrast(var(--lens-l5-contrast)) brightness(var(--lens-l5-brightness));
+}
+
+/* Theme-matched receding-tangent cylindrical falloff (luminous light / deep dark) */
+.viewport-edge-lens--top .viewport-edge-lens__bevel {
+  background-image: linear-gradient(
+    to bottom,
+    var(--lens-depth-top) 0%,
+    var(--lens-depth-mid) 34%,
+    var(--lens-depth-low) 68%,
+    transparent 100%
+  );
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  background-position: 0 0;
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .viewport-edge-lens {
+    --lens-depth-top: rgba(255, 255, 255, 0.65);
+  }
+
+  .dark .viewport-edge-lens {
+    --lens-depth-top: rgba(0, 0, 0, 0.68);
+  }
+}
+
+/* Containerless feathered frosted mist behind the compressed scrolled navbar.
+ * Uses a single smooth elliptical Gaussian-like radial mask (no boxy intersect
+ * corners) and sheer translucency so it enhances legibility cleanly without
+ * muddying underlying imagery or leaving any visible outline, terminating above
+ * lg:top-24 (96px) sticky project headlines. */
+.nav-feather-backdrop {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: -16px;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.72) 0%,
+    rgba(255, 255, 255, 0.42) 55%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  -webkit-backdrop-filter: blur(10px) contrast(0.9) brightness(1.18);
+  backdrop-filter: blur(10px) contrast(0.9) brightness(1.18);
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    rgba(0, 0, 0, 0.92) 38%,
+    rgba(0, 0, 0, 0.62) 60%,
+    rgba(0, 0, 0, 0.28) 78%,
+    rgba(0, 0, 0, 0.06) 91%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    rgba(0, 0, 0, 0.92) 38%,
+    rgba(0, 0, 0, 0.62) 60%,
+    rgba(0, 0, 0, 0.28) 78%,
+    rgba(0, 0, 0, 0.06) 91%,
+    transparent 100%
+  );
+}
+
+.dark .nav-feather-backdrop {
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.46) 0%,
+    rgba(0, 0, 0, 0.22) 55%,
+    rgba(0, 0, 0, 0) 100%
+  );
+  -webkit-backdrop-filter: blur(10px) contrast(1.16);
+  backdrop-filter: blur(10px) contrast(1.16);
+}
+
+@media (min-width: 1024px) {
+  .nav-feather-backdrop {
+    top: -8px;
+    left: -7rem;
+    right: -7rem;
+    bottom: -20px;
+    background: radial-gradient(
+      ellipse 52% 96% at 50% 0%,
+      rgba(255, 255, 255, 0.72) 0%,
+      rgba(255, 255, 255, 0.48) 46%,
+      rgba(255, 255, 255, 0.18) 74%,
+      rgba(255, 255, 255, 0) 100%
+    );
+    -webkit-mask-image: radial-gradient(
+      ellipse 52% 100% at 50% 0%,
+      #000 0%,
+      #000 34%,
+      rgba(0, 0, 0, 0.86) 48%,
+      rgba(0, 0, 0, 0.58) 62%,
+      rgba(0, 0, 0, 0.28) 76%,
+      rgba(0, 0, 0, 0.08) 88%,
+      rgba(0, 0, 0, 0.015) 95%,
+      transparent 100%
+    );
+    mask-image: radial-gradient(
+      ellipse 52% 100% at 50% 0%,
+      #000 0%,
+      #000 34%,
+      rgba(0, 0, 0, 0.86) 48%,
+      rgba(0, 0, 0, 0.58) 62%,
+      rgba(0, 0, 0, 0.28) 76%,
+      rgba(0, 0, 0, 0.08) 88%,
+      rgba(0, 0, 0, 0.015) 95%,
+      transparent 100%
+    );
+  }
+
+  .dark .nav-feather-backdrop {
+    background: radial-gradient(
+      ellipse 52% 96% at 50% 0%,
+      rgba(0, 0, 0, 0.48) 0%,
+      rgba(0, 0, 0, 0.28) 46%,
+      rgba(0, 0, 0, 0.08) 74%,
+      rgba(0, 0, 0, 0) 100%
+    );
+  }
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .nav-feather-backdrop {
+    background: radial-gradient(
+      ellipse 52% 96% at 50% 0%,
+      rgba(255, 255, 255, 0.82) 0%,
+      rgba(255, 255, 255, 0.55) 50%,
+      rgba(255, 255, 255, 0) 100%
+    );
+  }
+
+  .dark .nav-feather-backdrop {
+    background: radial-gradient(
+      ellipse 52% 96% at 50% 0%,
+      rgba(0, 0, 0, 0.78) 0%,
+      rgba(0, 0, 0, 0.5) 50%,
+      rgba(0, 0, 0, 0) 100%
+    );
+  }
+}
+
+/* Hover Row 1: starts immediately (0ms / 40ms), runs 260ms -> finishes at 300ms */
+.eq-link:hover::before,
+.eq-link:focus-visible::before,
+.group:hover .eq-link::before,
+.group:focus-visible .eq-link::before {
+  width: 100%;
+  background-size: 100% 100%, 100% 100%;
+  transition:
+    width 210ms steps(14, end) 0ms,
+    background-size 260ms steps(14, end) 40ms;
+}
+
+/* Hover Row 2: enters later (70ms / 110ms) and sprints faster (190ms) -> finishes at 300ms */
+.eq-link:hover::after,
+.eq-link:focus-visible::after,
+.group:hover .eq-link::after,
+.group:focus-visible .eq-link::after {
+  width: 100%;
+  background-size: 100% 100%, 100% 100%;
+  transition:
+    width 160ms steps(14, end) 70ms,
+    background-size 190ms steps(14, end) 110ms;
+}
+
+/* Organic, non-repetitive 3px-grid-aligned flickering across both rows using coprime
+ * tile periods (87px = 29 tiles on Row 1, 93px = 31 tiles on Row 2), varying 1-3 dot
+ * sparse masks, and irregular timestamps/durations (2.37s vs 3.13s). */
+@keyframes eq-row-blink-a {
+  0%, 100% {
+    -webkit-mask-image: linear-gradient(
+      to right,
+      #000 0 9px,
+      rgba(0, 0, 0, 0.22) 9px 12px,
+      #000 12px 45px,
+      rgba(0, 0, 0, 0.22) 45px 48px,
+      #000 48px 72px,
+      rgba(0, 0, 0, 0.22) 72px 75px,
+      #000 75px 87px
+    );
+    mask-image: linear-gradient(
+      to right,
+      #000 0 9px,
+      rgba(0, 0, 0, 0.22) 9px 12px,
+      #000 12px 45px,
+      rgba(0, 0, 0, 0.22) 45px 48px,
+      #000 48px 72px,
+      rgba(0, 0, 0, 0.22) 72px 75px,
+      #000 75px 87px
+    );
+    -webkit-mask-position: 0 0;
+    mask-position: 0 0;
+  }
+  7% {
+    -webkit-mask-image: linear-gradient(
+      to right,
+      #000 0 21px,
+      rgba(0, 0, 0, 0.2) 21px 24px,
+      #000 24px 60px,
+      rgba(0, 0, 0, 0.2) 60px 63px,
+      #000 63px 87px
+    );
+    mask-image: linear-gradient(
+      to right,
+      #000 0 21px,
+      rgba(0, 0, 0, 0.2) 21px 24px,
+      #000 24px 60px,
+      rgba(0, 0, 0, 0.2) 60px 63px,
+      #000 63px 87px
+    );
+    -webkit-mask-position: 27px 0;
+    mask-position: 27px 0;
+  }
+  18% {
+    -webkit-mask-image: linear-gradient(
+      to right,
+      #000 0 33px,
+      rgba(0, 0, 0, 0.22) 33px 36px,
+      #000 36px 87px
+    );
+    mask-image: linear-gradient(
+      to right,
+      #000 0 33px,
+      rgba(0, 0, 0, 0.22) 33px 36px,
+      #000 36px 87px
+    );
+    -webkit-mask-position: -12px 0;
+    mask-position: -12px 0;
+  }
+  25% {
+    -webkit-mask-image: linear-gradient(
+      to right,
+      #000 0 6px,
+      rgba(0, 0, 0, 0.22) 6px 9px,
+      #000 9px 27px,
+      rgba(0, 0, 0, 0.22) 27px 30px,
+      #000 30px 51px,
+      rgba(0, 0, 0, 0.22) 51px 54px,
+      #000 54px 81px,
+      rgba(0, 0, 0, 0.22) 81px 84px,
+      #000 84px 87px
+    );
+    mask-image: linear-gradient(
+      to right,
+      #000 0 6px,
+      rgba(0, 0, 0, 0.22) 6px 9px,
+      #000 9px 27px,
+      rgba(0, 0, 0, 0.22) 27px 30px,
+      #000 30px 51px,
+      rgba(0, 0, 0, 0.22) 51px 54px,
+      #000 54px 81px,
+      rgba(0, 0, 0, 0.22) 81px 84px,
+      #000 84px 87px
+    );
+    -webkit-mask-position: 42px 0;
+    mask-position: 42px 0;
+  }
+  37% {
+    -webkit-mask-image: linear-gradient(to right, #000 0, #000 87px);
+    mask-image: linear-gradient(to right, #000 0, #000 87px);
+    -webkit-mask-position: 42px 0;
+    mask-position: 42px 0;
+  }
+  44% {
+    -webkit-mask-image: linear-gradient(
+      to right,
+      #000 0 15px,
+      rgba(0, 0, 0, 0.22) 15px 18px,
+      #000 18px 66px,
+      rgba(0, 0, 0, 0.22) 66px 69px,
+      #000 69px 87px
+    );
+    mask-image: linear-gradient(
+      to right,
+      #000 0 15px,
+      rgba(0, 0, 0, 0.22) 15px 18px,
+      #000 18px 66px,
+      rgba(0, 0, 0, 0.22) 66px 69px,
+      #000 69px 87px
+    );
+    -webkit-mask-position: -30px 0;
+    mask-position: -30px 0;
+  }
+  58% {
+    -webkit-mask-image: linear-gradient(
+      to right,
+      #000 0 9px,
+      rgba(0, 0, 0, 0.22) 9px 12px,
+      #000 12px 45px,
+      rgba(0, 0, 0, 0.22) 45px 48px,
+      #000 48px 72px,
+      rgba(0, 0, 0, 0.22) 72px 75px,
+      #000 75px 87px
+    );
+    mask-image: linear-gradient(
+      to right,
+      #000 0 9px,
+      rgba(0, 0, 0, 0.22) 9px 12px,
+      #000 12px 45px,
+      rgba(0, 0, 0, 0.22) 45px 48px,
+      #000 48px 72px,
+      rgba(0, 0, 0, 0.22) 72px 75px,
+      #000 75px 87px
+    );
+    -webkit-mask-position: 18px 0;
+    mask-position: 18px 0;
+  }
+  67% {
+    -webkit-mask-image: linear-gradient(
+      to right,
+      #000 0 48px,
+      rgba(0, 0, 0, 0.2) 48px 51px,
+      #000 51px 87px
+    );
+    mask-image: linear-gradient(
+      to right,
+      #000 0 48px,
+      rgba(0, 0, 0, 0.2) 48px 51px,
+      #000 51px 87px
+    );
+    -webkit-mask-position: 54px 0;
+    mask-position: 54px 0;
+  }
+  76% {
+    -webkit-mask-image: linear-gradient(
+      to right,
+      #000 0 21px,
+      rgba(0, 0, 0, 0.2) 21px 24px,
+      #000 24px 60px,
+      rgba(0, 0, 0, 0.2) 60px 63px,
+      #000 63px 87px
+    );
+    mask-image: linear-gradient(
+      to right,
+      #000 0 21px,
+      rgba(0, 0, 0, 0.2) 21px 24px,
+      #000 24px 60px,
+      rgba(0, 0, 0, 0.2) 60px 63px,
+      #000 63px 87px
+    );
+    -webkit-mask-position: -21px 0;
+    mask-position: -21px 0;
+  }
+  89% {
+    -webkit-mask-image: linear-gradient(to right, #000 0, #000 87px);
+    mask-image: linear-gradient(to right, #000 0, #000 87px);
+    -webkit-mask-position: -21px 0;
+    mask-position: -21px 0;
+  }
+}
+
+@keyframes eq-row-blink-b {
+  0%, 100% {
+    -webkit-mask-image: linear-gradient(
+      to right,
+      #000 0 3px,
+      rgba(0, 0, 0, 0.2) 3px 6px,
+      #000 6px 39px,
+      rgba(0, 0, 0, 0.2) 39px 42px,
+      #000 42px 78px,
+      rgba(0, 0, 0, 0.2) 78px 81px,
+      #000 81px 93px
+    );
+    mask-image: linear-gradient(
+      to right,
+      #000 0 3px,
+      rgba(0, 0, 0, 0.2) 3px 6px,
+      #000 6px 39px,
+      rgba(0, 0, 0, 0.2) 39px 42px,
+      #000 42px 78px,
+      rgba(0, 0, 0, 0.2) 78px 81px,
+      #000 81px 93px
+    );
+    -webkit-mask-position: 12px 0;
+    mask-position: 12px 0;
+  }
+  11% {
+    -webkit-mask-image: linear-gradient(
+      to right,
+      #000 0 24px,
+      rgba(0, 0, 0, 0.22) 24px 27px,
+      #000 27px 57px,
+      rgba(0, 0, 0, 0.22) 57px 60px,
+      #000 60px 93px
+    );
+    mask-image: linear-gradient(
+      to right,
+      #000 0 24px,
+      rgba(0, 0, 0, 0.22) 24px 27px,
+      #000 27px 57px,
+      rgba(0, 0, 0, 0.22) 57px 60px,
+      #000 60px 93px
+    );
+    -webkit-mask-position: -24px 0;
+    mask-position: -24px 0;
+  }
+  19% {
+    -webkit-mask-image: linear-gradient(to right, #000 0, #000 93px);
+    mask-image: linear-gradient(to right, #000 0, #000 93px);
+    -webkit-mask-position: -24px 0;
+    mask-position: -24px 0;
+  }
+  31% {
+    -webkit-mask-image: linear-gradient(
+      to right,
+      #000 0 12px,
+      rgba(0, 0, 0, 0.22) 12px 15px,
+      #000 15px 30px,
+      rgba(0, 0, 0, 0.22) 30px 33px,
+      #000 33px 66px,
+      rgba(0, 0, 0, 0.22) 66px 69px,
+      #000 69px 84px,
+      rgba(0, 0, 0, 0.22) 84px 87px,
+      #000 87px 93px
+    );
+    mask-image: linear-gradient(
+      to right,
+      #000 0 12px,
+      rgba(0, 0, 0, 0.22) 12px 15px,
+      #000 15px 30px,
+      rgba(0, 0, 0, 0.22) 30px 33px,
+      #000 33px 66px,
+      rgba(0, 0, 0, 0.22) 66px 69px,
+      #000 69px 84px,
+      rgba(0, 0, 0, 0.22) 84px 87px,
+      #000 87px 93px
+    );
+    -webkit-mask-position: 51px 0;
+    mask-position: 51px 0;
+  }
+  43% {
+    -webkit-mask-image: linear-gradient(
+      to right,
+      #000 0 45px,
+      rgba(0, 0, 0, 0.2) 45px 48px,
+      #000 48px 93px
+    );
+    mask-image: linear-gradient(
+      to right,
+      #000 0 45px,
+      rgba(0, 0, 0, 0.2) 45px 48px,
+      #000 48px 93px
+    );
+    -webkit-mask-position: 6px 0;
+    mask-position: 6px 0;
+  }
+  52% {
+    -webkit-mask-image: linear-gradient(
+      to right,
+      #000 0 3px,
+      rgba(0, 0, 0, 0.2) 3px 6px,
+      #000 6px 39px,
+      rgba(0, 0, 0, 0.2) 39px 42px,
+      #000 42px 78px,
+      rgba(0, 0, 0, 0.2) 78px 81px,
+      #000 81px 93px
+    );
+    mask-image: linear-gradient(
+      to right,
+      #000 0 3px,
+      rgba(0, 0, 0, 0.2) 3px 6px,
+      #000 6px 39px,
+      rgba(0, 0, 0, 0.2) 39px 42px,
+      #000 42px 78px,
+      rgba(0, 0, 0, 0.2) 78px 81px,
+      #000 81px 93px
+    );
+    -webkit-mask-position: -39px 0;
+    mask-position: -39px 0;
+  }
+  61% {
+    -webkit-mask-image: linear-gradient(
+      to right,
+      #000 0 24px,
+      rgba(0, 0, 0, 0.22) 24px 27px,
+      #000 27px 57px,
+      rgba(0, 0, 0, 0.22) 57px 60px,
+      #000 60px 93px
+    );
+    mask-image: linear-gradient(
+      to right,
+      #000 0 24px,
+      rgba(0, 0, 0, 0.22) 24px 27px,
+      #000 27px 57px,
+      rgba(0, 0, 0, 0.22) 57px 60px,
+      #000 60px 93px
+    );
+    -webkit-mask-position: 33px 0;
+    mask-position: 33px 0;
+  }
+  73% {
+    -webkit-mask-image: linear-gradient(to right, #000 0, #000 93px);
+    mask-image: linear-gradient(to right, #000 0, #000 93px);
+    -webkit-mask-position: 33px 0;
+    mask-position: 33px 0;
+  }
+  82% {
+    -webkit-mask-image: linear-gradient(
+      to right,
+      #000 0 18px,
+      rgba(0, 0, 0, 0.22) 18px 21px,
+      #000 21px 72px,
+      rgba(0, 0, 0, 0.22) 72px 75px,
+      #000 75px 93px
+    );
+    mask-image: linear-gradient(
+      to right,
+      #000 0 18px,
+      rgba(0, 0, 0, 0.22) 18px 21px,
+      #000 21px 72px,
+      rgba(0, 0, 0, 0.22) 72px 75px,
+      #000 75px 93px
+    );
+    -webkit-mask-position: -15px 0;
+    mask-position: -15px 0;
+  }
+  91% {
+    -webkit-mask-image: linear-gradient(
+      to right,
+      #000 0 45px,
+      rgba(0, 0, 0, 0.2) 45px 48px,
+      #000 48px 93px
+    );
+    mask-image: linear-gradient(
+      to right,
+      #000 0 45px,
+      rgba(0, 0, 0, 0.2) 45px 48px,
+      #000 48px 93px
+    );
+    -webkit-mask-position: 63px 0;
+    mask-position: 63px 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .eq-link:hover::before,
+  .eq-link:focus-visible::before,
+  .group:hover .eq-link::before,
+  .group:focus-visible .eq-link::before {
+    -webkit-mask-size: 87px 100%;
+    mask-size: 87px 100%;
+    -webkit-mask-repeat: repeat-x;
+    mask-repeat: repeat-x;
+    animation: eq-row-blink-a 2.37s steps(1, end) 0ms infinite;
+  }
+
+  .eq-link:hover::after,
+  .eq-link:focus-visible::after,
+  .group:hover .eq-link::after,
+  .group:focus-visible .eq-link::after {
+    -webkit-mask-size: 93px 100%;
+    mask-size: 93px 100%;
+    -webkit-mask-repeat: repeat-x;
+    mask-repeat: repeat-x;
+    animation: eq-row-blink-b 3.13s steps(1, end) 0ms infinite;
+  }
+
+  a:hover .eq-active:not(.eq-active--lg)::before,
+  a:focus-visible .eq-active:not(.eq-active--lg)::before {
+    -webkit-mask-size: 87px 100%;
+    mask-size: 87px 100%;
+    -webkit-mask-repeat: repeat-x;
+    mask-repeat: repeat-x;
+    animation: eq-row-blink-a 2.37s steps(1, end) 0ms infinite;
+  }
+
+  a:hover .eq-active:not(.eq-active--lg)::after,
+  a:focus-visible .eq-active:not(.eq-active--lg)::after {
+    -webkit-mask-size: 93px 100%;
+    mask-size: 93px 100%;
+    -webkit-mask-repeat: repeat-x;
+    mask-repeat: repeat-x;
+    animation: eq-row-blink-b 3.13s steps(1, end) 0ms infinite;
+  }
+}
+
+/* Active navigation link: full-width 2-row micro-square underline matching .eq-link */
+.eq-active {
+  --eq-tile: 2px;
+  --eq-step: 3px;
+  position: relative;
+  display: inline-block;
+}
+
+.eq-active::before,
+.eq-active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: var(--eq-tile);
+  pointer-events: none;
+  background-image: repeating-linear-gradient(
+    to right,
+    currentColor 0 var(--eq-tile),
+    transparent var(--eq-tile) var(--eq-step)
+  );
+}
+
+.eq-active::before {
+  bottom: 1px;
+}
+
+.eq-active::after {
+  bottom: -2px;
+  opacity: 0.5;
+}
+
+.eq-active--lg {
+  --eq-tile: 3px;
+  --eq-step: 5px;
+  padding-bottom: 8px;
+}
+
+.eq-active--lg::before {
+  bottom: 4px;
+}
+
+.eq-active--lg::after {
+  bottom: 0;
+}
+
+/* Large equalizer link scale for mobile drawer display headings (3x3px tiles) */
+.eq-link--lg {
+  --eq-tile: 3px;
+  --eq-gap: 2px;
+  --eq-step: 5px;
+  padding-bottom: 11px;
+}
+
+html:not(.dark) .eq-link--lg {
+  --eq-rest: rgba(15, 23, 42, 0.5);
+  --eq-fill: #0a0a0a;
+}
+
+.dark .eq-link--lg {
+  --eq-rest: rgba(255, 255, 255, 0.52);
+  --eq-fill: #ffffff;
+}
+
+.eq-link--lg::before {
+  bottom: 4px;
+  width: 33px;
+}
+
+.eq-link--lg::after {
+  bottom: 0;
+  width: 18px;
+}
+
+/* On-brand pixel-matrix menu trigger icon & frosted-glass architectural mobile drawer */
+.nav-menu-glyph__ext-b,
+.nav-menu-glyph__ext-c {
+  opacity: 0;
+  transition: opacity 160ms steps(2, end);
+}
+
+.nav-menu-trigger:hover .nav-menu-glyph__ext-b,
+.nav-menu-trigger:focus-visible .nav-menu-glyph__ext-b {
+  opacity: 0.86;
+}
+
+.nav-menu-trigger:hover .nav-menu-glyph__ext-c,
+.nav-menu-trigger:focus-visible .nav-menu-glyph__ext-c {
+  opacity: 0.62;
+  transition-delay: 50ms;
+}
+
+.mobile-menu-dialog::backdrop {
+  background: transparent;
+}
+
+.mobile-menu-surface {
+  background-color: rgba(255, 255, 255, 0.78);
+  background-image:
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.82) 0%,
+      rgba(242, 248, 252, 0.84) 100%
+    ),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36' shape-rendering='crispEdges'%3E%3Cg fill='%23000' fill-opacity='0.018'%3E%3Crect x='3' y='2' width='2' height='1'/%3E%3Crect x='14' y='1' width='1' height='1'/%3E%3Crect x='26' y='3' width='2' height='2'/%3E%3Crect x='8' y='7' width='1' height='2'/%3E%3Crect x='19' y='6' width='2' height='1'/%3E%3Crect x='12' y='14' width='2' height='2'/%3E%3Crect x='30' y='16' width='2' height='1'/%3E%3Crect x='6' y='20' width='2' height='1'/%3E%3Crect x='17' y='19' width='1' height='2'/%3E%3Crect x='3' y='27' width='2' height='2'/%3E%3Crect x='21' y='28' width='2' height='1'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 100% 100%, 36px 36px;
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  backdrop-filter: blur(24px) saturate(160%);
+}
+
+.dark .mobile-menu-surface {
+  background-color: rgba(4, 5, 8, 0.8);
+  background-image:
+    linear-gradient(
+      180deg,
+      rgba(6, 8, 12, 0.8) 0%,
+      rgba(2, 4, 8, 0.86) 100%
+    ),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36' shape-rendering='crispEdges'%3E%3Cg fill='%23fff' fill-opacity='0.022'%3E%3Crect x='3' y='2' width='2' height='1'/%3E%3Crect x='14' y='1' width='1' height='1'/%3E%3Crect x='26' y='3' width='2' height='2'/%3E%3Crect x='8' y='7' width='1' height='2'/%3E%3Crect x='19' y='6' width='2' height='1'/%3E%3Crect x='12' y='14' width='2' height='2'/%3E%3Crect x='30' y='16' width='2' height='1'/%3E%3Crect x='6' y='20' width='2' height='1'/%3E%3Crect x='17' y='19' width='1' height='2'/%3E%3Crect x='3' y='27' width='2' height='2'/%3E%3Crect x='21' y='28' width='2' height='1'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 100% 100%, 36px 36px;
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .mobile-menu-surface {
+    background-color: rgba(255, 255, 255, 0.98);
+    background-image: none;
+  }
+
+  .dark .mobile-menu-surface {
+    background-color: rgba(4, 5, 8, 0.98);
+    background-image: none;
+  }
+}
+
+@keyframes mobile-menu-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes mobile-menu-row {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mobile-menu-dialog[open] .mobile-menu-surface {
+    animation: mobile-menu-fade 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .mobile-menu-dialog[open] .mobile-menu-item {
+    animation: mobile-menu-row 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: calc(40ms + var(--menu-index, 0) * 45ms);
+  }
+}
+
 .home-intro-copy {
   transform: translateZ(calc(var(--scroll-y, 0px) * -0.5));
   opacity: calc(1 - var(--intro-progress, 0));
   filter: blur(calc(var(--intro-progress, 0) * 24px));
+  transition: opacity 120ms ease-out, filter 120ms ease-out, transform 120ms ease-out;
+  will-change: opacity, filter, transform;
+}
+
+.home-intro-logo {
+  opacity: calc(1 - var(--intro-progress, 0));
+  filter: blur(calc(var(--intro-progress, 0) * 24px));
+  transform: scale(calc(1 - var(--intro-progress, 0) * 0.06));
   transition: opacity 120ms ease-out, filter 120ms ease-out, transform 120ms ease-out;
   will-change: opacity, filter, transform;
 }
@@ -195,15 +1591,35 @@
 }
 
 .about-window-body p {
-  font-size: 1rem;
-  line-height: 1.65;
+  font-weight: 450;
+  font-variation-settings: "ELGR" 2, "ELSH" 2;
+  font-size: 1.2rem;
+  line-height: 1.58;
+  letter-spacing: 0.02em;
 }
 
 .about-panel {
-  bottom: calc(1rem + env(safe-area-inset-bottom));
+  bottom: 0;
 }
 
-.about-panel-bar,
+.about-panel-bar {
+  border-top: 1px solid var(--workspace-border);
+  background: var(--workspace-surface);
+  color: var(--workspace-text);
+  padding-bottom: calc(0.375rem + env(safe-area-inset-bottom));
+}
+
+@media (min-width: 1024px) {
+  .about-panel {
+    bottom: calc(1rem + env(safe-area-inset-bottom));
+  }
+
+  .about-panel-bar {
+    border: 1px solid var(--workspace-border);
+    padding-bottom: 0.375rem;
+  }
+}
+
 .about-tool-launcher {
   border: 1px solid var(--workspace-border);
   background: var(--workspace-surface);
@@ -224,7 +1640,7 @@
 
 .about-workspace-tab {
   border: 1px solid transparent;
-  font-size: 0.8rem;
+  font-size: 1.0625rem;
 }
 
 .about-workspace-tab.is-open {
@@ -303,7 +1719,13 @@ picture {
   transition:
     opacity 500ms ease-out,
     transform 500ms ease-out;
-  will-change: opacity, transform;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .collection-grid:has(.cell-container:hover) .cell-container:not(:hover) {
+    filter: saturate(0.15);
+    opacity: 0.88;
+  }
 }
 
 .scrolled {
@@ -317,22 +1739,143 @@ picture {
   transform: none;
 }
 
-/* Opacity-only reveals keep reading and masonry layout steady. */
+/* Choreographed smooth load-in and scroll reveals:
+ * GPU-composited opacity + gentle upward optical glide with automatic compositor
+ * release once settled (preserves CardDitherGlow blend contexts & zero layout shift). */
+@keyframes hero-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-enter {
+    animation: hero-enter 760ms cubic-bezier(0.22, 1, 0.36, 1) var(--enter-delay, 0ms) both;
+  }
+}
+
 [data-scroll-reveal] {
-  transition: opacity 650ms ease-out;
+  transition:
+    opacity 720ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+    transform 780ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
 }
 
 [data-scroll-reveal="pending"] {
   opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  will-change: opacity, transform;
+}
+
+[data-scroll-reveal="pending"][data-reveal-variant="fade"] {
+  transform: none;
+  will-change: opacity;
 }
 
 [data-scroll-reveal="visible"] {
   opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+[data-scroll-reveal="settled"] {
+  opacity: 1;
+  transform: none;
+  will-change: auto;
+  transition: none;
 }
 
 [data-scroll-reveal]:focus-within {
   opacity: 1;
+  transform: none;
   transition: none;
+}
+
+/* Scoped Swiss editorial monograph typography & registration ticks for /home-v2.
+ * Leaves global VT323/Handjet routes untouched while testing a sharper grotesque +
+ * technical mono + pixel-accent hierarchy. */
+.monograph-page {
+  --mono-sans: "Instrument Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --mono-code: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  /* True grotesque optical scale (overrides Handjet's inflated @theme compensation) */
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.45;
+  --text-sm: 0.9375rem;
+  --text-sm--line-height: 1.55;
+  --text-base: 1.03125rem;
+  --text-base--line-height: 1.6;
+  --text-lg: 1.1875rem;
+  --text-lg--line-height: 1.45;
+  font-family: var(--mono-sans);
+  font-size: 0.96875rem;
+  line-height: 1.62;
+  font-variation-settings: normal;
+  -webkit-font-smoothing: antialiased;
+}
+
+.monograph-page h1,
+.monograph-page h2,
+.monograph-page h3,
+.monograph-page h4 {
+  font-family: var(--mono-sans);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+
+.monograph-display {
+  font-family: var(--mono-sans);
+  font-weight: 500;
+  font-size: clamp(2.25rem, 1.4rem + 2.8vw, 3.85rem);
+  line-height: 1.03;
+  letter-spacing: -0.038em;
+  text-wrap: balance;
+}
+
+.monograph-section-title {
+  font-family: var(--mono-sans);
+  font-weight: 500;
+  font-size: clamp(1.65rem, 1.25rem + 1.2vw, 2.35rem);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.monograph-card-title {
+  font-family: var(--mono-sans);
+  font-weight: 500;
+  font-size: clamp(1.25rem, 1.05rem + 0.55vw, 1.65rem);
+  line-height: 1.16;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.monograph-mono {
+  font-family: var(--mono-code);
+  font-size: 0.75rem;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+}
+
+.monograph-pixel {
+  font-family: var(--font-heading);
+  letter-spacing: 0.04em;
+}
+
+.monograph-page input,
+.monograph-page textarea {
+  font-family: var(--mono-sans);
+  font-size: 0.96875rem;
+}
+
+.monograph-page form button,
+.monograph-page form a {
+  font-family: var(--mono-sans);
+  font-size: 0.875rem;
 }
 
 /* Mobile touch optimizations */
@@ -377,7 +1920,8 @@ select:focus-visible {
     opacity: 1;
     transition: none;
   }
-  .home-intro-copy {
+  .home-intro-copy,
+  .home-intro-logo {
     transform: none;
     filter: none;
     will-change: auto;

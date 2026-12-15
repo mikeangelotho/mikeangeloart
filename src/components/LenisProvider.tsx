@@ -25,18 +25,43 @@ export default function LenisProvider(props: { children: any }) {
   const callbacks = new Set<RafCallback>();
   let rafId = 0;
   let lastTime = 0;
+  let reducedMotion = false;
+  let tabHidden = false;
+  let mounted = false;
+  let rafStep: ((time: number) => void) | undefined;
   let lastPath: string | undefined;
   let pendingRouteAnchor: URL | undefined;
   let historyNavigation = false;
   let historyFrame = 0;
   let cancelAnchorWait = () => {};
 
+  const shouldRunRaf = () => mounted && !tabHidden && (!reducedMotion || callbacks.size > 0);
+
+  const stopRafLoop = () => {
+    if (rafId) {
+      cancelAnimationFrame(rafId);
+      rafId = 0;
+    }
+    lastTime = 0;
+  };
+
+  const syncRafLoop = () => {
+    if (shouldRunRaf()) {
+      if (!rafId && rafStep) {
+        lastTime = 0;
+        rafId = requestAnimationFrame(rafStep);
+      }
+    } else {
+      stopRafLoop();
+    }
+  };
+
   const scrollTo = (target: HTMLElement | number, immediate = false, focus = true) => {
     const scrolling = lenisInstance();
     if (!scrolling) return;
     synchronizeScroll(scrolling);
     scrolling.scrollTo(target, {
-      immediate,
+      immediate: immediate || reducedMotion,
       duration: 1.1,
       onComplete: focus ? () => focusScrollTarget(target) : undefined,
     });
@@ -91,12 +116,13 @@ export default function LenisProvider(props: { children: any }) {
 
   onMount(() => {
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    reducedMotion = motion.matches;
     const lenis = new Lenis({
       duration: 1.25,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       orientation: "vertical",
       gestureOrientation: "vertical",
-      smoothWheel: !motion.matches,
+      smoothWheel: !reducedMotion,
       wheelMultiplier: 1,
       touchMultiplier: 2,
       autoRaf: false,
@@ -114,8 +140,10 @@ export default function LenisProvider(props: { children: any }) {
     });
 
     const handleMotionChange = () => {
-      lenis.options.smoothWheel = !motion.matches;
+      reducedMotion = motion.matches;
+      lenis.options.smoothWheel = !reducedMotion;
       lenis.scrollTo(window.scrollY, { immediate: true });
+      syncRafLoop();
     };
     motion.addEventListener("change", handleMotionChange);
 
@@ -166,30 +194,50 @@ export default function LenisProvider(props: { children: any }) {
       cancelAnchorWait();
       if (lenis.isScrolling === "smooth") synchronizeScroll(lenis);
     };
+    const handleVisibilityChange = () => {
+      tabHidden = document.hidden;
+      syncRafLoop();
+    };
+    tabHidden = document.hidden;
+    document.addEventListener("visibilitychange", handleVisibilityChange);
     document.addEventListener("click", handleAnchorClick, true);
     window.addEventListener("popstate", handleHistory, true);
     window.addEventListener("hashchange", handleHistory);
     window.addEventListener("keydown", handleScrollKey);
 
-    const raf = (time: number) => {
+    rafStep = (time: number) => {
+      if (!shouldRunRaf()) {
+        rafId = 0;
+        lastTime = 0;
+        return;
+      }
       const delta = lastTime ? Math.max(time - lastTime, 4) : 16;
       lastTime = time;
-      lenis.raf(time);
+      if (!reducedMotion) lenis.raf(time);
       callbacks.forEach((callback) => callback(time, delta));
-      rafId = requestAnimationFrame(raf);
+      if (shouldRunRaf()) {
+        rafId = requestAnimationFrame(rafStep!);
+      } else {
+        rafId = 0;
+        lastTime = 0;
+      }
     };
-    rafId = requestAnimationFrame(raf);
+    mounted = true;
+    syncRafLoop();
 
     onCleanup(() => {
+      mounted = false;
+      rafStep = undefined;
+      stopRafLoop();
       removeScrollHandoff();
       cancelAnchorWait();
       cancelAnimationFrame(historyFrame);
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
       document.removeEventListener("click", handleAnchorClick, true);
       window.removeEventListener("popstate", handleHistory, true);
       window.removeEventListener("hashchange", handleHistory);
       window.removeEventListener("keydown", handleScrollKey);
       motion.removeEventListener("change", handleMotionChange);
-      cancelAnimationFrame(rafId);
       lenis.destroy();
       callbacks.clear();
     });
@@ -225,7 +273,11 @@ export default function LenisProvider(props: { children: any }) {
       scrollToTop,
       registerCallback: (callback) => {
         callbacks.add(callback);
-        return () => callbacks.delete(callback);
+        syncRafLoop();
+        return () => {
+          callbacks.delete(callback);
+          syncRafLoop();
+        };
       },
     }}>
       {props.children}

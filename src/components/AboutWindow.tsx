@@ -107,7 +107,7 @@ export default function AboutWindow(props: {
         <button
           type="button"
           data-window-title
-          class="min-h-11 min-w-0 flex-1 truncate px-4 text-left font-mono text-xs lg:cursor-grab lg:touch-none"
+          class="min-h-11 min-w-0 flex-1 truncate px-4 text-left font-mono text-[0.875rem] lg:cursor-grab lg:touch-none"
           aria-label={`${desktop() ? "Focus and move" : "Focus"} ${props.label} window`}
           onPointerDown={drag}
           onKeyDown={keyMove}

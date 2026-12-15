@@ -46,26 +46,34 @@ test("published portfolio preserves the authored database order, copy and existi
   const original = freshDatabase();
   const portfolio = toPortfolio(parseContentDatabase(original));
   assert.deepEqual(portfolio.map((project) => project.slug), [
+    "edgar-studio",
     "loopwell-the-space-for-well-being",
-    "bahlsen-drone-drop-pop-up",
     "benzel-busch-mercedes-benz-marketing",
-    "blauner-fitness-fuel-your-fitness-fire",
-    "benzel-busch-seasonal-road-trip-series",
+    "bahlsen-drone-drop-pop-up",
+    "louka",
     "gym-source-your-home-your-gym",
+    "benzel-busch-seasonal-road-trip-series",
+    "blauner-fitness-fuel-your-fitness-fire",
     "bahlsen-secret-stash",
   ]);
-  assert.deepEqual(portfolio.map((project) => project.slug), original.caseStudies.map((project) => project.slug));
+  const publicSource = original.caseStudies.filter((project) => project.visibility === "public");
+  assert.deepEqual(portfolio.map((project) => project.slug), publicSource.map((project) => project.slug));
   for (const [index, project] of portfolio.entries()) {
-    const source = original.caseStudies[index];
+    const source = publicSource[index];
     assert.equal(project.projectObjective, source.objective);
     assert.deepEqual(project.introParagraphs, source.intro);
     assert.deepEqual(project.caseStudy, source.contribution);
     assert.equal(project.cover, source.cover.src);
     assert.deepEqual(project.projectVideos.map((video) => video.url), source.videos.map((video) => video.src));
+    assert.deepEqual(project.architecture, source.architecture);
+    assert.deepEqual(project.liveUrl, source.liveUrl);
   }
-  assert.match(portfolio[0].caseStudy.summary, /helped develop Loopwell's logo/);
-  assert.ok(portfolio[1].projectKeypoints.some((section) => section.title === "Digital and promotional design"));
+  assert.match(portfolio[0].caseStudy.summary, /SolidStart 2/);
+  assert.match(portfolio[1].caseStudy.summary, /Squarespace website with custom JavaScript integrations/);
   assert.ok(portfolio[2].projectKeypoints.some((section) => section.title === "Commercial editing and motion"));
+  assert.ok(portfolio[3].projectKeypoints.some((section) => section.title === "Digital and promotional design"));
+  assert.equal(portfolio[4].liveUrl?.href, "https://eyeamlouka.com/");
+  assert.match(portfolio[4].caseStudy.summary, /SolidStart \+ Cloudflare Workers/);
   assert.deepEqual(original, database, "validation and presentation leave the editable database untouched");
 });
 
@@ -80,7 +88,9 @@ test("featured artwork stays selected when sections and media are reordered", ()
 });
 
 test("card summaries retain featured artwork without sending every project's walkthrough", () => {
-  const full = toPortfolio(parseContentDatabase(freshDatabase()));
+  const source = freshDatabase();
+  source.caseStudies[0].liveUrl = { label: "Visit site", href: "https://example.com" };
+  const full = toPortfolio(parseContentDatabase(source));
   const summaries = summarizePortfolio(full);
   assert.deepEqual(summaries.map((project) => project.slug), full.map((project) => project.slug));
   for (const [index, summary] of summaries.entries()) {
@@ -90,18 +100,22 @@ test("card summaries retain featured artwork without sending every project's wal
     assert.deepEqual(summary.projectVideos, []);
     assert.equal(summary.mainKeypointMedia, undefined);
     assert.equal(summary.mainKeypointDescription, "");
+    assert.equal(summary.architecture, undefined);
+    assert.deepEqual(summary.liveUrl, full[index].liveUrl);
   }
   assert.ok(full[0].projectKeypoints.length > 0, "summary projection preserves the full detail data");
+  assert.ok(full[0].architecture && full[0].architecture.steps.length > 0, "full portfolio retains system architecture");
 });
 
 test("hidden client projects are excluded from portfolio routes and sitemap entries", () => {
   const source = freshDatabase();
+  const initialPublicCount = source.caseStudies.filter((project) => project.visibility === "public").length;
   source.caseStudies[0].visibility = "hidden";
   const projects = toPortfolio(parseContentDatabase(source));
-  assert.equal(projects.length, source.caseStudies.length - 1);
+  assert.equal(projects.length, initialPublicCount - 1);
   assert.ok(projects.every((project) => project.slug !== source.caseStudies[0].slug));
   const xml = buildSitemap(projects);
-  assert.doesNotMatch(xml, /loopwell-the-space-for-well-being/);
+  assert.doesNotMatch(xml, /edgar-studio/);
   assert.equal((xml.match(/<url>/g) ?? []).length, 4 + projects.length);
 });
 

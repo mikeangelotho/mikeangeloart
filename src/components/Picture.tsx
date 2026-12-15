@@ -7,6 +7,7 @@ interface PictureProps {
   alt: string;
   class?: string;
   loading?: "lazy" | "eager";
+  fetchPriority?: "high" | "low" | "auto";
   width?: number | string;
   height?: number | string;
   onClick?: (event: MouseEvent | KeyboardEvent, displayedUrl: string) => void;
@@ -73,6 +74,7 @@ export function ResponsivePicture(props: ResponsivePictureProps) {
         alt={props.alt}
         class={props.class}
         loading={props.loading || "lazy"}
+        fetchpriority={props.fetchPriority}
         decoding="async"
         sizes={props.sizes}
         width={props.width}

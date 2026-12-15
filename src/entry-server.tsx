@@ -9,6 +9,8 @@ export default createHandler(() => (
           <meta charset="utf-8" />
           <meta name="viewport" content="width=device-width, initial-scale=1" />
           <link rel="describedby" href="/llms.txt" type="text/plain" />
+          <link rel="preconnect" href="https://cdn.mikeangelo.art" crossorigin="anonymous" />
+          <link rel="dns-prefetch" href="https://video.gumlet.io" />
           <link rel="preload" href="/fonts/VT323-Regular.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
           <link rel="preload" href="/fonts/Handjet-VariableFont_ELGR,ELSH,wght.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
           <script>{`(function () {

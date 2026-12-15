@@ -7,53 +7,109 @@ import {
   onMount,
   Show,
 } from "solid-js";
+import BgGradient from "~/components/BgGradient";
 import Icon from "~/components/Icon";
-import ActionIcon from "~/components/ActionIcon";
 import ThemeToggle from "~/components/ThemeToggle";
+import { siteContent } from "~/content/site-content";
 
 const links = [
-  { label: "Portfolio", slug: "/projects" },
-  { label: "Projects", slug: "/personal" },
-  { label: "About", slug: "/about" },
+  {
+    label: "Work",
+    subtitle: "Selected case studies",
+    slug: "/projects",
+  },
+  {
+    label: "Builds",
+    subtitle: "Software & creative tech",
+    slug: "/personal",
+  },
+  {
+    label: "About",
+    subtitle: "Profile, experience & stack",
+    slug: "/about",
+  },
 ];
 
+/**
+ * On-brand crisp pixel-matrix menu/close icon mirroring the site's staggered
+ * micro-square equalizer motif (shape-rendering="crispEdges", zero rounding).
+ */
+function MenuGlyph(props: { open?: boolean }) {
+  return (
+    <Show
+      when={props.open}
+      fallback={
+        <svg
+          aria-hidden="true"
+          {...{ focusable: "false" }}
+          width="19"
+          height="13"
+          viewBox="0 0 19 13"
+          fill="currentColor"
+          shape-rendering="crispEdges"
+          class="nav-menu-glyph inline-block shrink-0"
+        >
+          {/* Row 1: 5 crisp 3x3 pixel tiles (full signal) */}
+          <rect x="0" y="0" width="3" height="3" />
+          <rect x="4" y="0" width="3" height="3" />
+          <rect x="8" y="0" width="3" height="3" />
+          <rect x="12" y="0" width="3" height="3" />
+          <rect x="16" y="0" width="3" height="3" />
+          {/* Row 2: 4 staggered 3x3 tiles (+ 5th hover tile) */}
+          <rect x="0" y="5" width="3" height="3" opacity="0.86" />
+          <rect x="4" y="5" width="3" height="3" opacity="0.86" />
+          <rect x="8" y="5" width="3" height="3" opacity="0.86" />
+          <rect x="12" y="5" width="3" height="3" opacity="0.86" />
+          <rect x="16" y="5" width="3" height="3" class="nav-menu-glyph__ext-b" />
+          {/* Row 3: 3 staggered 3x3 tiles (+ 4th hover tile) */}
+          <rect x="0" y="10" width="3" height="3" opacity="0.62" />
+          <rect x="4" y="10" width="3" height="3" opacity="0.62" />
+          <rect x="8" y="10" width="3" height="3" opacity="0.62" />
+          <rect x="12" y="10" width="3" height="3" class="nav-menu-glyph__ext-c" />
+        </svg>
+      }
+    >
+      <svg
+        aria-hidden="true"
+        {...{ focusable: "false" }}
+        width="15"
+        height="15"
+        viewBox="0 0 15 15"
+        fill="currentColor"
+        shape-rendering="crispEdges"
+        class="inline-block shrink-0"
+      >
+        {/* Symmetrical 3x3 corner-connected pixel close mark */}
+        <rect x="0" y="0" width="3" height="3" />
+        <rect x="12" y="0" width="3" height="3" />
+        <rect x="3" y="3" width="3" height="3" />
+        <rect x="9" y="3" width="3" height="3" />
+        <rect x="6" y="6" width="3" height="3" />
+        <rect x="3" y="9" width="3" height="3" />
+        <rect x="9" y="9" width="3" height="3" />
+        <rect x="0" y="12" width="3" height="3" />
+        <rect x="12" y="12" width="3" height="3" />
+      </svg>
+    </Show>
+  );
+}
+
 export default function Navbar() {
-  let nav!: HTMLElement;
-  let logoEl!: HTMLDivElement;
   let menuButton!: HTMLButtonElement;
   let menuDialog: HTMLDialogElement | undefined;
-  let wordmark!: HTMLSpanElement;
   const location = useLocation();
+  const [scrolled, setScrolled] = createSignal(false);
   const [showMobileMenu, setShowMobileMenu] = createSignal(false);
-  const [menuButtonBounds, setMenuButtonBounds] = createSignal({ top: 0, left: 0, width: 44, height: 44 });
-  const measureMenuButton = () => {
-    const { top, left, width, height } = menuButton.getBoundingClientRect();
-    setMenuButtonBounds({ top, left, width, height });
-  };
+
+  const isLinkActive = (slug: string) =>
+    location.pathname === slug ||
+    (slug === "/projects" && location.pathname.startsWith("/projects/"));
 
   onMount(() => {
-    const scrollClasses = [
-      "backdrop-blur-xl",
-      "backdrop-brightness-120",
-      "backdrop-saturate-200",
-      "lg:mt-3",
-      "lg:hover:translate-y-1",
-      "dark:lg:border-white/10",
-      "lg:border-black/5",
-      "bg-white/50",
-      "dark:bg-black/80",
-      "lg:max-w-xl",
-    ];
     let scrollFrame = 0;
     const updateNav = () => {
       scrollFrame = 0;
-      const scrolled = window.scrollY > 200;
-      nav.classList.toggle("mix-blend-difference", !scrolled);
-      logoEl.classList.toggle("not-dark:invert", scrolled);
-      logoEl.classList.toggle("px-4", scrolled);
-      logoEl.classList.toggle("my-4", !scrolled);
-      wordmark.classList.toggle("opacity-0", scrolled);
-      scrollClasses.forEach((name) => nav.classList.toggle(name, scrolled));
+      setScrolled(window.scrollY > 200);
     };
     const handleScroll = () => {
       if (!scrollFrame) scrollFrame = requestAnimationFrame(updateNav);
@@ -61,7 +117,6 @@ export default function Navbar() {
     const desktop = window.matchMedia("(min-width: 1024px)");
     const handleResize = () => {
       if (desktop.matches) setShowMobileMenu(false);
-      else if (showMobileMenu()) measureMenuButton();
     };
     updateNav();
     window.addEventListener("scroll", handleScroll, { passive: true });
@@ -80,7 +135,7 @@ export default function Navbar() {
       queueMicrotask(() => {
         if (!showMobileMenu() || !menuDialog?.isConnected) return;
         menuDialog.showModal();
-        menuDialog.querySelector<HTMLAnchorElement>("ul a")?.focus();
+        menuDialog.querySelector<HTMLAnchorElement>("nav ul a")?.focus();
       });
       onCleanup(() => {
         menuDialog?.close();
@@ -100,13 +155,23 @@ export default function Navbar() {
   return (
     <>
       <nav
-        ref={nav}
         aria-label="Main navigation"
-        class="mix-blend-difference border border-transparent z-100 top-0 max-w-7xl inset-x-0 mx-auto fixed transition-all duration-1500 ease-in-out"
+        class={`z-100 top-0 inset-x-0 mx-auto fixed bg-transparent text-black dark:text-white transition-all duration-1000 ease-out ${
+          scrolled()
+            ? "lg:mt-2 lg:max-w-3xl"
+            : "max-w-7xl"
+        }`}
       >
         <div
-          ref={logoEl}
-          class="flex justify-between items-center py-2 w-full transition-all duration-1500 ease-in-out my-4 not-xl:px-4"
+          aria-hidden="true"
+          class={`nav-feather-backdrop transition-opacity duration-1000 ease-out ${
+            scrolled() ? "opacity-100" : "opacity-0"
+          }`}
+        />
+        <div
+          class={`relative z-10 flex justify-between items-center py-2 w-full transition-all duration-1000 ease-out ${
+            scrolled() ? "px-4" : "my-4 not-xl:px-4"
+          }`}
         >
           <A
             href="/"
@@ -118,59 +183,79 @@ export default function Navbar() {
               loading="eager"
               width="36"
               height="36"
-              class="w-9 h-9"
+              class="w-9 h-9 shrink-0 not-dark:invert transition-all duration-500 ease-out"
               alt=""
             />
             <span
-              ref={wordmark}
               aria-hidden="true"
-              class="font-sans text-xs tracking-[2px] group-hover:opacity-100 group-focus-visible:opacity-100 def__animate text-white uppercase"
+              class={`font-sans text-base tracking-[0.14em] uppercase transition-opacity duration-500 ease-out ${
+                scrolled()
+                  ? "opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100"
+                  : "opacity-100"
+              }`}
             >
-              Mike Angelo
+              {siteContent.name}
             </span>
           </A>
-          <div class="hidden lg:flex gap-6 items-center">
-            <ul class="flex gap-3 items-center text-white">
+
+          <div class="hidden lg:flex items-center gap-4">
+            <ul class="flex items-center gap-2.5">
               <For each={links}>
                 {(link) => (
                   <li>
                     <A
-                      class={`block px-2 py-1 text-sm transition-colors hover:bg-white hover:text-black ${
-                        location.pathname === link.slug
-                          ? "border-b border-white/20"
-                          : ""
-                      }`}
+                      class="inline-flex items-center px-1.5 py-0.5 leading-tight text-base tracking-wide transition-colors duration-200 hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black"
                       aria-current={
                         location.pathname === link.slug ? "page" : undefined
                       }
                       href={link.slug}
                     >
-                      {link.label}
+                      <span
+                        class={
+                          isLinkActive(link.slug) ? "eq-active" : undefined
+                        }
+                      >
+                        {link.label}
+                      </span>
                     </A>
                   </li>
                 )}
               </For>
-              <li>
-                <Icon name="github" width={20} height={20} />
-              </li>
             </ul>
+
+            <div class="flex items-center gap-2">
+              <span
+                aria-hidden="true"
+                class={`w-px bg-current/20 transition-[height] duration-700 ease-in-out ${
+                  scrolled() ? "h-4" : "h-9"
+                }`}
+              />
+              <div class="flex items-center">
+                <Icon name="linkedin" width={18} height={18} />
+                <Icon name="github" width={18} height={18} />
+                <ThemeToggle />
+              </div>
+            </div>
           </div>
+
           <button
             ref={menuButton}
             type="button"
-            class="cursor-pointer border border-white text-sm font-bold text-white min-h-11 min-w-11 def__animate lg:hidden flex items-center justify-center"
-            onClick={() => {
-              measureMenuButton();
-              setShowMobileMenu((open) => !open);
-            }}
-            aria-label="Toggle navigation menu"
+            class={`nav-menu-trigger group relative cursor-pointer border text-current h-9 w-9 after:absolute after:-inset-1 after:content-[''] transition-colors duration-200 lg:hidden flex items-center justify-center hover:bg-black hover:text-white hover:border-black dark:hover:bg-white dark:hover:text-black dark:hover:border-white ${
+              scrolled()
+                ? "border-black/15 dark:border-white/15 bg-transparent"
+                : "border-black/20 dark:border-white/20 bg-white/40 dark:bg-black/30 backdrop-blur-md"
+            }`}
+            onClick={() => setShowMobileMenu((open) => !open)}
+            aria-label="Open navigation menu"
             aria-expanded={showMobileMenu()}
             aria-controls="mobile-navigation"
           >
-            <ActionIcon name="menu" size={20} />
+            <MenuGlyph />
           </button>
         </div>
       </nav>
+
       <Show when={showMobileMenu()}>
         <dialog
           ref={menuDialog}
@@ -180,48 +265,140 @@ export default function Navbar() {
             event.preventDefault();
             setShowMobileMenu(false);
           }}
-          class="fixed inset-0 m-0 w-screen h-dvh max-w-none max-h-none border-0 p-0 bg-white dark:bg-black text-black dark:text-white overflow-y-auto"
+          class="mobile-menu-dialog fixed inset-0 m-0 w-screen h-dvh max-w-none max-h-none border-0 p-0 bg-transparent text-black dark:text-white overflow-hidden"
           data-lenis-prevent
         >
-          <button
-            type="button"
-            class="fixed min-h-11 min-w-11 border border-current text-sm font-bold flex items-center justify-center cursor-pointer"
-            style={{
-              top: `${menuButtonBounds().top}px`,
-              left: `${menuButtonBounds().left}px`,
-              width: `${menuButtonBounds().width}px`,
-              height: `${menuButtonBounds().height}px`,
-            }}
-            aria-label="Close navigation menu"
-            onClick={() => setShowMobileMenu(false)}
-          >
-            <ActionIcon name="close" size={20} />
-          </button>
-          <div class="pt-[20vh] sm:pt-[30vh] pb-12 flex flex-col gap-4 sm:gap-6 items-end px-6 sm:px-12 md:px-24">
-            <ul class="flex flex-col gap-6 items-end">
-              <For each={links}>
-                {(link) => (
-                  <li class="type-title text-right">
-                    <A
-                      class="inline-flex min-h-12 items-center hover:underline"
-                      href={link.slug}
-                      aria-current={
-                        location.pathname === link.slug ? "page" : undefined
-                      }
-                      onClick={() => setShowMobileMenu(false)}
-                    >
-                      {link.label}
-                    </A>
-                  </li>
-                )}
-              </For>
-              <li class="not-dark:invert">
-                <Icon name="github" width={24} height={24} />
-              </li>
-              <li>
-                <ThemeToggle onClick={() => setShowMobileMenu(false)} />
-              </li>
-            </ul>
+          <div class="mobile-menu-surface flex h-full w-full flex-col">
+            {/* Top header bar aligned subpixel-for-subpixel with <Navbar /> */}
+            <header
+              class={`flex w-full shrink-0 items-center justify-between border-x border-transparent border-b border-b-black/15 px-4 dark:border-b-white/15 ${
+                scrolled()
+                  ? "pt-[calc(0.5rem+1px)] pb-2"
+                  : "pt-[calc(1.5rem+1px)] pb-6"
+              }`}
+            >
+              <A
+                href="/"
+                aria-label="Mike Angelo home"
+                onClick={() => setShowMobileMenu(false)}
+                class="group font-sans flex items-center min-h-11 gap-3"
+              >
+                <img
+                  src="https://cdn.mikeangelo.art/MA_Logo_SharpMA_White.svg"
+                  loading="eager"
+                  width="36"
+                  height="36"
+                  class="w-9 h-9 shrink-0 not-dark:invert"
+                  alt=""
+                />
+                <span
+                  aria-hidden="true"
+                  class="font-sans text-base tracking-[0.14em] uppercase"
+                >
+                  {siteContent.name}
+                </span>
+              </A>
+
+              <button
+                type="button"
+                class="relative cursor-pointer h-9 w-9 after:absolute after:-inset-1 after:content-[''] border border-black bg-black text-white dark:border-white dark:bg-white dark:text-black flex items-center justify-center transition-opacity duration-150 hover:opacity-80"
+                aria-label="Close navigation menu"
+                onClick={() => setShowMobileMenu(false)}
+              >
+                <MenuGlyph open />
+              </button>
+            </header>
+
+            {/* Full-width slim living dither horizon seam echoing the hero & contact composer */}
+            <div
+              aria-hidden="true"
+              class="relative h-2 w-full shrink-0 overflow-hidden border-b border-black/15 dark:border-white/15"
+            >
+              <BgGradient variant="compact" />
+            </div>
+
+            {/* Main navigation column aligned cleanly to the header grid */}
+            <div class="flex min-h-0 flex-1 flex-col justify-between overflow-y-auto">
+              <nav
+                aria-label="Mobile pages"
+                class="flex flex-1 flex-col justify-center px-4 py-4 sm:px-6"
+              >
+                <ul class="flex flex-col border-y border-black/15 divide-y divide-black/10 dark:border-white/15 dark:divide-white/10">
+                  <For each={links}>
+                    {(link, index) => {
+                      const active = () => isLinkActive(link.slug);
+                      return (
+                        <li
+                          class="mobile-menu-item"
+                          style={{ "--menu-index": `${index()}` }}
+                        >
+                          <A
+                            href={link.slug}
+                            aria-current={
+                              location.pathname === link.slug
+                                ? "page"
+                                : undefined
+                            }
+                            onClick={() => setShowMobileMenu(false)}
+                            class={`group flex items-center justify-between gap-3 border-l-2 py-3 pl-3 pr-2 transition-colors duration-150 ${
+                              active()
+                                ? "border-l-black bg-black/[0.04] dark:border-l-white dark:bg-white/[0.05]"
+                                : "border-l-transparent hover:border-l-black/55 hover:bg-black/[0.03] dark:hover:border-l-white/60 dark:hover:bg-white/[0.04]"
+                            }`}
+                          >
+                            <div class="flex min-w-0 flex-col">
+                              <span class="type-title leading-none text-black dark:text-white">
+                                <span
+                                  class={
+                                    active()
+                                      ? "eq-active eq-active--lg"
+                                      : "eq-link eq-link--lg"
+                                  }
+                                >
+                                  {link.label}
+                                </span>
+                              </span>
+                              <span class="mt-1 text-xs text-black/65 dark:text-white/65">
+                                {link.subtitle}
+                              </span>
+                            </div>
+
+                            <Show when={active()}>
+                              <span
+                                aria-hidden="true"
+                                class="h-2 w-2 shrink-0 bg-black dark:bg-white"
+                              />
+                            </Show>
+                          </A>
+                        </li>
+                      );
+                    }}
+                  </For>
+                </ul>
+              </nav>
+
+              {/* Bottom utility bar: borderless icon controls matching desktop navbar */}
+              <div class="flex shrink-0 items-center justify-between gap-4 border-t border-black/15 px-4 pt-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))] dark:border-white/15 sm:px-6">
+                <div class="-ml-3 inline-flex items-center">
+                  <Icon
+                    name="linkedin"
+                    width={18}
+                    height={18}
+                    class="hover:translate-y-0 hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-colors duration-150"
+                  />
+                  <Icon
+                    name="github"
+                    width={18}
+                    height={18}
+                    class="hover:translate-y-0 hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-colors duration-150"
+                  />
+                </div>
+
+                <ThemeToggle
+                  class="-mr-3 border-none hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-colors duration-150"
+                />
+              </div>
+            </div>
           </div>
         </dialog>
       </Show>

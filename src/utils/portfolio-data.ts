@@ -53,6 +53,8 @@ export function toPortfolio(db: ContentDatabase): PortfolioCollection[] {
       featuredMedia: project.featuredMediaIds.map((id) => assets.get(id)!),
       projectKeypoints: keypoints,
       projectVideos: project.videos.map((asset) => film(asset, project.client.name)),
+      architecture: project.architecture,
+      liveUrl: project.liveUrl,
     };
   });
 }
@@ -70,6 +72,7 @@ export function summarizePortfolio(projects: PortfolioCollection[]): PortfolioCo
     mainKeypointMedia: undefined,
     introParagraphs: [],
     mainKeypointDescription: "",
+    architecture: undefined,
     caseStudy: project.caseStudy ? {
       role: project.caseStudy.role,
       summary: project.caseStudy.summary,

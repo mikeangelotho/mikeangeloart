@@ -19,12 +19,17 @@ export const fetchPersonalProjectTeasers = query(async () => {
   ];
 
   return ordered.flatMap((project) => {
-    const screenshot = project.screenshots.find((image) => !!image.src);
+    const screenshots = project.screenshots.filter((image) => !!image.src).slice(0, 4);
+    const screenshot = screenshots[0];
     return screenshot ? [{
       id: project.id,
       title: project.title,
+      category: project.category,
+      status: project.status,
+      stack: project.stack,
       summary: project.summary,
       screenshot,
+      screenshots,
     }] : [];
   }).slice(0, 3);
 }, "personal-project-teasers");

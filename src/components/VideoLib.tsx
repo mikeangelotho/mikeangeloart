@@ -54,20 +54,20 @@ export default function VideoLib(props: VideoLibProps) {
             </div>
           )}
         </Show>
-        <div class="flex items-center justify-between mb-4">
-          <div>
-            <p class="text-sm text-black/50 dark:text-white/50 mt-1">
-              {videoArray()?.length} {videoArray()?.length === 1 ? "video" : "videos"}
-            </p>
-          </div>
-          <Show when={(videoArray()?.length || 0) > 1}>
+        <Show when={(videoArray()?.length || 0) > 1}>
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <p class="text-sm text-black/65 dark:text-white/70 mt-1">
+                {videoArray()?.length} videos
+              </p>
+            </div>
             <div class="flex gap-2">
               <button
                 type="button"
                 onClick={() => setIsGridView(true)}
                 class={`min-h-11 min-w-11 p-2 transition-all flex justify-center items-center ${isGridView()
                   ? "bg-black dark:bg-white text-white dark:text-black"
-                  : "bg-black/3 dark:bg-white/3 text-black/50 dark:text-white/50 hover:bg-black/8 dark:hover:bg-white/8"
+                  : "bg-black/3 dark:bg-white/3 text-black/65 dark:text-white/70 hover:bg-black/8 dark:hover:bg-white/8"
                   }`}
                 aria-label="Grid view"
                 aria-pressed={isGridView()}
@@ -81,7 +81,7 @@ export default function VideoLib(props: VideoLibProps) {
                 onClick={() => setIsGridView(false)}
                 class={`min-h-11 min-w-11 p-2 transition-all flex justify-center items-center ${!isGridView()
                   ? "bg-black dark:bg-white text-white dark:text-black"
-                  : "bg-black/3 dark:bg-white/3 text-black/50 dark:text-white/50 hover:bg-black/8 dark:hover:bg-white/8"
+                  : "bg-black/3 dark:bg-white/3 text-black/65 dark:text-white/70 hover:bg-black/8 dark:hover:bg-white/8"
                   }`}
                 aria-label="List view"
                 aria-pressed={!isGridView()}
@@ -91,9 +91,8 @@ export default function VideoLib(props: VideoLibProps) {
                 </svg>
               </button>
             </div>
-          </Show>
-        </div>
-        <Show when={isGridView()}>
+          </div>
+          <Show when={isGridView()}>
           <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
             <For each={videoArray()}>
               {(currentVideo) => {
@@ -193,7 +192,7 @@ export default function VideoLib(props: VideoLibProps) {
                       <p class={`text-sm font-normal truncate ${isSelected() ? "text-black dark:text-white" : "text-black/80 dark:text-white/80"}`}>
                         {currentVideo?.title}
                       </p>
-                      <p class="text-xs text-black/50 dark:text-white/50 truncate">
+                      <p class="text-xs text-black/65 dark:text-white/70 truncate">
                         {currentVideo?.client}
                       </p>
                       <Show when={currentVideo?.description}>
@@ -207,6 +206,7 @@ export default function VideoLib(props: VideoLibProps) {
               }}
             </For>
           </div>
+        </Show>
         </Show>
       </section>
     </Show>

@@ -3,6 +3,200 @@
   "schemaVersion": 3,
   "caseStudies": [
     {
+      "id": "edgar-studio",
+      "slug": "edgar-studio",
+      "title": "Edgar: Independent Design & Dev Studio",
+      "tags": [
+        "Brand Design",
+        "Web Design",
+        "Web Development",
+        "Creative Technology",
+        "Motion Design"
+      ],
+      "publishedAt": "2026-05-01",
+      "updatedAt": "2026-10-27",
+      "visibility": "public",
+      "client": {
+        "name": "Edgar",
+        "logo": {
+          "id": "edgar-studio-client-logo",
+          "type": "image",
+          "src": "/case-studies/edgar/logo.svg",
+          "alt": "Edgar sculptural Bitter E monogram",
+          "width": 64,
+          "height": 80
+        }
+      },
+      "cover": {
+        "id": "edgar-studio-cover",
+        "type": "image",
+        "src": "/case-studies/edgar/cover.webp",
+        "alt": "Edgar studio homepage featuring a real-time WebGL spring-physics contour field with floating platform integration nodes",
+        "width": 1600,
+        "height": 1000
+      },
+      "objective": "My independent design and development practice needed a flagship website that demonstrates craft directly in the browser—pairing custom typography, WebGL physics, D3 process diagrams, and tactile video walkthroughs with production Cloudflare edge delivery.",
+      "intro": [
+        "I designed and engineered Edgar from the ground up on SolidStart 2, Vite 8, Tailwind CSS 4, Three.js, GSAP, D3, and Nitro 3 for Cloudflare Workers/Pages. The hero runs a worker-offloaded batched WebGL contour field driven by pointer and scroll spring physics around an oversized Bitter glyph geometry.",
+        "Below the hero, editorial client spreads pair manually scrubbed walkthrough videos with always-visible project briefs, monolithic service cards, an optical-fiber integration loom (Stripe, Shopify, Cal.com, Beacons), D3 process illustrations, and a sculptural wireframe Bitter E footer."
+      ],
+      "contribution": {
+        "role": "Principal Creative Technologist & Web Developer",
+        "summary": "Designed the brand identity and engineered the flagship Edgar studio site using SolidStart 2, TypeScript, WebGL worker physics, GSAP, D3 process illustrations, Lenis scroll coordination, and Cloudflare edge rendering.",
+        "responsibilities": [
+          "Studio visual identity, typography system (Bitter, Space Grotesk, Geist), and art direction",
+          "Worker-offloaded 60fps WebGL contour physics engine with Canvas2D compatibility fallback",
+          "Interactive scrubbable client walkthrough video player and Lenis + GSAP scroll coordination",
+          "D3 SVG deliverable illustrations and optical-fiber integration loom diagram",
+          "Cloudflare Workers/Pages prerendering, security headers, and automated Playwright/HTTP verification"
+        ],
+        "collaborators": [
+          "Solo design and engineering build"
+        ],
+        "deliverables": [
+          "Worker-offloaded WebGL spring-physics hero contour field",
+          "Scrubbable project walkthrough showcase with sticky fiber index rail",
+          "Monolithic service cards and fiber-optic integration diagram",
+          "Continuous D3 process diagram (Discover, Design, Build, Launch)",
+          "Sculptural wireframe Bitter E footer and inline inquiry workflow"
+        ],
+        "tools": [
+          "SolidJS / SolidStart",
+          "TypeScript",
+          "WebGL / Three.js",
+          "GSAP",
+          "D3.js",
+          "Tailwind CSS",
+          "Cloudflare Workers",
+          "Playwright"
+        ]
+      },
+      "results": [
+        {
+          "value": "60fps WebGL worker engine",
+          "label": "Batched contour physics with Canvas2D fallback"
+        },
+        {
+          "value": "68 automated checks",
+          "label": "HTTP, metadata, headers, and Playwright UI verification"
+        },
+        {
+          "value": "Prerendered Cloudflare edge",
+          "label": "SolidStart 2 + Nitro 3 Workers & Pages delivery"
+        }
+      ],
+      "architecture": {
+        "title": "Worker-Offloaded WebGL & Cloudflare Edge Pipeline",
+        "steps": [
+          {
+            "label": "WebGL Physics Worker",
+            "detail": "Computes spring-physics contour field and radial ripples off the main thread at 60fps"
+          },
+          {
+            "label": "GSAP & Lenis Scroll",
+            "detail": "Coordinates smooth scroll velocity, work-rail progress, and late-weighted hero fade"
+          },
+          {
+            "label": "D3 & Fiber Diagrams",
+            "detail": "Renders SVG process deliverables and integration loom cables with reduced-motion states"
+          },
+          {
+            "label": "SolidStart + Nitro 3",
+            "detail": "Prerenders static HTML and deploys SSR/404 routes on Cloudflare Workers & Pages"
+          }
+        ],
+        "decisions": [
+          "Offloaded contour field spring simulation to a Web Worker with batched WebGL draw calls and a shared Canvas2D fallback so 60fps motion stays smooth without dropping geometry density.",
+          "Replaced autoplaying portfolio reels with a tactile drag-to-scrub walkthrough rail so visitors inspect live client sites at their own pace without losing vertical scroll."
+        ]
+      },
+      "videos": [],
+      "featuredMediaIds": [
+        "edgar-work-showcase",
+        "edgar-services-monoliths",
+        "edgar-d3-process"
+      ],
+      "sections": [
+        {
+          "id": "edgar-work-presentation",
+          "title": "Interactive Work Showcase & Scrubbable Walkthroughs",
+          "paragraphs": [
+            "Each featured client build pairs a drag-to-scrub website recording with an always-visible brief, numbered fiber index rail, and architectural line drawing—letting visitors inspect real interaction flows directly without modal friction."
+          ],
+          "media": [
+            {
+              "id": "edgar-work-showcase",
+              "type": "image",
+              "src": "/case-studies/edgar/work.webp",
+              "alt": "Edgar selected work spread showing AndrewJay scrubbable walkthrough player, brief, technology marks, and supporting gallery tray",
+              "width": 1600,
+              "height": 1000,
+              "caption": "Editorial client spread with drag-to-scrub walkthrough timeline, fiber work index, and supporting captures.",
+              "showOnHomepage": false
+            }
+          ]
+        },
+        {
+          "id": "edgar-services-and-loom",
+          "title": "Services Monoliths & Optical Fiber Integrations",
+          "paragraphs": [
+            "Services are framed through high-contrast typographic monoliths (Web design, Development, Shops & bookings) leading into an optical-fiber connection diagram mapping custom websites to Stripe, Shopify, Cal.com, and Beacons."
+          ],
+          "media": [
+            {
+              "id": "edgar-services-monoliths",
+              "type": "image",
+              "src": "/case-studies/edgar/services.webp",
+              "alt": "Edgar services section displaying monolithic Web design, Development, and Shops & bookings cards",
+              "width": 1600,
+              "height": 1000,
+              "caption": "High-contrast typographic service cards built around Bitter display forms and structural grids.",
+              "showOnHomepage": false
+            },
+            {
+              "id": "edgar-integrations-loom",
+              "type": "image",
+              "src": "/case-studies/edgar/integrations.webp",
+              "alt": "Edgar optical fiber integration loom linking custom websites to Stripe, Shopify, Cal.com, and Beacons",
+              "width": 1600,
+              "height": 1000,
+              "caption": "Optical fiber loom illustrating live commerce, scheduling, and booking integrations.",
+              "showOnHomepage": false
+            }
+          ]
+        },
+        {
+          "id": "edgar-process-and-footer",
+          "title": "D3 Process Story & Sculptural Wireframe Footer",
+          "paragraphs": [
+            "Four custom D3 SVG diagrams trace Discover, Design, Build, and Launch along a continuous fiber path, closing on a sculptural isometric wireframe Bitter E and an inline Web3Forms project inquiry flow."
+          ],
+          "media": [
+            {
+              "id": "edgar-d3-process",
+              "type": "image",
+              "src": "/case-studies/edgar/process.webp",
+              "alt": "Edgar D3 process diagrams for Discover, Design, Build, and Launch connected along a fiber wave",
+              "width": 1600,
+              "height": 1000,
+              "caption": "D3-rendered deliverable diagrams linked by a continuous scroll-responsive fiber path.",
+              "showOnHomepage": false
+            },
+            {
+              "id": "edgar-sculptural-footer",
+              "type": "image",
+              "src": "/case-studies/edgar/footer.webp",
+              "alt": "Edgar footer pairing an isometric wireframe Bitter E sculpture with an inline inquiry form and oversized Edgar wordmark",
+              "width": 1600,
+              "height": 1000,
+              "caption": "Sculptural wireframe Bitter E composition and inline project inquiry footer.",
+              "showOnHomepage": false
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "loopwell-the-space-for-well-being",
       "slug": "loopwell-the-space-for-well-being",
       "title": "Loopwell: The Space for Well-being",
@@ -39,18 +233,17 @@
       },
       "objective": "Loopwell was turning an empty building in Montclair, New Jersey into a wellness and event space. The brand and website needed to introduce the space and support events, memberships, reservations, and payments.",
       "intro": [
-        "I helped develop Loopwell's visual identity and created its promotional materials, video edits and motion assets. I designed and implemented landing pages and helped design and develop the event and membership website, adding custom integrations and scripts around its operational needs. Event teams, instructors and wellness partners contributed to the productions and experiences this work supported."
+        "Loopwell launched as a sister venture from Looney's founders, turning an empty building in Montclair into a thriving wellness and event destination. As Founding Art Director & Creative Technologist, I co-developed the brand identity, built and launched the event, membership, and booking website on Squarespace augmented with custom JavaScript integrations and bespoke interactive modules, and engineered multi-camera A/V and live-streaming workflows supporting 10+ weekly events alongside event films, motion graphics, and paid social campaigns."
       ],
       "contribution": {
-        "role": "Art Director & Designer",
-        "summary": "I helped develop Loopwell's logo and visual identity, designed promotional materials and landing pages, edited video, and created motion and paid social ads.",
+        "role": "Founding Art Director & Creative Technologist",
+        "summary": "Co-developed Loopwell's brand identity for the sister venture launched by Looney's founders, built and launched its Squarespace website with custom JavaScript integrations and bespoke interactive modules, and built multi-camera A/V and live-streaming workflows alongside event films, motion, and paid social creative.",
         "responsibilities": [
-          "Logo and visual identity development",
-          "Promotional visual design",
-          "Landing page design and implementation",
-          "Video editing and motion design",
-          "Paid social ad creative",
-          "Website design, custom integrations and scripts"
+          "Brand identity and logo co-development",
+          "Squarespace event, membership, and booking website with custom JavaScript modules",
+          "Promotional visual design and landing page implementation",
+          "Multi-camera A/V and live-streaming workflows for 10+ weekly events",
+          "Video editing, motion design, and paid social ad creative"
         ],
         "collaborators": [
           "Loopwell founders and creative team",
@@ -59,9 +252,19 @@
         ],
         "deliverables": [
           "Brand and promotional materials",
-          "Event, membership and e-commerce website",
-          "Landing pages",
-          "Event films, motion and social ads"
+          "Event, membership and booking website",
+          "Landing pages and bespoke interactive modules",
+          "Multi-camera live-stream workflows, event films, motion and social ads"
+        ],
+        "tools": [
+          "Squarespace",
+          "JavaScript",
+          "HTML5 / CSS3",
+          "Figma",
+          "Photoshop",
+          "Illustrator",
+          "After Effects",
+          "Premiere Pro"
         ]
       },
       "results": [
@@ -94,7 +297,7 @@
           "id": "breaking-ground-on-the-brand",
           "title": "An identity for a new wellness space",
           "paragraphs": [
-            "I helped develop Loopwell's logo and visual identity while the space was taking shape. The final direction drew on nature and human connection, using organic forms to express the brand's focus on well-being. I carried that direction into promotional materials and digital experiences."
+            "Launched as a sister venture by Looney's founders, Loopwell needed a distinctive visual identity while the physical space was still taking shape. I co-developed the logo and brand system around organic forms inspired by nature and human connection, carrying that identity across signage, promotional materials, and digital experiences."
           ],
           "media": [
             {
@@ -146,9 +349,9 @@
         },
         {
           "id": "building-a-powerful-site",
-          "title": "Designing the event and membership website",
+          "title": "Building the event, membership, and booking website",
           "paragraphs": [
-            "Loopwell needed to manage weekly events, attendees, memberships, space reservations and payments. I helped design and develop the website, implementing custom design integrations and scripts around those needs. I also designed and implemented landing pages that connected the brand's promotional work to its offerings."
+            "Loopwell needed a reliable platform to run 10+ weekly events, attendee registrations, memberships, space reservations, and payments. I built and launched the website on Squarespace augmented with custom JavaScript integrations and bespoke interactive modules—including an interactive wellness wheel and streamlined registration flows—alongside landing pages connecting campaigns straight to venue programming."
           ],
           "media": [
             {
@@ -204,9 +407,9 @@
         },
         {
           "id": "a-v-production-and-event-ecosystem",
-          "title": "Turning events into film and social content",
+          "title": "Multi-camera A/V workflows and event content",
           "paragraphs": [
-            "I worked with production teams on event filming, live streaming and live production setups, then edited the footage and created motion graphics. I designed promotional materials and paid social ads for Loopwell and its event partners, extending each event into content that could support the wider wellness community."
+            "To support 10+ weekly events spanning classes, talks, and brand partnerships, I built multi-camera A/V and live-streaming workflows with the production team, then edited footage into event films and motion graphics. Paired with promotional design and paid social creative, every event fed back into content that grew Loopwell's wider community."
           ],
           "media": [
             {
@@ -318,266 +521,6 @@
       ]
     },
     {
-      "id": "bahlsen-drone-drop-pop-up",
-      "slug": "bahlsen-drone-drop-pop-up",
-      "title": "Drone Drop Pop-up",
-      "tags": [
-        "Art Direction",
-        "Campaign Design",
-        "Motion Design",
-        "Video Editing",
-        "Web Design",
-        "Event Content"
-      ],
-      "publishedAt": "2025-12-02",
-      "updatedAt": "2026-10-05",
-      "visibility": "public",
-      "client": {
-        "name": "Bahlsen",
-        "logo": {
-          "id": "bahlsen-drone-drop-pop-up-client-logo",
-          "type": "image",
-          "src": "https://cdn.mikeangelo.art/bahlsen-drone-drop-pop-up/Bahlsen%2BBlu.webp",
-          "alt": "Bahlsen logo",
-          "width": 750,
-          "height": 215
-        }
-      },
-      "cover": {
-        "id": "bahlsen-drone-drop-pop-up-cover",
-        "type": "image",
-        "src": "https://cdn.mikeangelo.art/bahlsen-drone-drop-pop-up/cover.jpg",
-        "alt": "Drone delivering Bahlsen leibniz package to a surprised person on city street during marketing event",
-        "width": 1024,
-        "height": 768
-      },
-      "objective": "Bahlsen wanted to introduce its refreshed brand and biscuit range through a local activation, then carry that event into a wider digital campaign.",
-      "intro": [
-        "The campaign brought Bahlsen products to shoppers through drone deliveries in Montclair. I contributed to pre-production, edited the footage, designed promotional materials and paid social ads, and created motion assets. I also designed and implemented the landing pages. Teasers and follow-up content connected the live event to a coordinated digital campaign that continued after the drones landed."
-      ],
-      "contribution": {
-        "role": "Art Director & Designer",
-        "summary": "I designed promotional materials and landing pages, edited the event footage, and created motion and paid social ads for Bahlsen's drone-delivery pop-up.",
-        "responsibilities": [
-          "Promotional visual design",
-          "Video editing and motion design",
-          "Paid social ad creative",
-          "Landing page design and implementation",
-          "Collaborative event pre-production"
-        ],
-        "collaborators": [
-          "Agency creative team",
-          "Drone operators and camera crew",
-          "Bahlsen client team"
-        ],
-        "deliverables": [
-          "Event and behind-the-scenes video edits",
-          "Animated and interactive digital banners",
-          "Paid and organic social creative",
-          "Promotional print materials and landing pages"
-        ]
-      },
-      "results": [
-        {
-          "value": "28% increase in sales"
-        },
-        {
-          "value": "223% increase in followers"
-        }
-      ],
-      "hero": {
-        "id": "bahlsen-drone-drop-pop-up-drone-drop-pop-up",
-        "type": "video",
-        "src": "https://video.gumlet.io/693618f203bcee22ddeecad9/69361d707d19d07028493efa/main.m3u8",
-        "alt": "Bahlsen drone drop marketing campaign video showing drone deliveries and surprised reactions",
-        "title": "Drone Drop Pop-up",
-        "caption": "Innovative drone delivery marketing campaign featuring surprise cookie drops to pedestrians in Montclair",
-        "client": "Bahlsen"
-      },
-      "featuredMediaIds": [
-        "bahlsen-drone-drop-pop-up-ba-retargeting",
-        "bahlsen-drone-drop-pop-up-ma-bahlsen-dronehtmlmockup-shop",
-        "bahlsen-drone-drop-pop-up-ba-landing",
-        "bahlsen-drone-drop-pop-up-ma-bahlsen-drones-social-mock"
-      ],
-      "sections": [
-        {
-          "id": "an-event-to-remember",
-          "title": "Planning and editing the live event",
-          "paragraphs": [
-            "I contributed to the event's pre-production alongside the creative and production teams, including rough storyboards, shot planning and coordination with the camera crew and drone operators. The live activation gave us real reactions and footage to build the campaign around; I edited those moments into promotional content."
-          ],
-          "media": [
-            {
-              "id": "bahlsen-drone-drop-pop-up-drone-5",
-              "type": "image",
-              "showOnHomepage": false,
-              "src": "https://cdn.mikeangelo.art/bahlsen-drone-drop-pop-up/keypoint-media/drone-5.jpg",
-              "alt": "Event coordinators working on attaching boxes of Bahlsen leibniz to a drone",
-              "width": 2016,
-              "height": 1512
-            },
-            {
-              "id": "bahlsen-drone-drop-pop-up-drone-1",
-              "type": "image",
-              "showOnHomepage": false,
-              "src": "https://cdn.mikeangelo.art/bahlsen-drone-drop-pop-up/keypoint-media/drone-1.png",
-              "alt": "Drone hovering over a Montclair, NJ street preparing to drop a box of Bahlsen leibniz",
-              "width": 1676,
-              "height": 939
-            },
-            {
-              "id": "bahlsen-drone-drop-pop-up-drone-4",
-              "type": "image",
-              "showOnHomepage": false,
-              "src": "https://cdn.mikeangelo.art/bahlsen-drone-drop-pop-up/keypoint-media/drone-4.jpg",
-              "alt": "Camera crew filming drone event",
-              "width": 2016,
-              "height": 1512
-            },
-            {
-              "id": "bahlsen-drone-drop-pop-up-drone-2",
-              "type": "image",
-              "showOnHomepage": false,
-              "src": "https://cdn.mikeangelo.art/bahlsen-drone-drop-pop-up/keypoint-media/drone-2.png",
-              "alt": "Man grabbing a box of Bahlsen leibniz from a drone",
-              "width": 1668,
-              "height": 939
-            },
-            {
-              "id": "bahlsen-drone-drop-pop-up-drone-3",
-              "type": "image",
-              "showOnHomepage": false,
-              "src": "https://cdn.mikeangelo.art/bahlsen-drone-drop-pop-up/keypoint-media/drone-3.png",
-              "alt": "Man happily grabbing a box of Bahlsen leibniz from a drone",
-              "width": 1671,
-              "height": 933
-            }
-          ]
-        },
-        {
-          "id": "digital-and-promotional-design",
-          "title": "Digital and promotional design",
-          "paragraphs": [
-            "I designed promotional print materials, animated and interactive banners, paid social ads and landing pages. I created motion assets and implemented the landing pages, connecting the event's visual language across the materials used to reach and retarget shoppers."
-          ],
-          "media": [
-            {
-              "id": "bahlsen-drone-drop-pop-up-ma-bahlsen-dronehtmlmockup-shop",
-              "type": "video",
-              "showOnHomepage": true,
-              "poster": "/mosaic-posters/bahlsen-drone-drop-pop-up-ma-bahlsen-dronehtmlmockup-shop.webp",
-              "width": 1920,
-              "height": 1080,
-              "src": "https://cdn.mikeangelo.art/bahlsen-drone-drop-pop-up/keypoint-media/MA_Bahlsen_DroneHTMLMockup_Shop.mp4",
-              "alt": "Interactive HTML banner ad showing Bahlsen shop with drone delivery theme"
-            },
-            {
-              "id": "bahlsen-drone-drop-pop-up-ba-landing",
-              "type": "video",
-              "showOnHomepage": true,
-              "poster": "/mosaic-posters/bahlsen-drone-drop-pop-up-ba-landing.webp",
-              "width": 1280,
-              "height": 982,
-              "src": "https://cdn.mikeangelo.art/bahlsen-drone-drop-pop-up/keypoint-media/ba-landing.mp4",
-              "alt": "Landing page for a coupon to purchase Bahlsen leibniz"
-            },
-            {
-              "id": "bahlsen-drone-drop-pop-up-ma-bahlsen-dronehtmlmockup-intro",
-              "type": "video",
-              "showOnHomepage": true,
-              "poster": "/mosaic-posters/bahlsen-drone-drop-pop-up-ma-bahlsen-dronehtmlmockup-intro.webp",
-              "width": 1920,
-              "height": 1080,
-              "src": "https://cdn.mikeangelo.art/bahlsen-drone-drop-pop-up/keypoint-media/MA_Bahlsen_DroneHTMLMockup_Intro.mp4",
-              "alt": "Animated intro banner showcasing Bahlsen drone delivery marketing concept"
-            },
-            {
-              "id": "bahlsen-drone-drop-pop-up-ba-retargeting",
-              "type": "image",
-              "showOnHomepage": true,
-              "src": "https://cdn.mikeangelo.art/bahlsen-drone-drop-pop-up/keypoint-media/ba-retargeting.png",
-              "alt": "Retargeting ad for the Bahlsen drone campaign",
-              "width": 1080,
-              "height": 1080
-            },
-            {
-              "id": "bahlsen-drone-drop-pop-up-ba-coupon",
-              "type": "image",
-              "showOnHomepage": true,
-              "src": "https://cdn.mikeangelo.art/bahlsen-drone-drop-pop-up/keypoint-media/ba-coupon.png",
-              "alt": "Coupon",
-              "width": 1350,
-              "height": 1777
-            }
-          ]
-        },
-        {
-          "id": "social-media-content",
-          "title": "Editing event footage for social",
-          "paragraphs": [
-            "I edited event footage, preparation footage and behind-the-scenes moments into a series of social videos, adding motion and designing paid social creative. These assets supported paid and organic distribution, giving the campaign material to keep the conversation going after the pop-up."
-          ],
-          "media": [
-            {
-              "id": "bahlsen-drone-drop-pop-up-ma-bahlsen-drones-social-mock",
-              "type": "video",
-              "showOnHomepage": false,
-              "src": "https://cdn.mikeangelo.art/bahlsen-drone-drop-pop-up/keypoint-media/MA_Bahlsen_Drones-Social-Mock.mp4",
-              "alt": "Social media video content showing Bahlsen drone campaign behind the scenes and reactions"
-            },
-            {
-              "id": "bahlsen-drone-drop-pop-up-drone-descending-1",
-              "type": "video",
-              "showOnHomepage": false,
-              "src": "https://cdn.mikeangelo.art/bahlsen-drone-drop-pop-up/keypoint-media/drone%20descending_1.mp4",
-              "alt": "Drones descending on the streets of Montclair, NJ"
-            },
-            {
-              "id": "bahlsen-drone-drop-pop-up-ba-choco",
-              "type": "video",
-              "showOnHomepage": true,
-              "poster": "/mosaic-posters/bahlsen-drone-drop-pop-up-ba-choco.webp",
-              "width": 1080,
-              "height": 1080,
-              "src": "https://cdn.mikeangelo.art/bahlsen-drone-drop-pop-up/keypoint-media/ba-choco.mp4",
-              "alt": "Bahlsen new branding teaser"
-            },
-            {
-              "id": "bahlsen-drone-drop-pop-up-ba-boxes",
-              "type": "image",
-              "showOnHomepage": false,
-              "src": "https://cdn.mikeangelo.art/bahlsen-drone-drop-pop-up/keypoint-media/ba-boxes.png",
-              "alt": "Van full of Bahlsen leibniz boxes",
-              "width": 1080,
-              "height": 1080
-            },
-            {
-              "id": "bahlsen-drone-drop-pop-up-ba-transition",
-              "type": "video",
-              "showOnHomepage": true,
-              "poster": "/mosaic-posters/bahlsen-drone-drop-pop-up-ba-transition.webp",
-              "width": 720,
-              "height": 1280,
-              "src": "https://cdn.mikeangelo.art/bahlsen-drone-drop-pop-up/keypoint-media/ba-transition.mp4",
-              "alt": "Bahlsen branding transition teaser"
-            }
-          ]
-        }
-      ],
-      "videos": [
-        {
-          "id": "bahlsen-drone-drop-pop-up-drone-drop-pop-up",
-          "type": "video",
-          "src": "https://video.gumlet.io/693618f203bcee22ddeecad9/69361d707d19d07028493efa/main.m3u8",
-          "alt": "Bahlsen drone drop marketing campaign video showing drone deliveries and surprised reactions",
-          "title": "Drone Drop Pop-up",
-          "caption": "Innovative drone delivery marketing campaign featuring surprise cookie drops to pedestrians in Montclair",
-          "client": "Bahlsen"
-        }
-      ]
-    },
-    {
       "id": "benzel-busch-mercedes-benz-marketing",
       "slug": "benzel-busch-mercedes-benz-marketing",
       "title": "Mercedes-Benz & Genesis Marketing",
@@ -615,7 +558,7 @@
         "I designed promotional materials and paid social ads, edited commercials, created motion graphics, and designed and implemented landing pages. The work gave Benzel-Busch's Mercedes-Benz and Genesis campaigns a consistent presence across channels. For the broader website rebuild, I collaborated with a development partner on the WordPress platform."
       ],
       "contribution": {
-        "role": "Art Director & Designer",
+        "role": "Lead / Senior Art Director",
         "summary": "I designed campaign materials and landing pages, edited commercials, and created motion and paid social ads for Benzel-Busch's Mercedes-Benz and Genesis campaigns.",
         "responsibilities": [
           "Campaign and promotional visual design",
@@ -637,7 +580,12 @@
           "Landing pages and website design contributions"
         ],
         "tools": [
-          "WordPress"
+          "WordPress",
+          "HTML5 / CSS3",
+          "After Effects",
+          "Premiere Pro",
+          "Photoshop",
+          "Illustrator"
         ]
       },
       "results": [
@@ -884,157 +832,458 @@
       ]
     },
     {
-      "id": "blauner-fitness-fuel-your-fitness-fire",
-      "slug": "blauner-fitness-fuel-your-fitness-fire",
-      "title": "Fuel Your Fitness Fire",
+      "id": "bahlsen-drone-drop-pop-up",
+      "slug": "bahlsen-drone-drop-pop-up",
+      "title": "Drone Drop Pop-up",
       "tags": [
-        "Brand Design",
-        "Web Design",
+        "Art Direction",
         "Campaign Design",
-        "Print Design"
+        "Motion Design",
+        "Video Editing",
+        "Web Design",
+        "Event Content"
       ],
       "publishedAt": "2025-12-02",
       "updatedAt": "2026-10-05",
       "visibility": "public",
       "client": {
-        "name": "Blauner Fitness",
+        "name": "Bahlsen",
         "logo": {
-          "id": "blauner-fitness-fuel-your-fitness-fire-client-logo",
+          "id": "bahlsen-drone-drop-pop-up-client-logo",
           "type": "image",
-          "src": "https://cdn.mikeangelo.art/blauner-fitness-fuel-your-fitness-fire/pfmblogo.png",
-          "alt": "Blauner Fitness logo",
-          "width": 1890,
-          "height": 961
+          "src": "https://cdn.mikeangelo.art/bahlsen-drone-drop-pop-up/Bahlsen%2BBlu.webp",
+          "alt": "Bahlsen logo",
+          "width": 750,
+          "height": 215
         }
       },
       "cover": {
-        "id": "blauner-fitness-fuel-your-fitness-fire-cover",
+        "id": "bahlsen-drone-drop-pop-up-cover",
         "type": "image",
-        "src": "https://cdn.mikeangelo.art/blauner-fitness-fuel-your-fitness-fire/cover.webp",
-        "alt": "Blauner Fitness promotional campaign featuring at-home personal training services",
-        "width": 1441,
-        "height": 1080
+        "src": "https://cdn.mikeangelo.art/bahlsen-drone-drop-pop-up/cover.jpg",
+        "alt": "Drone delivering Bahlsen leibniz package to a surprised person on city street during marketing event",
+        "width": 1024,
+        "height": 768
       },
-      "objective": "Blauner Fitness was introducing new at-home training services and needed an updated website and campaign materials to explain the offer and encourage consultation inquiries.",
+      "objective": "Bahlsen wanted to introduce its refreshed brand and biscuit range through a local activation, then carry that event into a wider digital campaign.",
       "intro": [
-        "I worked with the founder to develop strategies for new services, then used updated photography and brand assets to redesign the website and supporting materials. Dedicated service pages, an FAQ and a consultation form gave prospective clients a clearer path to inquiry. Social campaigns and direct mail supported the launch over six months."
+        "The campaign brought Bahlsen products to shoppers through drone deliveries in Montclair. I contributed to pre-production, edited the footage, designed promotional materials and paid social ads, and created motion assets. I also designed and implemented the landing pages. Teasers and follow-up content connected the live event to a coordinated digital campaign that continued after the drones landed."
       ],
       "contribution": {
-        "role": "Designer",
-        "summary": "I worked directly with the founder on campaign strategy, refreshed brand materials and website design to introduce Blauner Fitness's new at-home services.",
+        "role": "Lead / Senior Art Director",
+        "summary": "I designed promotional materials and landing pages, edited the event footage, and created motion and paid social ads for Bahlsen's drone-delivery pop-up.",
         "responsibilities": [
-          "Collaborative campaign strategy",
-          "Brand and promotional design",
-          "Website and landing page design",
-          "Social and direct-mail campaign materials"
+          "Promotional visual design",
+          "Video editing and motion design",
+          "Paid social ad creative",
+          "Landing page design and implementation",
+          "Collaborative event pre-production"
         ],
         "collaborators": [
-          "Blauner Fitness founder"
+          "Agency creative team",
+          "Drone operators and camera crew",
+          "Bahlsen client team"
         ],
-        "duration": "6-month social campaign",
         "deliverables": [
-          "Refreshed website and service pages",
-          "FAQ and consultation form",
+          "Event and behind-the-scenes video edits",
+          "Animated and interactive digital banners",
           "Paid and organic social creative",
-          "Direct-to-consumer mailers"
+          "Promotional print materials and landing pages"
+        ],
+        "tools": [
+          "HTML5 / CSS3",
+          "Google Web Designer",
+          "After Effects",
+          "Premiere Pro",
+          "Photoshop",
+          "Illustrator"
         ]
       },
       "results": [
         {
-          "value": "+150% Website Impressions"
+          "value": "28% increase in sales"
         },
         {
-          "value": "+15% Social Media Engagement"
+          "value": "223% increase in followers"
         }
       ],
       "hero": {
-        "id": "blauner-fitness-fuel-your-fitness-fire-pfmb-main",
+        "id": "bahlsen-drone-drop-pop-up-drone-drop-pop-up",
         "type": "video",
-        "src": "https://cdn.mikeangelo.art/blauner-fitness-fuel-your-fitness-fire/pfmb-main.mp4",
-        "alt": "Blauner Fitness campaign video highlighting at-home personal training services",
-        "title": "Main",
-        "caption": "Primary campaign video introducing Blauner Fitness’ new at-home and GLP-1 focused training services",
-        "client": "Blauner Fitness"
+        "src": "https://video.gumlet.io/693618f203bcee22ddeecad9/69361d707d19d07028493efa/main.m3u8",
+        "alt": "Bahlsen drone drop marketing campaign video showing drone deliveries and surprised reactions",
+        "title": "Drone Drop Pop-up",
+        "caption": "Innovative drone delivery marketing campaign featuring surprise cookie drops to pedestrians in Montclair",
+        "client": "Bahlsen"
       },
       "featuredMediaIds": [
-        "blauner-fitness-fuel-your-fitness-fire-pfmb-kickstarter-wide",
-        "blauner-fitness-fuel-your-fitness-fire-pfmb-social",
-        "blauner-fitness-fuel-your-fitness-fire-pfmb-print-ad",
-        "blauner-fitness-fuel-your-fitness-fire-pfmb-mailer"
+        "bahlsen-drone-drop-pop-up-ba-retargeting",
+        "bahlsen-drone-drop-pop-up-ma-bahlsen-dronehtmlmockup-shop",
+        "bahlsen-drone-drop-pop-up-ba-landing",
+        "bahlsen-drone-drop-pop-up-ma-bahlsen-drones-social-mock"
       ],
       "sections": [
         {
-          "id": "campaign-visual-design",
-          "title": "Introducing at-home training services",
+          "id": "an-event-to-remember",
+          "title": "Planning and editing the live event",
           "paragraphs": [
-            "I worked directly with the owner to shape marketing strategies for in-home personal training and a new GLP-1 fitness program. That collaboration gave the website and promotional design a clear focus on the services he wanted to introduce."
+            "I contributed to the event's pre-production alongside the creative and production teams, including rough storyboards, shot planning and coordination with the camera crew and drone operators. The live activation gave us real reactions and footage to build the campaign around; I edited those moments into promotional content."
           ],
           "media": [
             {
-              "id": "blauner-fitness-fuel-your-fitness-fire-pfmb-kickstarter-wide",
+              "id": "bahlsen-drone-drop-pop-up-drone-5",
               "type": "image",
-              "showOnHomepage": true,
-              "src": "https://cdn.mikeangelo.art/blauner-fitness-fuel-your-fitness-fire/keypoint-media/pfmb-kickstarter-wide.png",
-              "alt": "Blauner Fitness horizontal promotion for a four-session in-home training offer",
-              "caption": "In-home training introductory offer.",
-              "width": 1352,
-              "height": 708
+              "showOnHomepage": false,
+              "src": "https://cdn.mikeangelo.art/bahlsen-drone-drop-pop-up/keypoint-media/drone-5.jpg",
+              "alt": "Event coordinators working on attaching boxes of Bahlsen leibniz to a drone",
+              "width": 2016,
+              "height": 1512
             },
             {
-              "id": "blauner-fitness-fuel-your-fitness-fire-pfmb-print-ad",
+              "id": "bahlsen-drone-drop-pop-up-drone-1",
               "type": "image",
-              "showOnHomepage": true,
-              "src": "https://cdn.mikeangelo.art/blauner-fitness-fuel-your-fitness-fire/keypoint-media/pfmb-print-ad.png",
-              "alt": "Blauner Fitness portrait print advertisement promoting personalized in-home training",
-              "caption": "Print campaign focused on New Year fitness goals.",
-              "width": 1500,
-              "height": 1950
+              "showOnHomepage": false,
+              "src": "https://cdn.mikeangelo.art/bahlsen-drone-drop-pop-up/keypoint-media/drone-1.png",
+              "alt": "Drone hovering over a Montclair, NJ street preparing to drop a box of Bahlsen leibniz",
+              "width": 1676,
+              "height": 939
+            },
+            {
+              "id": "bahlsen-drone-drop-pop-up-drone-4",
+              "type": "image",
+              "showOnHomepage": false,
+              "src": "https://cdn.mikeangelo.art/bahlsen-drone-drop-pop-up/keypoint-media/drone-4.jpg",
+              "alt": "Camera crew filming drone event",
+              "width": 2016,
+              "height": 1512
+            },
+            {
+              "id": "bahlsen-drone-drop-pop-up-drone-2",
+              "type": "image",
+              "showOnHomepage": false,
+              "src": "https://cdn.mikeangelo.art/bahlsen-drone-drop-pop-up/keypoint-media/drone-2.png",
+              "alt": "Man grabbing a box of Bahlsen leibniz from a drone",
+              "width": 1668,
+              "height": 939
+            },
+            {
+              "id": "bahlsen-drone-drop-pop-up-drone-3",
+              "type": "image",
+              "showOnHomepage": false,
+              "src": "https://cdn.mikeangelo.art/bahlsen-drone-drop-pop-up/keypoint-media/drone-3.png",
+              "alt": "Man happily grabbing a box of Bahlsen leibniz from a drone",
+              "width": 1671,
+              "height": 933
             }
           ]
         },
         {
-          "id": "website-and-landing-designs",
-          "title": "Website and service-page design",
+          "id": "digital-and-promotional-design",
+          "title": "Digital and promotional design",
           "paragraphs": [
-            "I used new photography and brand assets to refresh Blauner Fitness's website, designing breakout service pages, an FAQ section and a consultation form. The updated structure helped explain the offer and gave visitors a way to contact the business."
-          ],
-          "media": []
-        },
-        {
-          "id": "social-and-print-design",
-          "title": "Connecting social and direct mail",
-          "paragraphs": [
-            "I designed promotional materials for a six-month social campaign supported by direct-to-consumer mailers. The materials connected the refreshed brand and website to the new services being promoted."
+            "I designed promotional print materials, animated and interactive banners, paid social ads and landing pages. I created motion assets and implemented the landing pages, connecting the event's visual language across the materials used to reach and retarget shoppers."
           ],
           "media": [
             {
-              "id": "blauner-fitness-fuel-your-fitness-fire-pfmb-social",
+              "id": "bahlsen-drone-drop-pop-up-ma-bahlsen-dronehtmlmockup-shop",
+              "type": "video",
+              "showOnHomepage": true,
+              "poster": "/mosaic-posters/bahlsen-drone-drop-pop-up-ma-bahlsen-dronehtmlmockup-shop.webp",
+              "width": 1920,
+              "height": 1080,
+              "src": "https://cdn.mikeangelo.art/bahlsen-drone-drop-pop-up/keypoint-media/MA_Bahlsen_DroneHTMLMockup_Shop.mp4",
+              "alt": "Interactive HTML banner ad showing Bahlsen shop with drone delivery theme"
+            },
+            {
+              "id": "bahlsen-drone-drop-pop-up-ba-landing",
+              "type": "video",
+              "showOnHomepage": true,
+              "poster": "/mosaic-posters/bahlsen-drone-drop-pop-up-ba-landing.webp",
+              "width": 1280,
+              "height": 982,
+              "src": "https://cdn.mikeangelo.art/bahlsen-drone-drop-pop-up/keypoint-media/ba-landing.mp4",
+              "alt": "Landing page for a coupon to purchase Bahlsen leibniz"
+            },
+            {
+              "id": "bahlsen-drone-drop-pop-up-ma-bahlsen-dronehtmlmockup-intro",
+              "type": "video",
+              "showOnHomepage": true,
+              "poster": "/mosaic-posters/bahlsen-drone-drop-pop-up-ma-bahlsen-dronehtmlmockup-intro.webp",
+              "width": 1920,
+              "height": 1080,
+              "src": "https://cdn.mikeangelo.art/bahlsen-drone-drop-pop-up/keypoint-media/MA_Bahlsen_DroneHTMLMockup_Intro.mp4",
+              "alt": "Animated intro banner showcasing Bahlsen drone delivery marketing concept"
+            },
+            {
+              "id": "bahlsen-drone-drop-pop-up-ba-retargeting",
               "type": "image",
               "showOnHomepage": true,
-              "src": "https://cdn.mikeangelo.art/blauner-fitness-fuel-your-fitness-fire/keypoint-media/pfmb-social.png",
-              "alt": "Blauner Fitness paid social ad layouts for in-home fitness services",
-              "width": 1920,
+              "src": "https://cdn.mikeangelo.art/bahlsen-drone-drop-pop-up/keypoint-media/ba-retargeting.png",
+              "alt": "Retargeting ad for the Bahlsen drone campaign",
+              "width": 1080,
               "height": 1080
             },
             {
-              "id": "blauner-fitness-fuel-your-fitness-fire-pfmb-mailer",
+              "id": "bahlsen-drone-drop-pop-up-ba-coupon",
               "type": "image",
               "showOnHomepage": true,
-              "src": "https://cdn.mikeangelo.art/blauner-fitness-fuel-your-fitness-fire/keypoint-media/pfmb-mailer.png",
-              "alt": "Blauner Fitness direct mail design with in-home training photography, QR code, and contact details",
-              "caption": "Direct mail design with a consultation call to action.",
-              "width": 2692,
-              "height": 1938
+              "src": "https://cdn.mikeangelo.art/bahlsen-drone-drop-pop-up/keypoint-media/ba-coupon.png",
+              "alt": "Promotional print and digital coupon for Bahlsen Leibniz biscuits",
+              "width": 1350,
+              "height": 1777
+            }
+          ]
+        },
+        {
+          "id": "social-media-content",
+          "title": "Editing event footage for social",
+          "paragraphs": [
+            "I edited event footage, preparation footage and behind-the-scenes moments into a series of social videos, adding motion and designing paid social creative. These assets supported paid and organic distribution, giving the campaign material to keep the conversation going after the pop-up."
+          ],
+          "media": [
+            {
+              "id": "bahlsen-drone-drop-pop-up-ma-bahlsen-drones-social-mock",
+              "type": "video",
+              "showOnHomepage": false,
+              "src": "https://cdn.mikeangelo.art/bahlsen-drone-drop-pop-up/keypoint-media/MA_Bahlsen_Drones-Social-Mock.mp4",
+              "alt": "Social media video content showing Bahlsen drone campaign behind the scenes and reactions"
             },
             {
-              "id": "blauner-fitness-fuel-your-fitness-fire-pfmb-influencers-flier",
+              "id": "bahlsen-drone-drop-pop-up-drone-descending-1",
+              "type": "video",
+              "showOnHomepage": false,
+              "src": "https://cdn.mikeangelo.art/bahlsen-drone-drop-pop-up/keypoint-media/drone%20descending_1.mp4",
+              "alt": "Drones descending on the streets of Montclair, NJ"
+            },
+            {
+              "id": "bahlsen-drone-drop-pop-up-ba-choco",
+              "type": "video",
+              "showOnHomepage": true,
+              "poster": "/mosaic-posters/bahlsen-drone-drop-pop-up-ba-choco.webp",
+              "width": 1080,
+              "height": 1080,
+              "src": "https://cdn.mikeangelo.art/bahlsen-drone-drop-pop-up/keypoint-media/ba-choco.mp4",
+              "alt": "Bahlsen new branding teaser"
+            },
+            {
+              "id": "bahlsen-drone-drop-pop-up-ba-boxes",
+              "type": "image",
+              "showOnHomepage": false,
+              "src": "https://cdn.mikeangelo.art/bahlsen-drone-drop-pop-up/keypoint-media/ba-boxes.png",
+              "alt": "Van full of Bahlsen leibniz boxes",
+              "width": 1080,
+              "height": 1080
+            },
+            {
+              "id": "bahlsen-drone-drop-pop-up-ba-transition",
+              "type": "video",
+              "showOnHomepage": true,
+              "poster": "/mosaic-posters/bahlsen-drone-drop-pop-up-ba-transition.webp",
+              "width": 720,
+              "height": 1280,
+              "src": "https://cdn.mikeangelo.art/bahlsen-drone-drop-pop-up/keypoint-media/ba-transition.mp4",
+              "alt": "Bahlsen branding transition teaser"
+            }
+          ]
+        }
+      ],
+      "videos": [
+        {
+          "id": "bahlsen-drone-drop-pop-up-drone-drop-pop-up",
+          "type": "video",
+          "src": "https://video.gumlet.io/693618f203bcee22ddeecad9/69361d707d19d07028493efa/main.m3u8",
+          "alt": "Bahlsen drone drop marketing campaign video showing drone deliveries and surprised reactions",
+          "title": "Drone Drop Pop-up",
+          "caption": "Innovative drone delivery marketing campaign featuring surprise cookie drops to pedestrians in Montclair",
+          "client": "Bahlsen"
+        }
+      ]
+    },
+    {
+      "id": "louka",
+      "slug": "louka",
+      "title": "Louka: Something More",
+      "tags": [
+        "Art Direction",
+        "Brand Design",
+        "Web Design",
+        "Web Development",
+        "Creative Technology"
+      ],
+      "publishedAt": "2026-10-01",
+      "updatedAt": "2026-12-10",
+      "visibility": "public",
+      "client": {
+        "name": "Louka",
+        "logo": {
+          "id": "louka-client-logo",
+          "type": "image",
+          "src": "/case-studies/louka/logo.webp",
+          "alt": "Louka hand-drawn wordmark logo",
+          "width": 640,
+          "height": 195
+        }
+      },
+      "cover": {
+        "id": "louka-cover",
+        "type": "image",
+        "src": "/case-studies/louka/cover.webp",
+        "alt": "Louka official website hero for the album Something More with blue sky backdrop, floating disc artwork, elemental rune navigation, and Spotify album player",
+        "width": 1440,
+        "height": 900
+      },
+      "objective": "Singer-songwriter Louka needed an atmospheric official website to launch her 20-track album Something More, unify streaming, live dates, and personalized meditation offerings, and translate her elemental artistic identity into a fast, accessible web experience.",
+      "intro": [
+        "Through my independent practice Edgar, I designed and engineered Louka’s official artist platform on SolidStart and Cloudflare Workers. The visual system pairs her custom hand-drawn wordmark and four alchemical elemental rune marks (Air, Fire, Earth, Water) with Alegreya SC and Abel typography, full-bleed atmospheric photography, and bespoke album-launch storytelling.",
+        "Built for performance and accessibility at the edge, the site ships multi-resolution AVIF and WebP responsive photography (240w–2400w), nonce-based Content Security Policy headers, integrated Spotify album and track preview players, direct fan support links, a motion-controllable meditative experience, and structured JSON-LD schema."
+      ],
+      "contribution": {
+        "role": "Principal Creative Technologist & Web Developer (Edgar)",
+        "summary": "Art-directed and engineered the official SolidStart + Cloudflare Workers artist website for singer-songwriter Louka—uniting the Something More album launch, custom elemental rune navigation, Spotify previews, direct fan support, accessible ambient motion controls, and a responsive AVIF/WebP media pipeline.",
+        "responsibilities": [
+          "Visual art direction, elemental rune navigation system, and editorial typography (Alegreya SC & Abel)",
+          "Full-stack frontend engineering in SolidJS / SolidStart and TypeScript deployed on Cloudflare Workers",
+          "Album launch hero with floating disc composition, Spotify embeds, and cross-platform streaming hub",
+          "Accessible ambient motion controls (Pause motion), meditative lightbox gallery, and live dates archive",
+          "Responsive 240w–2400w AVIF/WebP image pipeline, nonce-based CSP security headers, and JSON-LD SEO"
+        ],
+        "collaborators": [
+          "Louka (Singer-Songwriter & Artist)"
+        ],
+        "deliverables": [
+          "Official artist website and Something More album launch experience (eyeamlouka.com)",
+          "Custom elemental rune navigation (Who Am Eye, Music, Meditative Experience, Contact)",
+          "Streaming hub with Spotify preview players and direct Cash App / PayPal fan support",
+          "Meditative Experience showcase with Pause motion toggle, lightbox gallery, and personalized MP3 inquiries",
+          "Live Dates & Events archive plus Cloudflare edge security and SEO implementation"
+        ],
+        "tools": [
+          "SolidJS / SolidStart",
+          "TypeScript",
+          "Cloudflare Workers",
+          "Cloudflare D1",
+          "CSS / Design Tokens",
+          "Figma",
+          "Spotify Embeds"
+        ]
+      },
+      "results": [
+        {
+          "value": "20-track album hub",
+          "label": "Something More launch with inline Spotify previews"
+        },
+        {
+          "value": "9-width AVIF/WebP pipeline",
+          "label": "Responsive 240w–2400w imagery with high-priority hero preload"
+        },
+        {
+          "value": "Nonce CSP + Pause motion",
+          "label": "Strict Cloudflare edge security & accessible motion controls"
+        }
+      ],
+      "liveUrl": {
+        "label": "Visit eyeamlouka.com",
+        "href": "https://eyeamlouka.com/"
+      },
+      "architecture": {
+        "title": "SolidStart Edge Delivery & Responsive Media Architecture",
+        "steps": [
+          {
+            "label": "SolidStart SSR",
+            "detail": "Renders semantic artist, music, meditation, and events routes with JSON-LD schema"
+          },
+          {
+            "label": "Responsive AVIF/WebP",
+            "detail": "Serves 9-step responsive image srcsets (240w–2400w) with hero AVIF preloading"
+          },
+          {
+            "label": "Cloudflare Edge & CSP",
+            "detail": "Applies per-request cryptographic nonces, strict CSP, HSTS, and frame protection"
+          },
+          {
+            "label": "Accessible Media & Embeds",
+            "detail": "Integrates Spotify album/track previews alongside explicit Pause motion controls"
+          }
+        ],
+        "decisions": [
+          "Built on SolidStart and Cloudflare Workers to deliver fast edge-rendered SSR HTML with minimal client JavaScript overhead across media-rich full-bleed artist spreads.",
+          "Implemented per-request nonce CSP headers scoped strictly to self-hosted assets and Spotify preview frames while pairing ambient background video with an explicit on-page Pause motion control."
+        ]
+      },
+      "featuredMediaIds": [
+        "louka-hero-album",
+        "louka-music-streaming",
+        "louka-meditative-experience",
+        "louka-who-am-eye"
+      ],
+      "sections": [
+        {
+          "id": "louka-album-launch-hero",
+          "title": "Something More album launch & elemental navigation",
+          "paragraphs": [
+            "The homepage opens into an expansive sky-lit hero celebrating Louka’s 20-track album Something More—combining her hand-lettered album title, cloud-cradled disc artwork, brush-cut streaming CTA, and an inline Spotify album preview player above the fold.",
+            "Every route is anchored by her hand-drawn wordmark and four elemental alchemical runes (Air, Fire, Earth, Water), giving the site an unmistakable symbolic navigation language across desktop and mobile."
+          ],
+          "media": [
+            {
+              "id": "louka-hero-album",
               "type": "image",
               "showOnHomepage": true,
-              "src": "https://cdn.mikeangelo.art/blauner-fitness-fuel-your-fitness-fire/keypoint-media/pfmb-influencers-flier.png",
-              "alt": "Blauner Fitness flyer promoting personal training for film, fashion, and entertainment professionals",
-              "caption": "Promotional flyer combining services, credentials, and press coverage.",
-              "width": 1224,
-              "height": 1317
+              "src": "/case-studies/louka/cover.webp",
+              "alt": "Louka homepage hero showcasing Something More with floating compact disc artwork, Listen on All Platforms CTA, and embedded Spotify album preview",
+              "caption": "Above-the-fold Something More release hero with elemental rune navigation and inline Spotify preview.",
+              "width": 1440,
+              "height": 900
+            }
+          ]
+        },
+        {
+          "id": "louka-music-and-fan-support",
+          "title": "Music catalog, single spotlights, and direct fan support",
+          "paragraphs": [
+            "The Music page shifts into a moody studio-lit palette pairing Alegreya SC headlines with an embedded Spotify Top Tracks player, cross-platform listening links, and dedicated editorial spotlights for singles including Mornings, The Life I Didn’t Live, and Beyond This.",
+            "Direct Cash App and PayPal support modules sit cleanly alongside the streaming catalog so listeners can back independent releases without leaving the experience."
+          ],
+          "media": [
+            {
+              "id": "louka-music-streaming",
+              "type": "image",
+              "showOnHomepage": true,
+              "src": "/case-studies/louka/music.webp",
+              "alt": "Louka Music page with studio vocal portrait backdrop, Spotify Top Tracks embed, and direct Cash App and PayPal fan donation card",
+              "caption": "Streaming catalog pairing moody studio portraiture, Spotify Top Tracks preview, and direct artist support.",
+              "width": 1440,
+              "height": 900
+            }
+          ]
+        },
+        {
+          "id": "louka-meditative-and-editorial-bio",
+          "title": "Meditative Experience & Who Am Eye artist story",
+          "paragraphs": [
+            "Beyond album streaming, the Meditative Experience page frames Louka’s personalized MP3 sound-bowl and vocal meditation offerings over a lush ambient background complete with an accessible on-page Pause motion control and full-screen lightbox photo gallery.",
+            "Who Am Eye and the Live Dates archive round out the platform with full-bleed editorial portraiture, her conservatory-to-independent artist biography, and a chronological NJ performance archive."
+          ],
+          "media": [
+            {
+              "id": "louka-meditative-experience",
+              "type": "image",
+              "showOnHomepage": true,
+              "src": "/case-studies/louka/meditation.webp",
+              "alt": "Louka Meditative Experience page with ambient motion background, Pause motion toggle, Earth rune divider, and personalized meditation inquiry CTA",
+              "caption": "Meditative Experience featuring ambient background motion with an accessible Pause motion control and personalized MP3 session offerings.",
+              "width": 1440,
+              "height": 900
+            },
+            {
+              "id": "louka-who-am-eye",
+              "type": "image",
+              "showOnHomepage": false,
+              "src": "/case-studies/louka/about.webp",
+              "alt": "Louka Who Am Eye biography page titled Stories That Burn—Sounds That Soothe set over full-bleed blossom portraiture",
+              "caption": "Editorial artist biography pairing full-bleed portraiture with clean high-contrast typography.",
+              "width": 1440,
+              "height": 900
             }
           ]
         }
@@ -1042,159 +1291,203 @@
       "videos": []
     },
     {
-      "id": "benzel-busch-seasonal-road-trip-series",
-      "slug": "benzel-busch-seasonal-road-trip-series",
-      "title": "Seasonal Road Trip Series",
+      "id": "samantha-the-teaching-bcba",
+      "slug": "samantha-the-teaching-bcba",
+      "title": "Samantha, The Teaching BCBA",
       "tags": [
-        "Campaign Design",
-        "Print Design"
+        "Brand Design",
+        "Web Design",
+        "Web Development",
+        "Creative Technology"
       ],
-      "publishedAt": "2025-12-02",
+      "publishedAt": "2026-04-15",
       "updatedAt": "2026-10-05",
-      "visibility": "public",
+      "visibility": "hidden",
       "client": {
-        "name": "Benzel-Busch",
+        "name": "Samantha, The Teaching BCBA",
         "logo": {
-          "id": "benzel-busch-seasonal-road-trip-series-client-logo",
+          "id": "samantha-the-teaching-bcba-client-logo",
           "type": "image",
-          "src": "https://cdn.mikeangelo.art/benzel-busch-seasonal-road-trip-series/BB_CloverLogo_Color.png",
-          "alt": "Benzel-Busch logo",
-          "width": 158,
-          "height": 157
+          "src": "/case-studies/stbc/logo.webp",
+          "alt": "Samantha the Teaching BCBA hand-lettered logo with highlighter mark",
+          "width": 560,
+          "height": 280
         }
       },
       "cover": {
-        "id": "benzel-busch-seasonal-road-trip-series-cover",
+        "id": "samantha-the-teaching-bcba-cover",
         "type": "image",
-        "src": "https://cdn.mikeangelo.art/benzel-busch-seasonal-road-trip-series/cover.webp",
-        "alt": "Seasonal Mercedes-Benz road trip campaign featuring travel destinations and vehicles",
+        "src": "/case-studies/stbc/cover.webp",
+        "alt": "Samantha, The Teaching BCBA homepage featuring the tactile notebook identity and 3-question interactive BCBA prep check-in",
         "width": 1440,
-        "height": 1080
+        "height": 900
       },
-      "objective": "Benzel-Busch wanted to connect Mercedes-Benz features with how customers would use their vehicles. Seasonal road-trip guides paired travel destinations with relevant models and features.",
+      "objective": "Samantha, The Teaching BCBA needed a distinctive brand presence and custom web platform to organize 60+ exam-prep resources, live workshops, and 1-on-1 tutoring—and let her publish updates without developer handoffs.",
       "intro": [
-        "I designed materials for a seasonal road-trip campaign that paired travel inspiration with the practical features of Mercedes-Benz models. Downloadable guides gave customers useful destination ideas, while banners and social creative connected the travel stories to the dealership's offer."
+        "Through my independent practice Edgar, I designed the tactile highlighter-and-notebook visual identity and engineered a launch-ready web platform on SolidStart and Cloudflare Workers. An interactive 3-question study check-in routes exam candidates directly to the right study plan, mock exam, or live workshop.",
+        "Built for launch with direct Edgar Dashboard integration over Cloudflare R2 and D1 for zero-redeploy content publishing and privacy-conscious walkthrough insights, backed by automated Sharp AVIF/WebP image pipelines and a Playwright + axe-core accessibility test suite."
       ],
       "contribution": {
-        "role": "Designer",
-        "summary": "I designed downloadable guides, digital banners and social creative for a seasonal campaign that connected Mercedes-Benz models with road-trip destinations.",
+        "role": "Principal Creative Technologist & Web Developer (Edgar)",
+        "summary": "Designed the brand identity and engineered a launch-ready SolidStart + Cloudflare Workers web platform with an interactive study walkthrough, 64-item resource catalog, zero-redeploy R2 CMS publishing via Edgar Dashboard, and automated Playwright + axe-core accessibility testing.",
         "responsibilities": [
-          "Campaign design and execution",
-          "Downloadable guide and digital campaign design",
-          "Paid and organic social creative"
+          "Brand visual system and tactile UI direction",
+          "Full-stack frontend architecture in SolidJS / SolidStart and TypeScript",
+          "Interactive 3-question study walkthrough and searchable resource library",
+          "Zero-redeploy R2 content publishing integration with Edgar Dashboard",
+          "Automated AVIF/WebP responsive media pipeline and Playwright + axe-core E2E testing"
         ],
         "collaborators": [
-          "Agency creative team",
-          "Benzel-Busch client team"
+          "Samantha (Founder, The Teaching BCBA LLC)"
         ],
         "deliverables": [
-          "Seasonal road-trip PDF guides",
-          "Digital banner creative",
-          "Paid and organic social campaign materials"
+          "Custom brand visual language and responsive design system",
+          "Launch-ready SolidStart + Cloudflare Workers web application",
+          "Searchable 64-item digital study resource catalog",
+          "Live workshops, Highlight Method breakdown, and inline Calendly tutoring pages",
+          "Direct-R2 live publishing & D1 analytics integration"
+        ],
+        "tools": [
+          "SolidJS / SolidStart",
+          "TypeScript",
+          "Cloudflare Workers",
+          "Cloudflare D1 & R2",
+          "Playwright",
+          "axe-core",
+          "Sharp",
+          "Figma"
         ]
       },
       "results": [
         {
-          "value": "200k Downloads"
+          "value": "64+ searchable study resources",
+          "label": "Self-managed via Direct-R2 CMS"
         },
         {
-          "value": "+15% Social Media Engagement"
+          "value": "Zero-redeploy publishing",
+          "label": "Powered by Edgar Dashboard + Cloudflare R2"
+        },
+        {
+          "value": "Automated WCAG E2E checks",
+          "label": "Playwright + axe-core across routes"
         }
       ],
       "hero": {
-        "id": "benzel-busch-seasonal-road-trip-series-seasonal-road-trips",
+        "id": "samantha-the-teaching-bcba-walkthrough",
         "type": "video",
-        "src": "https://video.gumlet.io/693618f203bcee22ddeecad9/696fd95b10171a0e16aba83d/main.m3u8",
-        "alt": "Mercedes-Benz seasonal road trip campaign overview video",
-        "title": "Seasonal Road Trips",
-        "caption": "Campaign video highlighting seasonal travel destinations paired with Mercedes-Benz vehicles",
-        "client": "Benzel-Busch"
+        "src": "/case-studies/stbc/walkthrough.webm",
+        "poster": "/case-studies/stbc/walkthrough-poster.webp",
+        "width": 1280,
+        "height": 720,
+        "alt": "Live UI walkthrough of Samantha, The Teaching BCBA showing the 3-question interactive BCBA prep check-in and searchable 64-item resource catalog",
+        "title": "Interactive Study Check-In & Resource Catalog",
+        "caption": "Live screen capture of the 3-question diagnostic study check-in routing into the searchable 64-item resource library.",
+        "client": "Samantha, The Teaching BCBA"
+      },
+      "architecture": {
+        "title": "Zero-Redeploy Publishing & Edge Architecture",
+        "steps": [
+          {
+            "label": "Edgar Dashboard",
+            "detail": "Tenant-scoped client CMS in SolidJS with server-side RBAC ceilings"
+          },
+          {
+            "label": "Durable Object CAS",
+            "detail": "PublishingCoordinator locks versioned collection writes atomically"
+          },
+          {
+            "label": "Cloudflare R2",
+            "detail": "Stores validated v1/*.json collections and SHA-256 verified WebP media"
+          },
+          {
+            "label": "SolidStart Edge Worker",
+            "detail": "Renders SSR routes with zero-config bundled fallback when R2 is unbound"
+          },
+          {
+            "label": "D1 & Automated QA",
+            "detail": "Walkthrough insights in D1 paired with Playwright + axe-core E2E checks"
+          }
+        ],
+        "decisions": [
+          "Built on SolidStart and Cloudflare Workers so the client site and studio publishing tools share one TypeScript/SolidJS stack.",
+          "Implemented a reference-gated RIFF/WEBP media endpoint with scoped SHA-256 verification instead of exposing a public R2 bucket.",
+          "Automated responsive AVIF/WebP generation (Sharp), Knip unused-code audits, and Playwright + axe-core accessibility tests before launch."
+        ]
       },
       "featuredMediaIds": [
-        "benzel-busch-seasonal-road-trip-series-bb-rehoboth-beach",
-        "benzel-busch-seasonal-road-trip-series-bb-finger-lakes"
+        "samantha-the-teaching-bcba-hero",
+        "samantha-the-teaching-bcba-resources",
+        "samantha-the-teaching-bcba-workshops",
+        "samantha-the-teaching-bcba-tutoring"
       ],
       "sections": [
         {
-          "id": "planning-the-road-trips",
-          "title": "Designing the seasonal guides",
+          "id": "tactile-brand-and-study-walkthrough",
+          "title": "Tactile brand identity and interactive study check-in",
           "paragraphs": [
-            "The team researched seasonal destinations, attractions, accommodations and local recommendations for downloadable road-trip guides. I designed the guides, connecting that travel content to Benzel-Busch's advertising."
+            "I developed a tactile ruled-paper and chisel-highlighter visual language so exam prep feels structured and human rather than clinical. Color-coded highlighter tokens carry consistently from the hand-lettered wordmark into typography, tabbed navigation, and interactive controls across desktop and mobile.",
+            "Above the fold, an interactive 3-question study check-in meets stressed BCBA candidates where they are and routes them straight to the right study plan, mock exam, live workshop, or 1-on-1 tutoring path."
           ],
           "media": [
             {
-              "id": "benzel-busch-seasonal-road-trip-series-bb-rehoboth-beach",
+              "id": "samantha-the-teaching-bcba-hero",
               "type": "image",
               "showOnHomepage": true,
-              "src": "https://cdn.mikeangelo.art/benzel-busch-seasonal-road-trip-series/keypoint-media/bb-rehoboth-beach.png",
-              "alt": "Seasonal road trip planning and destination guide visuals",
-              "width": 842,
-              "height": 1089
-            },
-            {
-              "id": "benzel-busch-seasonal-road-trip-series-bb-finger-lakes",
-              "type": "image",
-              "showOnHomepage": true,
-              "src": "https://cdn.mikeangelo.art/benzel-busch-seasonal-road-trip-series/keypoint-media/bb-finger-lakes.png",
-              "alt": "Seasonal road trip planning and destination guide visuals",
-              "width": 842,
-              "height": 1089
+              "src": "/case-studies/stbc/cover.webp",
+              "alt": "Samantha, The Teaching BCBA homepage hero with tactile notebook styling and 3-question interactive BCBA prep check-in",
+              "caption": "Above-the-fold hero pairing tactile study-note brand direction with a 3-question diagnostic walkthrough.",
+              "width": 1440,
+              "height": 900
             }
           ]
         },
         {
-          "id": "integrated-sales-campaign",
-          "title": "Connecting destinations with vehicle features",
+          "id": "searchable-catalog-and-live-cms",
+          "title": "64-item resource library with zero-redeploy R2 publishing",
           "paragraphs": [
-            "I designed campaign creative that paired destinations with Mercedes-Benz models and relevant features, including all-wheel drive and three-row seating. This gave the sales message a practical context in the trips customers might take."
+            "To organize 64 digital study tools into one intuitive hub, I designed and built a filterable, instant-search catalog framed by tabbed category dividers and quick-pick filters that link candidates directly to her shop.",
+            "Behind the storefront, the site connects to Edgar Dashboard so Samantha can publish updates herself without developer handoffs. Validated JSON collections and SHA-256 verified WebP media write directly to Cloudflare R2 and go live with zero redeploys."
           ],
           "media": [
             {
-              "id": "benzel-busch-seasonal-road-trip-series-bb-roadtrip-1",
+              "id": "samantha-the-teaching-bcba-resources",
               "type": "image",
               "showOnHomepage": true,
-              "src": "https://cdn.mikeangelo.art/benzel-busch-seasonal-road-trip-series/keypoint-media/bb-roadtrip-1.png",
-              "alt": "Mercedes-Benz vehicle feature highlights for road trips",
-              "width": 625,
-              "height": 746
-            },
-            {
-              "id": "benzel-busch-seasonal-road-trip-series-bb-roadtrip-2",
-              "type": "image",
-              "showOnHomepage": true,
-              "src": "https://cdn.mikeangelo.art/benzel-busch-seasonal-road-trip-series/keypoint-media/bb-roadtrip-2.png",
-              "alt": "Mercedes-Benz vehicle feature highlights for road trips",
-              "width": 625,
-              "height": 474
+              "src": "/case-studies/stbc/resources.webp",
+              "alt": "Searchable 64-item BCBA study resource catalog with tabbed category dividers, quick-pick filters, and illustrated cards",
+              "caption": "Filterable catalog spanning 64 study resources across category dividers and instant search.",
+              "width": 1440,
+              "height": 900
             }
           ]
         },
         {
-          "id": "supplementary-social-media-content",
-          "title": "Taking the guides to social",
+          "id": "workshops-tutoring-and-accessibility",
+          "title": "Workshops, tutoring, and automated accessibility verification",
           "paragraphs": [
-            "I adapted the seasonal guides into paid and organic social layouts, pairing vehicle imagery with destinations such as the Finger Lakes, Salem, Newport, and Cape Cod. The posts carried the guides' visual style into a format people could browse in their feeds."
+            "Dedicated routes unpack The Highlight Method through color-coded interactive steps, organize live review labs, and present side-by-side 1-on-1 tutoring plans with inline Calendly booking.",
+            "To keep speed and accessibility reliable across every update, the project pairs an automated Sharp responsive AVIF/WebP image pipeline with a Playwright + axe-core end-to-end test suite verifying WCAG compliance across routes."
           ],
           "media": [
             {
-              "id": "benzel-busch-seasonal-road-trip-series-bb-social-1",
+              "id": "samantha-the-teaching-bcba-workshops",
               "type": "image",
               "showOnHomepage": true,
-              "src": "https://cdn.mikeangelo.art/benzel-busch-seasonal-road-trip-series/keypoint-media/bb-social-1.png",
-              "alt": "Benzel-Busch fall road trip social post designs featuring the Finger Lakes, Oktoberfest, and Salem",
-              "caption": "Fall campaign social layouts.",
+              "src": "/case-studies/stbc/workshops.webp",
+              "alt": "Workshops view breaking down The Highlight Method with color-coded behavior, direction, and constraint steps",
+              "caption": "The Highlight Method teaching framework and interactive review labs.",
               "width": 1440,
-              "height": 810
+              "height": 900
             },
             {
-              "id": "benzel-busch-seasonal-road-trip-series-bb-social-2",
+              "id": "samantha-the-teaching-bcba-tutoring",
               "type": "image",
-              "showOnHomepage": true,
-              "src": "https://cdn.mikeangelo.art/benzel-busch-seasonal-road-trip-series/keypoint-media/bb-social-2.png",
-              "alt": "Benzel-Busch summer road trip social post designs featuring Newport, Rehoboth Beach, and Cape Cod",
-              "caption": "Summer campaign social layouts.",
+              "showOnHomepage": false,
+              "src": "/case-studies/stbc/tutoring.webp",
+              "alt": "1-on-1 BCBA tutoring and functional study plan comparison page",
+              "caption": "Clear side-by-side comparison for 1-on-1 tutoring packages and coaching plans.",
               "width": 1440,
-              "height": 810
+              "height": 900
             }
           ]
         }
@@ -1383,7 +1676,7 @@
           "src": "https://video.gumlet.io/693618f203bcee22ddeecad9/6959b62615b21a591c6a36d4/main.m3u8",
           "alt": "Gym Source \"Dumbbell Ecstasy\" commercial",
           "title": "Dumbbell Ecstasy",
-          "caption": "An emotional response to finding dumbbells in a draught.",
+          "caption": "An emotional response to finding dumbbells in a drought.",
           "client": "Gym Source"
         },
         {
@@ -1396,6 +1689,324 @@
           "client": "Gym Source"
         }
       ]
+    },
+    {
+      "id": "benzel-busch-seasonal-road-trip-series",
+      "slug": "benzel-busch-seasonal-road-trip-series",
+      "title": "Seasonal Road Trip Series",
+      "tags": [
+        "Campaign Design",
+        "Print Design"
+      ],
+      "publishedAt": "2025-12-02",
+      "updatedAt": "2026-10-05",
+      "visibility": "public",
+      "client": {
+        "name": "Benzel-Busch",
+        "logo": {
+          "id": "benzel-busch-seasonal-road-trip-series-client-logo",
+          "type": "image",
+          "src": "https://cdn.mikeangelo.art/benzel-busch-seasonal-road-trip-series/BB_CloverLogo_Color.png",
+          "alt": "Benzel-Busch logo",
+          "width": 158,
+          "height": 157
+        }
+      },
+      "cover": {
+        "id": "benzel-busch-seasonal-road-trip-series-cover",
+        "type": "image",
+        "src": "https://cdn.mikeangelo.art/benzel-busch-seasonal-road-trip-series/cover.webp",
+        "alt": "Seasonal Mercedes-Benz road trip campaign featuring travel destinations and vehicles",
+        "width": 1440,
+        "height": 1080
+      },
+      "objective": "Benzel-Busch wanted to connect Mercedes-Benz features with how customers would use their vehicles. Seasonal road-trip guides paired travel destinations with relevant models and features.",
+      "intro": [
+        "I designed materials for a seasonal road-trip campaign that paired travel inspiration with the practical features of Mercedes-Benz models. Downloadable guides gave customers useful destination ideas, while banners and social creative connected the travel stories to the dealership's offer."
+      ],
+      "contribution": {
+        "role": "Designer",
+        "summary": "I designed downloadable guides, digital banners and social creative for a seasonal campaign that connected Mercedes-Benz models with road-trip destinations.",
+        "responsibilities": [
+          "Campaign design and execution",
+          "Downloadable guide and digital campaign design",
+          "Paid and organic social creative"
+        ],
+        "collaborators": [
+          "Agency creative team",
+          "Benzel-Busch client team"
+        ],
+        "deliverables": [
+          "Seasonal road-trip PDF guides",
+          "Digital banner creative",
+          "Paid and organic social campaign materials"
+        ]
+      },
+      "results": [
+        {
+          "value": "200k Downloads"
+        },
+        {
+          "value": "+15% Social Media Engagement"
+        }
+      ],
+      "hero": {
+        "id": "benzel-busch-seasonal-road-trip-series-seasonal-road-trips",
+        "type": "video",
+        "src": "https://video.gumlet.io/693618f203bcee22ddeecad9/696fd95b10171a0e16aba83d/main.m3u8",
+        "alt": "Mercedes-Benz seasonal road trip campaign overview video",
+        "title": "Seasonal Road Trips",
+        "caption": "Campaign video highlighting seasonal travel destinations paired with Mercedes-Benz vehicles",
+        "client": "Benzel-Busch"
+      },
+      "featuredMediaIds": [
+        "benzel-busch-seasonal-road-trip-series-bb-rehoboth-beach",
+        "benzel-busch-seasonal-road-trip-series-bb-finger-lakes"
+      ],
+      "sections": [
+        {
+          "id": "planning-the-road-trips",
+          "title": "Designing the seasonal guides",
+          "paragraphs": [
+            "The team researched seasonal destinations, attractions, accommodations and local recommendations for downloadable road-trip guides. I designed the guides, connecting that travel content to Benzel-Busch's advertising."
+          ],
+          "media": [
+            {
+              "id": "benzel-busch-seasonal-road-trip-series-bb-rehoboth-beach",
+              "type": "image",
+              "showOnHomepage": true,
+              "src": "https://cdn.mikeangelo.art/benzel-busch-seasonal-road-trip-series/keypoint-media/bb-rehoboth-beach.png",
+              "alt": "Seasonal road trip planning and destination guide visuals",
+              "width": 842,
+              "height": 1089
+            },
+            {
+              "id": "benzel-busch-seasonal-road-trip-series-bb-finger-lakes",
+              "type": "image",
+              "showOnHomepage": true,
+              "src": "https://cdn.mikeangelo.art/benzel-busch-seasonal-road-trip-series/keypoint-media/bb-finger-lakes.png",
+              "alt": "Seasonal road trip planning and destination guide visuals",
+              "width": 842,
+              "height": 1089
+            }
+          ]
+        },
+        {
+          "id": "integrated-sales-campaign",
+          "title": "Connecting destinations with vehicle features",
+          "paragraphs": [
+            "I designed campaign creative that paired destinations with Mercedes-Benz models and relevant features, including all-wheel drive and three-row seating. This gave the sales message a practical context in the trips customers might take."
+          ],
+          "media": [
+            {
+              "id": "benzel-busch-seasonal-road-trip-series-bb-roadtrip-1",
+              "type": "image",
+              "showOnHomepage": true,
+              "src": "https://cdn.mikeangelo.art/benzel-busch-seasonal-road-trip-series/keypoint-media/bb-roadtrip-1.png",
+              "alt": "Mercedes-Benz vehicle feature highlights for road trips",
+              "width": 625,
+              "height": 746
+            },
+            {
+              "id": "benzel-busch-seasonal-road-trip-series-bb-roadtrip-2",
+              "type": "image",
+              "showOnHomepage": true,
+              "src": "https://cdn.mikeangelo.art/benzel-busch-seasonal-road-trip-series/keypoint-media/bb-roadtrip-2.png",
+              "alt": "Mercedes-Benz vehicle feature highlights for road trips",
+              "width": 625,
+              "height": 474
+            }
+          ]
+        },
+        {
+          "id": "supplementary-social-media-content",
+          "title": "Taking the guides to social",
+          "paragraphs": [
+            "I adapted the seasonal guides into paid and organic social layouts, pairing vehicle imagery with destinations such as the Finger Lakes, Salem, Newport, and Cape Cod. The posts carried the guides' visual style into a format people could browse in their feeds."
+          ],
+          "media": [
+            {
+              "id": "benzel-busch-seasonal-road-trip-series-bb-social-1",
+              "type": "image",
+              "showOnHomepage": true,
+              "src": "https://cdn.mikeangelo.art/benzel-busch-seasonal-road-trip-series/keypoint-media/bb-social-1.png",
+              "alt": "Benzel-Busch fall road trip social post designs featuring the Finger Lakes, Oktoberfest, and Salem",
+              "caption": "Fall campaign social layouts.",
+              "width": 1440,
+              "height": 810
+            },
+            {
+              "id": "benzel-busch-seasonal-road-trip-series-bb-social-2",
+              "type": "image",
+              "showOnHomepage": true,
+              "src": "https://cdn.mikeangelo.art/benzel-busch-seasonal-road-trip-series/keypoint-media/bb-social-2.png",
+              "alt": "Benzel-Busch summer road trip social post designs featuring Newport, Rehoboth Beach, and Cape Cod",
+              "caption": "Summer campaign social layouts.",
+              "width": 1440,
+              "height": 810
+            }
+          ]
+        }
+      ],
+      "videos": []
+    },
+    {
+      "id": "blauner-fitness-fuel-your-fitness-fire",
+      "slug": "blauner-fitness-fuel-your-fitness-fire",
+      "title": "Fuel Your Fitness Fire",
+      "tags": [
+        "Brand Design",
+        "Web Design",
+        "Campaign Design",
+        "Print Design"
+      ],
+      "publishedAt": "2025-12-02",
+      "updatedAt": "2026-10-05",
+      "visibility": "public",
+      "client": {
+        "name": "Blauner Fitness",
+        "logo": {
+          "id": "blauner-fitness-fuel-your-fitness-fire-client-logo",
+          "type": "image",
+          "src": "https://cdn.mikeangelo.art/blauner-fitness-fuel-your-fitness-fire/pfmblogo.png",
+          "alt": "Blauner Fitness logo",
+          "width": 1890,
+          "height": 961
+        }
+      },
+      "cover": {
+        "id": "blauner-fitness-fuel-your-fitness-fire-cover",
+        "type": "image",
+        "src": "https://cdn.mikeangelo.art/blauner-fitness-fuel-your-fitness-fire/cover.webp",
+        "alt": "Blauner Fitness promotional campaign featuring at-home personal training services",
+        "width": 1441,
+        "height": 1080
+      },
+      "objective": "Blauner Fitness was introducing new at-home training services and needed an updated website and campaign materials to explain the offer and encourage consultation inquiries.",
+      "intro": [
+        "I worked with the founder to develop strategies for new services, then used updated photography and brand assets to redesign the website and supporting materials. Dedicated service pages, an FAQ and a consultation form gave prospective clients a clearer path to inquiry. Social campaigns and direct mail supported the launch over six months."
+      ],
+      "contribution": {
+        "role": "Designer",
+        "summary": "I worked directly with the founder on campaign strategy, refreshed brand materials and website design to introduce Blauner Fitness's new at-home services.",
+        "responsibilities": [
+          "Collaborative campaign strategy",
+          "Brand and promotional design",
+          "Website and landing page design",
+          "Social and direct-mail campaign materials"
+        ],
+        "collaborators": [
+          "Blauner Fitness founder"
+        ],
+        "duration": "6-month social campaign",
+        "deliverables": [
+          "Refreshed website and service pages",
+          "FAQ and consultation form",
+          "Paid and organic social creative",
+          "Direct-to-consumer mailers"
+        ]
+      },
+      "results": [
+        {
+          "value": "+150% Website Impressions"
+        },
+        {
+          "value": "+15% Social Media Engagement"
+        }
+      ],
+      "hero": {
+        "id": "blauner-fitness-fuel-your-fitness-fire-pfmb-main",
+        "type": "video",
+        "src": "https://cdn.mikeangelo.art/blauner-fitness-fuel-your-fitness-fire/pfmb-main.mp4",
+        "alt": "Blauner Fitness campaign video highlighting at-home personal training services",
+        "title": "Main",
+        "caption": "Primary campaign video introducing Blauner Fitness’ new at-home and GLP-1 focused training services",
+        "client": "Blauner Fitness"
+      },
+      "featuredMediaIds": [
+        "blauner-fitness-fuel-your-fitness-fire-pfmb-kickstarter-wide",
+        "blauner-fitness-fuel-your-fitness-fire-pfmb-social",
+        "blauner-fitness-fuel-your-fitness-fire-pfmb-print-ad",
+        "blauner-fitness-fuel-your-fitness-fire-pfmb-mailer"
+      ],
+      "sections": [
+        {
+          "id": "campaign-visual-design",
+          "title": "Introducing at-home training services",
+          "paragraphs": [
+            "I worked directly with the owner to shape marketing strategies for in-home personal training and a new GLP-1 fitness program. That collaboration gave the website and promotional design a clear focus on the services he wanted to introduce."
+          ],
+          "media": [
+            {
+              "id": "blauner-fitness-fuel-your-fitness-fire-pfmb-kickstarter-wide",
+              "type": "image",
+              "showOnHomepage": true,
+              "src": "https://cdn.mikeangelo.art/blauner-fitness-fuel-your-fitness-fire/keypoint-media/pfmb-kickstarter-wide.png",
+              "alt": "Blauner Fitness horizontal promotion for a four-session in-home training offer",
+              "caption": "In-home training introductory offer.",
+              "width": 1352,
+              "height": 708
+            },
+            {
+              "id": "blauner-fitness-fuel-your-fitness-fire-pfmb-print-ad",
+              "type": "image",
+              "showOnHomepage": true,
+              "src": "https://cdn.mikeangelo.art/blauner-fitness-fuel-your-fitness-fire/keypoint-media/pfmb-print-ad.png",
+              "alt": "Blauner Fitness portrait print advertisement promoting personalized in-home training",
+              "caption": "Print campaign focused on New Year fitness goals.",
+              "width": 1500,
+              "height": 1950
+            }
+          ]
+        },
+        {
+          "id": "website-and-landing-designs",
+          "title": "Website and service-page design",
+          "paragraphs": [
+            "I used new photography and brand assets to refresh Blauner Fitness's website, designing breakout service pages, an FAQ section and a consultation form. The updated structure helped explain the offer and gave visitors a way to contact the business."
+          ],
+          "media": []
+        },
+        {
+          "id": "social-and-print-design",
+          "title": "Connecting social and direct mail",
+          "paragraphs": [
+            "I designed promotional materials for a six-month social campaign supported by direct-to-consumer mailers. The materials connected the refreshed brand and website to the new services being promoted."
+          ],
+          "media": [
+            {
+              "id": "blauner-fitness-fuel-your-fitness-fire-pfmb-social",
+              "type": "image",
+              "showOnHomepage": true,
+              "src": "https://cdn.mikeangelo.art/blauner-fitness-fuel-your-fitness-fire/keypoint-media/pfmb-social.png",
+              "alt": "Blauner Fitness paid social ad layouts for in-home fitness services",
+              "width": 1920,
+              "height": 1080
+            },
+            {
+              "id": "blauner-fitness-fuel-your-fitness-fire-pfmb-mailer",
+              "type": "image",
+              "showOnHomepage": true,
+              "src": "https://cdn.mikeangelo.art/blauner-fitness-fuel-your-fitness-fire/keypoint-media/pfmb-mailer.png",
+              "alt": "Blauner Fitness direct mail design with in-home training photography, QR code, and contact details",
+              "caption": "Direct mail design with a consultation call to action.",
+              "width": 2692,
+              "height": 1938
+            },
+            {
+              "id": "blauner-fitness-fuel-your-fitness-fire-pfmb-influencers-flier",
+              "type": "image",
+              "showOnHomepage": true,
+              "src": "https://cdn.mikeangelo.art/blauner-fitness-fuel-your-fitness-fire/keypoint-media/pfmb-influencers-flier.png",
+              "alt": "Blauner Fitness flyer promoting personal training for film, fashion, and entertainment professionals",
+              "caption": "Promotional flyer combining services, credentials, and press coverage.",
+              "width": 1224,
+              "height": 1317
+            }
+          ]
+        }
+      ],
+      "videos": []
     },
     {
       "id": "bahlsen-secret-stash",
@@ -1566,12 +2177,198 @@
   ],
   "personalProjects": [
     {
+      "id": "edgar-dashboard",
+      "presentation": "featured",
+      "title": "Edgar Dashboard",
+      "category": "Studio Ops & Client Portal",
+      "summary": "Unified studio operations workbench and multi-tenant client publishing/analytics portal powering my practice Edgar. Studio staff manage projects, deliverables, time tracking, and invoicing while clients get strict tenant-scoped access to Direct-R2 live content publishing and Core Web Vitals site analytics.",
+      "status": "In production",
+      "stack": [
+        "SolidJS",
+        "TypeScript",
+        "Vite",
+        "Cloudflare Workers",
+        "D1",
+        "R2",
+        "Durable Objects"
+      ],
+      "highlights": [
+        "Hard server-side RBAC boundaries isolating studio financials from tenant-scoped client portals",
+        "Zero-redeploy Direct-R2 CMS publishing backed by atomic CAS grants and a Durable Object coordinator",
+        "Built-in site telemetry (Visits, Pageviews, LCP/INP/CLS) plus automated security, isolation, and financial test suites"
+      ],
+      "architecture": {
+        "title": "Multi-Tenant Isolation & Direct-R2 Publishing Flow",
+        "steps": [
+          {
+            "label": "RBAC Boundary",
+            "detail": "Isolates studio roles (billing, time, internal drafts) from tenant-scoped client accounts"
+          },
+          {
+            "label": "Cloudflare D1",
+            "detail": "Persists projects, deliverables, time tracking, invoices, and granular portal grants"
+          },
+          {
+            "label": "Durable Object",
+            "detail": "PublishingCoordinator enforces atomic grant_version CAS publish locks"
+          },
+          {
+            "label": "Direct R2 Publish",
+            "detail": "Pushes schema-validated JSON and SHA-256 verified media directly to client apps"
+          }
+        ],
+        "decisions": [
+          "Enforced unconditional server-side permission ceilings so client logins can never query studio rates, timesheets, or other clients' records.",
+          "Verified security boundaries, tenant isolation, publishing locks, and financial calculations with an automated Bun test suite."
+        ]
+      },
+      "demoVideo": {
+        "src": "/projects/edgar-dashboard/walkthrough.webm",
+        "poster": "/projects/edgar-dashboard/walkthrough-poster.webp",
+        "width": 1280,
+        "height": 720,
+        "alt": "Live UI walkthrough of Edgar Dashboard in synthetic demo mode showing Studio Overview, Direct-R2 Publishing workbench, and Site Analytics",
+        "caption": "Live screen capture (synthetic demo workspace): Studio Overview, Direct-R2 CMS editor, and first-party site telemetry."
+      },
+      "screenshots": [
+        {
+          "id": "edgar-dashboard-overview",
+          "type": "image",
+          "title": "Studio overview",
+          "caption": "Obsidian Instrument Deck tracking billing velocity, unbilled client share, invoices, and live activity.",
+          "src": "/projects/edgar-dashboard/overview.webp",
+          "alt": "Edgar Dashboard studio overview showing billing KPI gauges, 10-day velocity chart, client progress bars, and invoices ledger",
+          "width": 1440,
+          "height": 900
+        },
+        {
+          "id": "edgar-dashboard-publishing",
+          "type": "image",
+          "title": "Direct-R2 publishing",
+          "caption": "Schema-validated split-pane CMS publishing live client collections directly to Cloudflare R2 without redeploys.",
+          "src": "/projects/edgar-dashboard/publishing.webp",
+          "alt": "Edgar Dashboard Direct-R2 publishing workbench editing Samantha the Teaching BCBA study resources with draft and publish controls",
+          "width": 1440,
+          "height": 900
+        },
+        {
+          "id": "edgar-dashboard-analytics",
+          "type": "image",
+          "title": "Site analytics & Web Vitals",
+          "caption": "First-party client telemetry combining 30-day visits, pageviews, referrers, and P75 Core Web Vitals.",
+          "src": "/projects/edgar-dashboard/analytics.webp",
+          "alt": "Edgar Dashboard analytics view displaying 30-day visits, pageviews, LCP, INP, CLS metrics, daily trend chart, and top pages",
+          "width": 1440,
+          "height": 900
+        }
+      ],
+      "visibility": "public"
+    },
+    {
+      "id": "indigo",
+      "title": "Indigo",
+      "category": "Local AI workspace",
+      "presentation": "featured",
+      "summary": "Indigo is a prototype for local AI inference. It spawns small and medium models across devices on a local network, with basic GPU inference sharing.",
+      "status": "Prototype",
+      "stack": [
+        "SolidJS",
+        "Rust",
+        "TypeScript",
+        "Local LLMs"
+      ],
+      "highlights": [
+        "Rust-backed orchestration spawning small and medium local LLMs across devices on a LAN",
+        "Distributed GPU inference sharing paired with a focused conversation and agent setup UI"
+      ],
+      "architecture": {
+        "title": "Local LAN Distributed Inference Flow",
+        "steps": [
+          {
+            "label": "SolidJS Workspace",
+            "detail": "Conversation UI, model selection, and reusable system-instruction profiles"
+          },
+          {
+            "label": "Rust Coordinator",
+            "detail": "Manages local compute-grid nodes and worker lifecycle with low runtime overhead"
+          },
+          {
+            "label": "Local GPU Workers",
+            "detail": "Spawns small and medium LLMs across devices on a local network with GPU sharing"
+          }
+        ]
+      },
+      "visibility": "public",
+      "link": {
+        "label": "View source on GitHub",
+        "href": "https://github.com/mikeangelotho/indigo"
+      },
+      "screenshots": [
+        {
+          "id": "indigo-conversation",
+          "type": "image",
+          "title": "Model conversation",
+          "caption": "A focused conversation view with history and formatted responses.",
+          "src": "https://cdn.mikeangelo.art/projects-screens/598882114-15d653c9-c02e-4c38-ab60-a37bace45c2e.webp",
+          "alt": "Indigo conversation workspace with a chat history sidebar, formatted model response, and message composer",
+          "width": 3839,
+          "height": 2159
+        },
+        {
+          "id": "indigo-compute-grid",
+          "type": "image",
+          "title": "Compute grid",
+          "caption": "Connect model workers and see which nodes are available.",
+          "src": "https://cdn.mikeangelo.art/projects-screens/598881696-70b13cf8-c8e1-4ad5-8030-511690b4b0e0.webp",
+          "alt": "Indigo compute grid with a node initialization panel and an online local model worker",
+          "width": 3839,
+          "height": 2159
+        },
+        {
+          "id": "indigo-agent-setup",
+          "type": "image",
+          "title": "Conversation setup",
+          "caption": "Choose a model and configure its name and instructions.",
+          "src": "https://cdn.mikeangelo.art/projects-screens/598882363-d8b25c6a-d93f-4251-b77d-65a97385dbf1.webp",
+          "alt": "Indigo configuration view with name, model, and system instruction fields beside a configured profile card",
+          "width": 3839,
+          "height": 2159
+        }
+      ]
+    },
+    {
       "id": "cruio",
       "presentation": "featured",
       "title": "Cruio",
       "category": "App",
       "summary": "I’m designing and building Cruio, a visual workspace for creative projects. Files and deliverables live on a spatial canvas, with pinned feedback, revision comparisons, and approvals attached to the work. A shared library and linked tasks keep assets, feedback, and next steps connected.",
       "status": "In development",
+      "stack": [
+        "SolidJS",
+        "TypeScript",
+        "Spatial Canvas UI"
+      ],
+      "highlights": [
+        "Infinite spatial canvas grouping campaign deliverables with pinned review comments and approval states",
+        "Side-by-side revision comparisons connected to a shared client asset library"
+      ],
+      "architecture": {
+        "title": "Fine-Grained Spatial Canvas Flow",
+        "steps": [
+          {
+            "label": "Spatial Canvas",
+            "detail": "Groups campaign deliverables visually by review status instead of buried folders"
+          },
+          {
+            "label": "SolidJS Reactivity",
+            "detail": "Fine-grained signals update individual canvas nodes and pins without full-tree re-renders"
+          },
+          {
+            "label": "Review & Library",
+            "detail": "Links pinned comments, revision comparisons, approvals, and shared assets in one workspace"
+          }
+        ]
+      },
       "screenshots": [
         {
           "id": "cruio-canvas",
@@ -1623,6 +2420,15 @@
       "category": "Game",
       "summary": "RAID is my ongoing action RPG / stick shooter prototype. I’m developing its world, interface, and gameplay in Godot, connecting gunplay and enemy behavior with inventory, crafting, and character builds.",
       "status": "In development",
+      "stack": [
+        "Godot",
+        "GDScript",
+        "3D / Shader Design"
+      ],
+      "highlights": [
+        "Dynamic obstructing-mesh hiding and enemy awareness state machines",
+        "Integrated twin-stick combat, inventory, crafting, and character progression systems"
+      ],
       "screenshots": [
         {
           "id": "raid-mesh-hiding",
@@ -1658,57 +2464,16 @@
       "visibility": "public"
     },
     {
-      "id": "indigo",
-      "title": "Indigo",
-      "category": "Local AI workspace",
-      "presentation": "featured",
-      "summary": "Indigo is a prototype for local AI inference. It spawns small and medium models across devices on a local network, with basic GPU inference sharing.",
-      "status": "Prototype",
-      "visibility": "public",
-      "link": {
-        "label": "View source on GitHub",
-        "href": "https://github.com/mikeangelotho/indigo"
-      },
-      "screenshots": [
-        {
-          "id": "indigo-conversation",
-          "type": "image",
-          "title": "Model conversation",
-          "caption": "A focused conversation view with history and formatted responses.",
-          "src": "https://cdn.mikeangelo.art/projects-screens/598882114-15d653c9-c02e-4c38-ab60-a37bace45c2e.webp",
-          "alt": "Indigo conversation workspace with a chat history sidebar, formatted model response, and message composer",
-          "width": 3839,
-          "height": 2159
-        },
-        {
-          "id": "indigo-compute-grid",
-          "type": "image",
-          "title": "Compute grid",
-          "caption": "Connect model workers and see which nodes are available.",
-          "src": "https://cdn.mikeangelo.art/projects-screens/598881696-70b13cf8-c8e1-4ad5-8030-511690b4b0e0.webp",
-          "alt": "Indigo compute grid with a node initialization panel and an online local model worker",
-          "width": 3839,
-          "height": 2159
-        },
-        {
-          "id": "indigo-agent-setup",
-          "type": "image",
-          "title": "Conversation setup",
-          "caption": "Choose a model and configure its name and instructions.",
-          "src": "https://cdn.mikeangelo.art/projects-screens/598882363-d8b25c6a-d93f-4251-b77d-65a97385dbf1.webp",
-          "alt": "Indigo configuration view with name, model, and system instruction fields beside a configured profile card",
-          "width": 3839,
-          "height": 2159
-        }
-      ]
-    },
-    {
       "id": "solobook",
       "title": "Solobook",
       "category": "Markdown reader",
       "presentation": "compact",
       "summary": "Using AI comes with using a lot of Markdown, so I made a quick app to compose related markdown files into a navigable book.",
       "status": "Prototype",
+      "stack": [
+        "TypeScript",
+        "Markdown"
+      ],
       "visibility": "public",
       "link": {
         "label": "View source on GitHub",
@@ -1744,6 +2509,11 @@
       "presentation": "compact",
       "summary": "A visual JSON editor for files stored in Cloudflare R2 or S3-compatible buckets. I built it to make structured content easier to browse and change, with tree, table, and raw views plus a diff to review edits before saving.",
       "status": "Working prototype",
+      "stack": [
+        "TypeScript",
+        "Cloudflare R2",
+        "S3 API"
+      ],
       "visibility": "public",
       "link": {
         "label": "View source on GitHub",

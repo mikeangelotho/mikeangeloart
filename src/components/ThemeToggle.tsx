@@ -1,7 +1,11 @@
 import { createSignal, onCleanup, onMount } from "solid-js";
 import ActionIcon from "~/components/ActionIcon";
 
-export default function ThemeToggle(props: { onClick?: () => void }) {
+export default function ThemeToggle(props: {
+  onClick?: () => void;
+  showLabel?: boolean;
+  class?: string;
+}) {
   const [darkMode, setDarkMode] = createSignal(false);
 
   onMount(() => {
@@ -38,12 +42,19 @@ export default function ThemeToggle(props: { onClick?: () => void }) {
   return (
     <button
       type="button"
-      class="cursor-pointer select-none bg-transparent border-none min-h-11 min-w-11 inline-flex items-center justify-center text-black dark:text-white"
+      class={`cursor-pointer select-none bg-transparent min-h-11 min-w-11 inline-flex items-center justify-center gap-2.5 text-black dark:text-white ${
+        props.class ? props.class : "border-none"
+      }`}
       onClick={clickHandler}
       aria-label={`Switch to ${darkMode() ? "light" : "dark"} mode`}
       aria-pressed={darkMode()}
     >
-      <ActionIcon name={darkMode() ? "sun" : "moon"} size={20} />
+      <ActionIcon name={darkMode() ? "sun" : "moon"} size={props.showLabel ? 18 : 20} />
+      {props.showLabel && (
+        <span class="type-label leading-none">
+          {darkMode() ? "Light" : "Dark"}
+        </span>
+      )}
     </button>
   );
 }

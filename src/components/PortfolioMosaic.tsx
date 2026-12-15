@@ -37,7 +37,13 @@ export default function PortfolioMosaic(props: { items: PortfolioMosaicMedia[]; 
               />
               <span
                 aria-hidden="true"
-                class="pointer-events-none absolute right-2 bottom-2 flex h-8 w-8 items-center justify-center bg-black/80 text-white opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100"
+                class="pointer-events-none absolute left-2 bottom-2 max-w-[calc(100%-3.5rem)] truncate border border-white/15 bg-black/85 px-2.5 py-1 text-xs font-medium tracking-wide text-white opacity-100 transition-opacity duration-200 sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-visible:opacity-100"
+              >
+                {item.projectTitle}
+              </span>
+              <span
+                aria-hidden="true"
+                class="pointer-events-none absolute right-2 bottom-2 flex h-8 w-8 items-center justify-center border border-white/15 bg-black/85 text-white opacity-100 transition-opacity duration-200 sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-visible:opacity-100"
               >
                 <ActionIcon name="arrow-up-right" size={16} />
               </span>

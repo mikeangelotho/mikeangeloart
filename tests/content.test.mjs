@@ -47,9 +47,11 @@ test("rejects missing and repeated featured artwork references rather than silen
 
 test("rejects duplicate standalone film URLs and screenshot IDs", () => {
   invalidEdit((source) => {
-    const film = structuredClone(source.caseStudies[0].videos[0]);
+    const withVideos = source.caseStudies.find((study) => study.videos.length > 0);
+    assert.ok(withVideos);
+    const film = structuredClone(withVideos.videos[0]);
     film.id = "duplicate-film";
-    source.caseStudies[0].videos.push(film);
+    withVideos.videos.push(film);
   }, /videos\[\d+\]\.src duplicates another video URL/);
   invalidEdit((source) => {
     source.personalProjects[0].screenshots[1].id = source.personalProjects[0].screenshots[0].id;
@@ -89,8 +91,10 @@ test("rejects unknown and incorrectly typed fields instead of hiding editor mist
 });
 
 test("keypoint images and videos require an explicit boolean homepage selection", async () => {
-  invalidEdit((source) => { delete source.caseStudies[0].sections[0].media[0].showOnHomepage; }, /showOnHomepage is required for keypoint media/);
-  invalidEdit((source) => { delete source.caseStudies[0].sections[1].media[0].showOnHomepage; }, /showOnHomepage is required for keypoint media/);
+  const findKeypointMedia = (source, type) =>
+    source.caseStudies.flatMap((study) => study.sections.flatMap((section) => section.media)).find((item) => item.type === type);
+  invalidEdit((source) => { delete findKeypointMedia(source, "image").showOnHomepage; }, /showOnHomepage is required for keypoint media/);
+  invalidEdit((source) => { delete findKeypointMedia(source, "video").showOnHomepage; }, /showOnHomepage is required for keypoint media/);
   for (const value of ["true", "false", 1, null]) {
     invalidEdit((source) => { source.caseStudies[0].sections[0].media[0].showOnHomepage = value; }, /showOnHomepage must be a boolean/);
   }
@@ -100,6 +104,121 @@ test("keypoint images and videos require an explicit boolean homepage selection"
   const schema = JSON.parse(await readFile(new URL("../content/db.schema.json", import.meta.url), "utf8"));
   assert.equal(schema.$defs.media.properties.showOnHomepage.type, "boolean");
   assert.equal(schema.$defs.section.properties.media.items.$ref, "#/$defs/keypointMedia");
+});
+
+test("validates optional stack and highlights arrays on personal projects", async () => {
+  const parsed = parseContentDatabase(freshDatabase());
+  const edgar = parsed.personalProjects.find((project) => project.id === "edgar-dashboard");
+  assert.ok(edgar);
+  assert.ok(Array.isArray(edgar.stack) && edgar.stack.includes("SolidJS"));
+  assert.ok(Array.isArray(edgar.highlights) && edgar.highlights.length === 3);
+
+  const withoutOptional = freshDatabase();
+  delete withoutOptional.personalProjects[0].stack;
+  delete withoutOptional.personalProjects[0].highlights;
+  const parsedWithout = parseContentDatabase(withoutOptional);
+  assert.equal(parsedWithout.personalProjects[0].stack, undefined);
+  assert.equal(parsedWithout.personalProjects[0].highlights, undefined);
+
+  for (const field of ["stack", "highlights"]) {
+    for (const badCollection of ["SolidJS", 42, null, {}]) {
+      invalidEdit((source) => {
+        source.personalProjects[0][field] = badCollection;
+      }, new RegExp(`personalProjects\\[0\\]\\.${field} must be an array`));
+    }
+    for (const badEntry of ["", "   ", 123, null]) {
+      invalidEdit((source) => {
+        source.personalProjects[0][field] = ["Valid entry", badEntry];
+      }, new RegExp(`personalProjects\\[0\\]\\.${field}\\[1\\] must be a nonblank string`));
+    }
+  }
+
+  const schema = JSON.parse(await readFile(new URL("../content/db.schema.json", import.meta.url), "utf8"));
+  assert.equal(schema.$defs.personalProject.properties.stack.$ref, "#/$defs/texts");
+  assert.equal(schema.$defs.personalProject.properties.highlights.$ref, "#/$defs/texts");
+});
+
+test("validates optional system architecture on case studies and personal projects", async () => {
+  const parsed = parseContentDatabase(freshDatabase());
+  const stbc = parsed.caseStudies.find((study) => study.id === "samantha-the-teaching-bcba");
+  const edgar = parsed.personalProjects.find((project) => project.id === "edgar-dashboard");
+  const cruio = parsed.personalProjects.find((project) => project.id === "cruio");
+  const indigo = parsed.personalProjects.find((project) => project.id === "indigo");
+  assert.ok(stbc?.architecture && stbc.architecture.steps.length === 5 && stbc.architecture.decisions?.length === 3);
+  assert.ok(edgar?.architecture && edgar.architecture.steps.length === 4 && edgar.architecture.decisions?.length === 2);
+  assert.ok(cruio?.architecture && cruio.architecture.steps.length === 3 && cruio.architecture.decisions === undefined);
+  assert.ok(indigo?.architecture && indigo.architecture.steps.length === 3 && indigo.architecture.decisions === undefined);
+
+  const withoutArch = freshDatabase();
+  delete withoutArch.caseStudies[0].architecture;
+  delete withoutArch.personalProjects[0].architecture;
+  const parsedWithout = parseContentDatabase(withoutArch);
+  assert.equal(parsedWithout.caseStudies[0].architecture, undefined);
+  assert.equal(parsedWithout.personalProjects[0].architecture, undefined);
+
+  for (const [label, assign] of [
+    ["caseStudies[0]", (source, value) => { source.caseStudies[0].architecture = value; }],
+    ["personalProjects[0]", (source, value) => { source.personalProjects[0].architecture = value; }],
+  ]) {
+    invalidEdit((source) => assign(source, null), new RegExp(`${label.replace("[", "\\[").replace("]", "\\]")}\\.architecture must be an object`));
+    invalidEdit((source) => assign(source, { title: "   ", steps: [{ label: "A", detail: "B" }] }), /architecture\.title must be a nonblank string/);
+    invalidEdit((source) => assign(source, { title: "Flow", steps: [] }), /architecture\.steps must contain at least one step/);
+    invalidEdit((source) => assign(source, { title: "Flow", steps: [{ label: "A" }] }), /architecture\.steps\[0\]\.detail is required/);
+    invalidEdit((source) => assign(source, { title: "Flow", steps: [{ label: "A", detail: "B", extra: "nope" }] }), /architecture\.steps\[0\]\.extra is not a supported field/);
+    invalidEdit((source) => assign(source, { title: "Flow", steps: [{ label: "A", detail: "B" }], decisions: ["Good", ""] }), /architecture\.decisions\[1\] must be a nonblank string/);
+    invalidEdit((source) => assign(source, { title: "Flow", steps: [{ label: "A", detail: "B" }], extra: true }), /architecture\.extra is not a supported field/);
+  }
+
+  const schema = JSON.parse(await readFile(new URL("../content/db.schema.json", import.meta.url), "utf8"));
+  assert.equal(schema.$defs.architectureStep.additionalProperties, false);
+  assert.equal(schema.$defs.architecture.additionalProperties, false);
+  assert.equal(schema.$defs.architecture.properties.steps.minItems, 1);
+  assert.equal(schema.$defs.caseStudy.properties.architecture.$ref, "#/$defs/architecture");
+  assert.equal(schema.$defs.personalProject.properties.architecture.$ref, "#/$defs/architecture");
+});
+
+test("validates optional liveUrl on case studies", async () => {
+  const withLiveUrl = freshDatabase();
+  withLiveUrl.caseStudies[0].liveUrl = { label: "Visit live site", href: "https://example.com" };
+  assert.deepEqual(parseContentDatabase(withLiveUrl).caseStudies[0].liveUrl, { label: "Visit live site", href: "https://example.com" });
+
+  invalidEdit((source) => { source.caseStudies[0].liveUrl = { label: "Visit" }; }, /caseStudies\[0\]\.liveUrl\.href is required/);
+  invalidEdit((source) => { source.caseStudies[0].liveUrl = { label: " ", href: "https://example.com" }; }, /caseStudies\[0\]\.liveUrl\.label must be a nonblank string/);
+  invalidEdit((source) => { source.caseStudies[0].liveUrl = { label: "Visit", href: "javascript:alert(1)" }; }, /caseStudies\[0\]\.liveUrl\.href must be an HTTP\(S\) URL or a root-relative path/);
+  invalidEdit((source) => { source.caseStudies[0].liveUrl = { label: "Visit", href: "https://example.com", target: "_blank" }; }, /caseStudies\[0\]\.liveUrl\.target is not a supported field/);
+
+  const schema = JSON.parse(await readFile(new URL("../content/db.schema.json", import.meta.url), "utf8"));
+  assert.equal(schema.$defs.caseStudy.properties.liveUrl.$ref, "#/$defs/link");
+});
+
+test("validates optional demoVideo on personal projects", async () => {
+  const parsed = parseContentDatabase(freshDatabase());
+  const edgar = parsed.personalProjects.find((project) => project.id === "edgar-dashboard");
+  assert.equal(edgar?.demoVideo?.src, "/projects/edgar-dashboard/walkthrough.webm");
+  assert.equal(edgar?.demoVideo?.poster, "/projects/edgar-dashboard/walkthrough-poster.webp");
+  assert.equal(edgar?.demoVideo?.width, 1280);
+  assert.equal(edgar?.demoVideo?.height, 720);
+
+  const minimal = freshDatabase();
+  minimal.personalProjects[0].demoVideo = { src: "/projects/edgar-dashboard/walkthrough.webm", alt: "Edgar Dashboard walkthrough" };
+  const parsedMinimal = parseContentDatabase(minimal);
+  assert.equal(parsedMinimal.personalProjects[0].demoVideo.poster, undefined);
+  assert.equal(parsedMinimal.personalProjects[0].demoVideo.caption, undefined);
+
+  delete minimal.personalProjects[0].demoVideo;
+  assert.equal(parseContentDatabase(minimal).personalProjects[0].demoVideo, undefined);
+
+  invalidEdit((source) => { source.personalProjects[0].demoVideo = { alt: "Missing src" }; }, /demoVideo\.src is required/);
+  invalidEdit((source) => { source.personalProjects[0].demoVideo = { src: "/demo.webm" }; }, /demoVideo\.alt is required/);
+  invalidEdit((source) => { source.personalProjects[0].demoVideo = { src: "javascript:alert(1)", alt: "Bad URL" }; }, /demoVideo\.src must be an HTTP\(S\) URL or a root-relative path/);
+  invalidEdit((source) => { source.personalProjects[0].demoVideo = { src: "/demo.webm", poster: "/bad poster.webp", alt: "Spaces in poster" }; }, /demoVideo\.poster must encode spaces in URLs/);
+  invalidEdit((source) => { source.personalProjects[0].demoVideo = { src: "/demo.webm", alt: "Bad width", width: 0 }; }, /demoVideo\.width must be a positive integer/);
+  invalidEdit((source) => { source.personalProjects[0].demoVideo = { src: "/demo.webm", alt: "Bad height", height: 720.5 }; }, /demoVideo\.height must be a positive integer/);
+  invalidEdit((source) => { source.personalProjects[0].demoVideo = { src: "/demo.webm", alt: "Extra", autoplay: true }; }, /demoVideo\.autoplay is not a supported field/);
+
+  const schema = JSON.parse(await readFile(new URL("../content/db.schema.json", import.meta.url), "utf8"));
+  assert.equal(schema.$defs.demoVideo.additionalProperties, false);
+  assert.equal(schema.$defs.personalProject.properties.demoVideo.$ref, "#/$defs/demoVideo");
 });
 
 test("validates project emphasis and mixed mosaic sizes while keeping both optional", () => {

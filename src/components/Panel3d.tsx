@@ -11,16 +11,30 @@ export default function Panel3d(props: { model: string }) {
     let isLoading = false;
     let failed = false;
     let inView = false;
+    let lastAllowMotion: boolean | undefined;
+    let scrollRaf = 0;
 
     const updatePlayback = () => {
       if (!sceneManager || disposed) return;
-      const allowMotion = !motion.matches && !document.hidden && inView && window.scrollY < window.innerHeight;
+      const maxActiveScroll = Math.max(960, window.innerHeight * 1.35);
+      const allowMotion = !motion.matches && !document.hidden && inView && window.scrollY < maxActiveScroll;
+      if (allowMotion === lastAllowMotion) return;
+      lastAllowMotion = allowMotion;
       sceneManager.setMotionEnabled(allowMotion);
       if (allowMotion) sceneManager.startAnimation();
       else sceneManager.stopAnimation();
     };
+    const scheduleScrollPlayback = () => {
+      if (!scrollRaf) {
+        scrollRaf = requestAnimationFrame(() => {
+          scrollRaf = 0;
+          updatePlayback();
+        });
+      }
+    };
     const resize = () => {
       sceneManager?.handleResize(wrapper);
+      lastAllowMotion = undefined;
       updatePlayback();
     };
     const ensureScene = async () => {
@@ -49,15 +63,16 @@ export default function Panel3d(props: { model: string }) {
     }, { threshold: 0.25 });
     observer.observe(wrapper);
     window.addEventListener("resize", resize, { passive: true });
-    window.addEventListener("scroll", updatePlayback, { passive: true });
+    window.addEventListener("scroll", scheduleScrollPlayback, { passive: true });
     document.addEventListener("visibilitychange", updatePlayback);
     motion.addEventListener("change", updatePlayback);
 
     onCleanup(() => {
       disposed = true;
+      cancelAnimationFrame(scrollRaf);
       observer.disconnect();
       window.removeEventListener("resize", resize);
-      window.removeEventListener("scroll", updatePlayback);
+      window.removeEventListener("scroll", scheduleScrollPlayback);
       document.removeEventListener("visibilitychange", updatePlayback);
       motion.removeEventListener("change", updatePlayback);
       sceneManager?.dispose();
@@ -66,9 +81,13 @@ export default function Panel3d(props: { model: string }) {
 
   return (
     <div
-      ref={wrapper}
       aria-hidden="true"
-      class="absolute top-0 left-0 h-full mx-auto w-full def__animate -z-1 opacity-15 blur not-dark:invert not-dark:hue-rotate-145 brightness-200 pointer-events-none"
-    />
+      class="absolute top-0 left-0 h-full mx-auto w-full z-0 not-dark:invert brightness-125 pointer-events-none"
+    >
+      <div
+        ref={wrapper}
+        class="hero-3d-lens absolute inset-0 h-full w-full pointer-events-none"
+      />
+    </div>
   );
 }

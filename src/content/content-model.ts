@@ -34,6 +34,26 @@ export interface ProjectResult {
   source?: string;
 }
 
+export interface ArchitectureStep {
+  label: string;
+  detail: string;
+}
+
+export interface SystemArchitecture {
+  title: string;
+  steps: ArchitectureStep[];
+  decisions?: string[];
+}
+
+export interface ProjectDemoVideo {
+  src: string;
+  poster?: string;
+  alt: string;
+  caption?: string;
+  width?: number;
+  height?: number;
+}
+
 export interface CaseStudy {
   id: string;
   slug: string;
@@ -49,6 +69,8 @@ export interface CaseStudy {
   contribution: Contribution;
   results: ProjectResult[];
   hero?: ContentMedia;
+  architecture?: SystemArchitecture;
+  liveUrl?: { label: string; href: string };
   featuredMediaIds: string[];
   sections: { id: string; title: string; paragraphs: string[]; media: KeypointMedia[] }[];
   videos: ContentMedia[];
@@ -71,6 +93,10 @@ export interface PersonalProject {
   category: string;
   summary: string;
   status?: string;
+  stack?: string[];
+  highlights?: string[];
+  architecture?: SystemArchitecture;
+  demoVideo?: ProjectDemoVideo;
   visibility: Visibility;
   presentation?: "featured" | "compact";
   showScreenshotPlaceholders?: boolean;

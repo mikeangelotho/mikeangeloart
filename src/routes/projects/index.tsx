@@ -26,37 +26,52 @@ export default function ProjectPage() {
   });
 
   const clients = createMemo(() => {
-    if (searchParams.client) {
-      return (
-        Array.isArray(searchParams.client)
-          ? searchParams.client.join(",")
-          : searchParams.client
-      )
-        .split(",")
-        .filter(Boolean);
+    if (!searchParams.client) return [];
+    const known = [...new Set((portfolioCollection() ?? []).map((p) => p.clientName))];
+    const knownSet = new Set(known);
+    const rawEntries = Array.isArray(searchParams.client)
+      ? searchParams.client
+      : [searchParams.client];
+    const parsed: string[] = [];
+    for (const raw of rawEntries) {
+      if (!raw) continue;
+      if (knownSet.has(raw)) {
+        parsed.push(raw);
+        continue;
+      }
+      // Preserve comma-containing client names (e.g. "Samantha, The Teaching BCBA") in legacy comma-joined URLs.
+      let remaining = raw;
+      for (const name of known.filter((n) => n.includes(","))) {
+        if (remaining.includes(name)) {
+          parsed.push(name);
+          remaining = remaining.replaceAll(name, "");
+        }
+      }
+      for (const part of remaining.split(",").map((s) => s.trim()).filter(Boolean)) {
+        parsed.push(part);
+      }
     }
-    return [];
+    return [...new Set(parsed)];
   });
 
   return (
     <>
       <SEO
-        title="Selected Work | Mike Angelo, Art Director & Multidisciplinary Designer"
-        description="Explore Mike Angelo's brand identities, integrated campaigns, motion, and digital experiences for Loopwell, Bahlsen, Benzel-Busch, and more."
+        title="Selected Work | Mike Angelo — Creative Technologist & Art Director"
+        description="Explore client case studies by Mike Angelo across brand direction, integrated campaigns, web design & development, motion, and interactive media."
         canonical="https://mikeangelo.art/projects"
         ogImage="https://cdn.mikeangelo.art/og-default.png"
         breadcrumbs={[
           { name: "Home", url: "https://mikeangelo.art" },
           { name: "Projects", url: "https://mikeangelo.art/projects" },
         ]}
-        localBusiness={true}
         organization={true}
         jsonLd={{
           "@context": "https://schema.org",
           "@type": "CollectionPage",
-          name: "Portfolio Projects",
+          name: "Selected Work",
           description:
-            "A collection of art direction, web design, and advertising campaign projects by Mike Angelo.",
+            "Client case studies spanning brand direction, integrated campaigns, web development, motion, and interactive media by Mike Angelo.",
           url: "https://mikeangelo.art/projects",
           mainEntity: {
             "@type": "ItemList",
@@ -71,8 +86,10 @@ export default function ProjectPage() {
           },
         }}
       />
-      <main class="w-full pt-28 text-black dark:text-white sm:pt-32">
-        <header class="max-w-7xl mx-auto px-6 pb-6"><H1>Work</H1></header>
+      <main id="main-content" class="w-full pt-28 pb-6 text-black dark:text-white sm:pt-32 sm:pb-8">
+        <header class="hero-enter max-w-7xl mx-auto px-6 pb-4 text-center" style={{ "--enter-delay": "0ms" }}>
+          <H1>Work</H1>
+        </header>
         <Show when={portfolioCollection()}>
           <CollectionGrid
             onResetFilters={() => setSearchParams({ tags: undefined, client: undefined }, { scroll: false })}
@@ -87,7 +104,9 @@ export default function ProjectPage() {
               get: clients,
               set: (newClients) =>
                 setSearchParams({
-                  client: newClients.length ? newClients.join(",") : undefined,
+                  client: newClients.length
+                    ? (newClients.length === 1 ? newClients[0] : newClients)
+                    : undefined,
                 }, { scroll: false }),
             }}
             enableFull={true}

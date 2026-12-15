@@ -103,6 +103,42 @@
         "source": { "$ref": "#/$defs/text" }
       }
     },
+    "architectureStep": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["label", "detail"],
+      "properties": {
+        "label": { "$ref": "#/$defs/text" },
+        "detail": { "$ref": "#/$defs/text" }
+      }
+    },
+    "architecture": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["title", "steps"],
+      "properties": {
+        "title": { "$ref": "#/$defs/text" },
+        "steps": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/architectureStep" }
+        },
+        "decisions": { "$ref": "#/$defs/texts" }
+      }
+    },
+    "demoVideo": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["src", "alt"],
+      "properties": {
+        "src": { "$ref": "#/$defs/url" },
+        "poster": { "$ref": "#/$defs/url" },
+        "alt": { "$ref": "#/$defs/text" },
+        "caption": { "$ref": "#/$defs/text" },
+        "width": { "$ref": "#/$defs/dimension" },
+        "height": { "$ref": "#/$defs/dimension" }
+      }
+    },
     "section": {
       "type": "object",
       "additionalProperties": false,
@@ -133,6 +169,8 @@
         "contribution": { "$ref": "#/$defs/contribution" },
         "results": { "type": "array", "items": { "$ref": "#/$defs/result" } },
         "hero": { "$ref": "#/$defs/media" },
+        "architecture": { "$ref": "#/$defs/architecture" },
+        "liveUrl": { "$ref": "#/$defs/link" },
         "featuredMediaIds": {
           "type": "array",
           "uniqueItems": true,
@@ -177,6 +215,10 @@
         "category": { "$ref": "#/$defs/text" },
         "summary": { "$ref": "#/$defs/text" },
         "status": { "$ref": "#/$defs/text" },
+        "stack": { "$ref": "#/$defs/texts" },
+        "highlights": { "$ref": "#/$defs/texts" },
+        "architecture": { "$ref": "#/$defs/architecture" },
+        "demoVideo": { "$ref": "#/$defs/demoVideo" },
         "presentation": { "enum": ["featured", "compact"], "description": "Featured projects use spacious cards; compact projects appear in the supporting grid. Defaults to featured." },
         "showScreenshotPlaceholders": { "type": "boolean", "description": "Show labeled screenshot slots before images are supplied. Defaults to false." },
         "visibility": { "$ref": "#/$defs/visibility" },

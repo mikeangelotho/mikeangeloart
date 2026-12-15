@@ -2,7 +2,7 @@ import { A } from "@solidjs/router";
 import type { JSX } from "solid-js";
 
 const tagClass =
-  "inline-flex w-fit shrink-0 items-center whitespace-nowrap px-2 py-px text-sm font-medium text-black/65 dark:text-white/65 cursor-pointer hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black";
+  "inline-flex w-fit shrink-0 items-center whitespace-nowrap px-1.5 py-0.5 leading-tight text-xs font-medium text-black/65 dark:text-white/65 cursor-pointer transition-colors duration-150 hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black";
 
 export const Tag = ({
   children,
@@ -17,7 +17,7 @@ export const Tag = ({
 }) => {
   if (href) {
     return (
-      <A href={href} onClick={onClick} aria-label={label} class={`${tagClass} min-h-11`}>
+      <A href={href} onClick={onClick} aria-label={label} class={tagClass}>
         {children}
       </A>
     );
@@ -27,7 +27,7 @@ export const Tag = ({
         type="button"
         onClick={onClick}
         aria-label={label}
-        class={`${tagClass} min-h-11`}
+        class={tagClass}
       >
         {children}
       </button>
