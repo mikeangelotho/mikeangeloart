@@ -1,12 +1,20 @@
-import { createSignal, createUniqueId, onSettled } from "solid-js";
+import { createSignal, createUniqueId, onSettled, Show } from "solid-js";
 import ActionIcon from "~/components/ActionIcon";
 import { siteContent } from "~/content/site-content";
 
-export const Web3Form = () => {
+const WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";
+
+export interface Web3FormProps {
+  /** Runtime Web3Forms routing UUID provided by the Cloudflare Worker during SSR. */
+  accessKey?: string;
+}
+
+export const Web3Form = (props: Web3FormProps = {}) => {
   const fieldId = createUniqueId();
   const [result, setResult] = createSignal("");
   const [isSubmitting, setIsSubmitting] = createSignal(false);
   const [hasError, setHasError] = createSignal(false);
+  const accessKey = () => props.accessKey?.trim() || undefined;
   let request: AbortController | undefined;
   let disposed = false;
 
@@ -19,7 +27,8 @@ export const Web3Form = () => {
     event: SubmitEvent & { currentTarget: HTMLFormElement },
   ) => {
     event.preventDefault();
-    if (isSubmitting()) return;
+    const key = accessKey();
+    if (!key || isSubmitting()) return;
     const form = event.currentTarget;
     if (!form.reportValidity()) return;
 
@@ -28,11 +37,13 @@ export const Web3Form = () => {
     setResult("Sending your message…");
     request = new AbortController();
     const formData = new FormData(form);
-    formData.append("access_key", "33167a9e-992e-4a3e-af3b-96ab4976a6b3");
+    formData.set("access_key", key);
 
     try {
-      const response = await fetch("https://api.web3forms.com/submit", {
+      const response = await fetch(WEB3FORMS_ENDPOINT, {
         method: "POST",
+        credentials: "omit",
+        headers: { Accept: "application/json" },
         body: formData,
         signal: request.signal,
       });
@@ -60,11 +71,17 @@ export const Web3Form = () => {
 
   return (
     <form
+      action={WEB3FORMS_ENDPOINT}
+      method="post"
       onSubmit={onSubmit}
       aria-label="Contact Mike Angelo"
       aria-busy={isSubmitting() ? "true" : "false"}
       class="flex w-full flex-col gap-5"
     >
+      <Show when={accessKey()}>
+        {(key) => <input type="hidden" name="access_key" value={key()} />}
+      </Show>
+
       <input
         type="checkbox"
         name="botcheck"
@@ -85,6 +102,7 @@ export const Web3Form = () => {
           placeholder="you@company.com"
           autocomplete="email"
           required
+          disabled={!accessKey()}
           class={`min-h-12 ${inputClass}`}
         />
       </div>
@@ -99,6 +117,7 @@ export const Web3Form = () => {
           placeholder="Project, role, or idea…"
           required
           rows="5"
+          disabled={!accessKey()}
           class={`block min-h-32 resize-y ${inputClass}`}
         />
       </div>
@@ -113,7 +132,7 @@ export const Web3Form = () => {
 
         <button
           type="submit"
-          disabled={isSubmitting()}
+          disabled={!accessKey() || isSubmitting()}
           class="group inline-flex min-h-11 cursor-pointer items-center justify-center gap-2.5 border border-black bg-transparent px-7 text-base font-medium uppercase tracking-[0.08em] text-black transition-colors duration-200 hover:bg-black hover:text-white disabled:cursor-wait disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-4 dark:border-white dark:text-white dark:hover:bg-white dark:hover:text-black"
         >
           <span>{isSubmitting() ? "Sending…" : "Send"}</span>
@@ -131,7 +150,10 @@ export const Web3Form = () => {
         aria-atomic="true"
         class="text-center text-sm text-black/75 dark:text-white/75 empty:hidden"
       >
-        {result()}
+        {result() ||
+          (!accessKey()
+            ? `The form isn’t connected in this environment yet. Please email ${siteContent.email}.`
+            : "")}
       </p>
     </form>
   );

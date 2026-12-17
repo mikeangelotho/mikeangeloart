@@ -19,6 +19,7 @@ import SEO from "~/components/SEO";
 import StackIcons from "~/components/StackIcons";
 import { Web3Form } from "~/components/Web3Form";
 import { siteContent as site } from "~/content/site-content";
+import { fetchContactAccessKey } from "~/utils/contact";
 import { fetchPersonalProjectTeasers } from "~/utils/content-database";
 import { applyDitherDissolve } from "~/utils/dither-mask";
 import { fetchPortfolio } from "~/utils/portfolio";
@@ -78,6 +79,9 @@ export default function Home() {
     () => fetchPersonalProjectTeasers(),
     { deferStream: true },
   );
+  const contactAccessKey = createMemo(() => fetchContactAccessKey(), {
+    deferStream: true,
+  });
 
   const featuredCaseStudies = createMemo(() =>
     portfolioCollection().slice(0, 4),
@@ -689,7 +693,7 @@ export default function Home() {
                 </h2>
               </header>
               <div data-reveal="section" class="w-full text-left">
-                <Web3Form />
+                <Web3Form accessKey={contactAccessKey() ?? undefined} />
               </div>
             </div>
           </section>

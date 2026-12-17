@@ -1,4 +1,5 @@
 import handler from "virtual:solid-ssr-handler";
+import { runWithWorkerEnv, type WorkerEnv } from "./server/worker-env";
 
 const SECURITY_HEADERS: Record<string, string> = {
   "X-Content-Type-Options": "nosniff",
@@ -8,8 +9,8 @@ const SECURITY_HEADERS: Record<string, string> = {
 };
 
 export default {
-  async fetch(request: Request): Promise<Response> {
-    const response = await handler.fetch(request);
+  async fetch(request: Request, env: WorkerEnv): Promise<Response> {
+    const response = await runWithWorkerEnv(env, () => handler.fetch(request));
     const headers = new Headers(response.headers);
     for (const [name, value] of Object.entries(SECURITY_HEADERS)) {
       if (!headers.has(name)) headers.set(name, value);
