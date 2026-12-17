@@ -132,6 +132,7 @@ const Lightbox = (props: {
                   {(url) => (
                     <VideoPlayer
                       video={{ ...video(), url }}
+                      autoPlayOnMount
                       class="max-h-[72dvh] w-full object-contain"
                     />
                   )}

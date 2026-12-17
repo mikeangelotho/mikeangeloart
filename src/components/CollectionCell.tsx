@@ -7,6 +7,9 @@ const TOP_ANCHORED_SLUGS = new Set([
   "samantha-the-teaching-bcba",
   "edgar-studio",
   "louka",
+  "andrewjay",
+  "in-good-company",
+  "woahkat",
 ]);
 
 export function CollectionCell(props: {

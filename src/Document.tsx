@@ -4,8 +4,7 @@ import { HydrationScript, type JSX } from "@solidjs/web";
 const THEME_INIT_SCRIPT = `(function () {
   var saved;
   try { saved = localStorage.getItem('portfolio-theme'); } catch (_) {}
-  var dark = saved === 'dark' || (saved !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches);
-  document.documentElement.classList.toggle('dark', dark);
+  document.documentElement.classList.toggle('dark', saved === 'dark');
 })();`;
 
 const GTAG_INIT_SCRIPT = `window.dataLayer = window.dataLayer || [];
@@ -23,7 +22,7 @@ const GTM_NOSCRIPT_HTML = `<iframe src="https://www.googletagmanager.com/ns.html
 
 export default function Document(props: { children?: JSX.Element }) {
   return (
-    <html lang="en" class="dark">
+    <html lang="en">
       <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />

@@ -1,7 +1,14 @@
 import { query } from "@solidjs/router";
 import { loadContentDatabase } from "./content-loader";
+import { portfolioMosaicMedia } from "./portfolio-mosaic";
 
-const HOME_TEASER_IDS = ["cruio", "genjam", "solobook", "edgar-dashboard"] as const;
+const HOME_TEASER_IDS = ["cruio", "edgar-dashboard", "solobook", "genjam"] as const;
+
+/** Send only the images and videos explicitly curated for the homepage mosaic. */
+export const fetchPortfolioMosaic = query(async () => {
+  "use server";
+  return portfolioMosaicMedia(await loadContentDatabase());
+}, "portfolio-mosaic");
 
 /** Keep the home preview small, and prefer featured projects with real images. */
 export const fetchPersonalProjectTeasers = query(async () => {

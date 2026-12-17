@@ -128,7 +128,7 @@ function DemoVideoStage(props: {
         loop={props.loop}
         preload="metadata"
         aria-label={props.video.alt}
-        class="block h-full w-full object-contain"
+        class="block h-full w-full cursor-pointer object-contain"
       >
         <a href={props.video.src}>Open walkthrough video</a>
       </video>
@@ -640,7 +640,7 @@ export function PersonalProjectCard(props: {
                   class="group inline-flex min-h-11 cursor-pointer items-center gap-2 text-left text-base font-medium text-black/80 transition-colors duration-150 hover:text-black focus-visible:outline-2 focus-visible:outline-offset-4 dark:text-white/80 dark:hover:text-white"
                 >
                   <span class="eq-link">
-                    {detailsOpen() ? "Hide details" : "Architecture & details"}
+                    {detailsOpen() ? "Hide details" : "Features & how it works"}
                   </span>
                   <ActionIcon
                     name="chevron-down"

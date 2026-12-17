@@ -20,8 +20,12 @@ export default function VideoLib(props: VideoLibProps) {
       .map((video) => ({ ...video, thumbnail: getVideoPoster(video) || "" }));
   });
   const [selectedUrl, setSelectedUrl] = createSignal(() => props.videos?.[0]?.url);
+  const [userSelected, setUserSelected] = createSignal(false);
   const video = createMemo(() => videoArray().find((item) => item.url === selectedUrl()) || videoArray()[0]);
-  const setVideo = (item: Media) => setSelectedUrl(item.url);
+  const setVideo = (item: Media) => {
+    setUserSelected(true);
+    setSelectedUrl(item.url);
+  };
   const [isGridView, setIsGridView] = createSignal(true);
   const [sectionEl, setSectionEl] = createSignal<HTMLElement>();
 
@@ -48,7 +52,10 @@ export default function VideoLib(props: VideoLibProps) {
           {(currentVideo) => (
             <div class="mb-6">
               <div class="overflow-hidden bg-black aspect-video">
-                <VideoPlayer video={currentVideo} />
+                <VideoPlayer
+                  video={currentVideo}
+                  autoPlayOnMount={userSelected()}
+                />
               </div>
               <Show when={currentVideo.title || currentVideo.description}>
                 <div class="mt-4 flex flex-col gap-1 max-w-prose">
@@ -83,7 +90,7 @@ export default function VideoLib(props: VideoLibProps) {
               <button
                 type="button"
                 onClick={() => setIsGridView(true)}
-                class={`min-h-11 min-w-11 p-2 transition-all flex justify-center items-center ${isGridView()
+                class={`min-h-11 min-w-11 cursor-pointer p-2 transition-all flex justify-center items-center ${isGridView()
                   ? "bg-black dark:bg-white text-white dark:text-black"
                   : "bg-black/3 dark:bg-white/3 text-black/65 dark:text-white/70 hover:bg-black/8 dark:hover:bg-white/8"
                   }`}
@@ -97,7 +104,7 @@ export default function VideoLib(props: VideoLibProps) {
               <button
                 type="button"
                 onClick={() => setIsGridView(false)}
-                class={`min-h-11 min-w-11 p-2 transition-all flex justify-center items-center ${!isGridView()
+                class={`min-h-11 min-w-11 cursor-pointer p-2 transition-all flex justify-center items-center ${!isGridView()
                   ? "bg-black dark:bg-white text-white dark:text-black"
                   : "bg-black/3 dark:bg-white/3 text-black/65 dark:text-white/70 hover:bg-black/8 dark:hover:bg-white/8"
                   }`}
@@ -121,7 +128,7 @@ export default function VideoLib(props: VideoLibProps) {
                     data-reveal="video-item"
                     aria-label={`Select ${currentVideo.title || "project video"}`}
                     aria-pressed={isSelected() ? "true" : "false"}
-                    class={`group relative overflow-hidden text-left transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-black dark:focus-visible:ring-white ${isSelected()
+                    class={`group relative cursor-pointer overflow-hidden text-left transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-black dark:focus-visible:ring-white ${isSelected()
                       ? "ring-2 ring-black dark:ring-white ring-offset-2 dark:ring-offset-black"
                       : "hover:ring-2 hover:ring-black/30 dark:hover:ring-white/30 hover:ring-offset-2 dark:hover:ring-offset-black"
                       }`}
@@ -130,17 +137,17 @@ export default function VideoLib(props: VideoLibProps) {
                     <div class="aspect-video relative overflow-hidden">
                       <Show when={currentVideo.thumbnail} fallback={<div class="h-full w-full bg-black/90" />}>
                         <img
-                          class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                          class="w-full h-full object-cover"
                           src={currentVideo.thumbnail}
                           alt=""
                           loading="lazy"
                         />
                       </Show>
                       <div class="absolute inset-0 bg-linear-to-t from-black/60 via-transparent to-transparent" />
-                      <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200">
-                        <div class="w-14 h-14 bg-white/90 flex items-center justify-center">
-                          <svg class="w-6 h-6 text-black ml-1" fill="currentColor" viewBox="0 0 24 24">
-                            <path d="M8 5v14l11-7z" />
+                      <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-200">
+                        <div class="video-play-btn w-14 h-14 flex items-center justify-center">
+                          <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M8.5 5.5v13l10-6.5z" />
                           </svg>
                         </div>
                       </div>
@@ -178,7 +185,7 @@ export default function VideoLib(props: VideoLibProps) {
                     data-reveal="video-item"
                     aria-label={`Select ${currentVideo.title || "project video"}`}
                     aria-pressed={isSelected() ? "true" : "false"}
-                    class={`group flex items-center gap-3 p-3 transition-all duration-200 w-full text-left focus-visible:outline-2 focus-visible:outline-offset-2 ${isSelected()
+                    class={`group flex cursor-pointer items-center gap-3 p-3 transition-colors duration-200 w-full text-left focus-visible:outline-2 focus-visible:outline-offset-2 ${isSelected()
                       ? "bg-black/5 dark:bg-white/5 border-l-4 border-black dark:border-white"
                       : "hover:bg-black/3 dark:hover:bg-white/3 border-l-4 border-transparent"
                       }`}
@@ -194,17 +201,21 @@ export default function VideoLib(props: VideoLibProps) {
                         />
                       </Show>
                       <Show when={isSelected()}>
-                        <div class="absolute inset-0 flex items-center justify-center bg-black/40">
-                          <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 24 24">
-                            <path d="M8 5v14l11-7z" />
-                          </svg>
+                        <div class="absolute inset-0 flex items-center justify-center bg-black/35">
+                          <div class="video-play-btn w-9 h-9 flex items-center justify-center">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                              <path d="M8.5 5.5v13l10-6.5z" />
+                            </svg>
+                          </div>
                         </div>
                       </Show>
                       <Show when={!isSelected()}>
-                        <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity bg-black/30">
-                          <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 24 24">
-                            <path d="M8 5v14l11-7z" />
-                          </svg>
+                        <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity bg-black/25">
+                          <div class="video-play-btn w-9 h-9 flex items-center justify-center">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                              <path d="M8.5 5.5v13l10-6.5z" />
+                            </svg>
+                          </div>
                         </div>
                       </Show>
                     </div>

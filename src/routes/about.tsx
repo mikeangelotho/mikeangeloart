@@ -416,7 +416,7 @@ export default function About() {
                     href={site.resumeUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="inline-flex h-11 items-center gap-2 bg-black px-4 text-sm font-medium text-white transition-opacity hover:opacity-85 focus-visible:outline-2 focus-visible:outline-offset-2 dark:bg-white dark:text-black"
+                    class="inline-flex h-11 items-center gap-2 border border-black bg-transparent px-5 text-sm font-medium uppercase tracking-[0.08em] text-black transition-colors duration-200 hover:bg-black hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 dark:border-white dark:text-white dark:hover:bg-white dark:hover:text-black"
                   >
                     <span>Resume PDF</span>
                     <ActionIcon name="download" size={15} />
@@ -513,7 +513,7 @@ export default function About() {
           aria-label="App stack"
           class="mt-3 flex shrink-0 justify-center"
         >
-          <div class="about-panel-bar flex max-w-full items-center p-1.5 backdrop-blur-md">
+          <div class="about-panel-bar flex max-w-full items-center p-1.5">
             <ul
               class="flex items-center gap-1.5 overflow-x-auto sm:overflow-visible"
               style={{ "scrollbar-width": "none" }}
@@ -522,15 +522,19 @@ export default function About() {
                 {(tool) => (
                   <li
                     title={tool.name}
-                    class="group relative flex h-9 w-9 shrink-0 items-center justify-center border p-1 transition-transform duration-200 hover:-translate-y-0.5 sm:h-10 sm:w-10"
-                    style={{
-                      "background-color":
-                        tool.kind === "adobe" ? tool.baseBg : tool.bg,
-                      "border-color": tool.border,
-                      isolation: "isolate",
-                    }}
+                    class="group relative h-9 w-9 shrink-0 transition-transform duration-200 hover:-translate-y-0.5 sm:h-10 sm:w-10"
                   >
-                    <OfficialAppIcon item={tool} />
+                    <div
+                      class="about-app-icon relative flex h-full w-full items-center justify-center overflow-hidden border p-1"
+                      style={{
+                        "background-color":
+                          tool.kind === "adobe" ? tool.baseBg : tool.bg,
+                        "border-color": tool.border,
+                        isolation: "isolate",
+                      }}
+                    >
+                      <OfficialAppIcon item={tool} />
+                    </div>
                     <span
                       aria-hidden="true"
                       class="pointer-events-none absolute bottom-full left-1/2 z-20 mb-2 hidden -translate-x-1/2 whitespace-nowrap border border-black/15 bg-white px-2 py-0.5 font-mono text-[0.6875rem] tracking-[0.06em] text-black opacity-0 transition-opacity duration-150 group-hover:opacity-100 dark:border-white/15 dark:bg-black dark:text-white sm:block"

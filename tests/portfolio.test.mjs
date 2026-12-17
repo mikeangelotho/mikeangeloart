@@ -3,6 +3,7 @@ import { readFile } from "node:fs/promises";
 import test from "node:test";
 import { parseContentDatabase } from "../src/utils/content-data.ts";
 import { summarizePortfolio, toPortfolio } from "../src/utils/portfolio-data.ts";
+import { portfolioMosaicMedia } from "../src/utils/portfolio-mosaic.ts";
 import { buildLlmsTxt, buildSitemap } from "../scripts/generate-sitemap.js";
 
 const database = JSON.parse(await readFile(new URL("../content/db.json", import.meta.url), "utf8"));
@@ -14,13 +15,20 @@ test("published portfolio preserves the authored database order, copy and existi
   assert.deepEqual(portfolio.map((project) => project.slug), [
     "edgar-studio",
     "loopwell-the-space-for-well-being",
-    "benzel-busch-mercedes-benz-marketing",
     "bahlsen-drone-drop-pop-up",
+    "benzel-busch-mercedes-benz-marketing",
+    "chubb-risk-engineering-center",
+    "samantha-the-teaching-bcba",
+    "andrewjay",
     "louka",
+    "hudson-valley-credit-union",
+    "in-good-company",
+    "liberty-mutual-ironshore",
     "gym-source-your-home-your-gym",
+    "woahkat",
+    "bahlsen-secret-stash",
     "benzel-busch-seasonal-road-trip-series",
     "blauner-fitness-fuel-your-fitness-fire",
-    "bahlsen-secret-stash",
   ]);
   const publicSource = original.caseStudies.filter((project) => project.visibility === "public");
   assert.deepEqual(portfolio.map((project) => project.slug), publicSource.map((project) => project.slug));
@@ -34,12 +42,15 @@ test("published portfolio preserves the authored database order, copy and existi
     assert.deepEqual(project.architecture, source.architecture);
     assert.deepEqual(project.liveUrl, source.liveUrl);
   }
-  assert.match(portfolio[0].caseStudy.summary, /SolidStart 2/);
-  assert.match(portfolio[1].caseStudy.summary, /Squarespace website with custom JavaScript integrations/);
-  assert.ok(portfolio[2].projectKeypoints.some((section) => section.title === "Commercial editing and motion"));
-  assert.ok(portfolio[3].projectKeypoints.some((section) => section.title === "Digital and promotional design"));
-  assert.equal(portfolio[4].liveUrl?.href, "https://eyeamlouka.com/");
-  assert.match(portfolio[4].caseStudy.summary, /SolidStart \+ Cloudflare Workers/);
+  assert.match(portfolio[0].caseStudy.summary, /flagship website/);
+  assert.match(portfolio[1].caseStudy.summary, /booking and membership website/);
+  assert.ok(portfolio[2].projectKeypoints.some((section) => section.title === "Digital and promotional design"));
+  assert.ok(portfolio[3].projectKeypoints.some((section) => section.title === "Commercial editing and motion"));
+  assert.ok(portfolio[4].projectKeypoints.some((section) => section.title === "Brand film editing & kinetic motion graphics"));
+  assert.equal(portfolio[5].slug, "samantha-the-teaching-bcba");
+  assert.match(portfolio[6].caseStudy.summary, /Stripe print shop/);
+  assert.equal(portfolio[7].liveUrl?.href, "https://eyeamlouka.com/");
+  assert.match(portfolio[7].caseStudy.summary, /album-launch website/);
   assert.deepEqual(original, database, "validation and presentation leave the editable database untouched");
 });
 
@@ -159,4 +170,20 @@ test("llms.txt keeps Markdown structure when authored summaries contain line bre
   assert.equal((manifest.match(/^## /gm) ?? []).length, 2);
   assert.doesNotMatch(manifest, /^## Personal projects$/m);
   assert.ok(manifest.endsWith("\n"));
+});
+
+test("homepage mosaic includes curated media across all public case studies and interleaves projects", () => {
+  const source = freshDatabase();
+  const parsed = parseContentDatabase(source);
+  const mosaic = portfolioMosaicMedia(parsed);
+  const publicSlugs = new Set(parsed.caseStudies.filter((p) => p.visibility === "public").map((p) => p.slug));
+  const mosaicSlugs = new Set(mosaic.map((item) => item.projectSlug));
+  assert.deepEqual(mosaicSlugs, publicSlugs, "every public case study contributes curated artwork to the mosaic");
+  assert.ok(mosaic.length >= 60, "mosaic retains a rich archive of work");
+  const firstRound = mosaic.slice(0, publicSlugs.size).map((item) => item.projectSlug);
+  assert.equal(new Set(firstRound).size, publicSlugs.size, "first round interleaves one item from each public project");
+
+  source.caseStudies[0].visibility = "hidden";
+  const withoutHidden = portfolioMosaicMedia(parseContentDatabase(source));
+  assert.ok(withoutHidden.every((item) => item.projectSlug !== source.caseStudies[0].slug));
 });

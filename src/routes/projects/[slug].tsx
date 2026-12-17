@@ -12,11 +12,8 @@ import VideoPlayer from "~/components/VideoPlayer";
 import { Lightbox, type LightboxItem } from "~/components/Lightbox";
 import SEO from "~/components/SEO";
 import { RelatedProjects } from "~/components/RelatedProjects";
-import { Breadcrumbs } from "~/components/Breadcrumbs";
 import { Picture } from "~/components/Picture";
-import TagPills from "~/components/TagPills";
 import ProjectResponsibilities from "~/components/ProjectResponsibilities";
-import ActionIcon from "~/components/ActionIcon";
 import { fetchProject } from "~/utils/portfolio";
 import { getProjectVideos } from "~/utils/media";
 import { observeScrollReveals } from "~/utils/scroll-reveal";
@@ -37,31 +34,6 @@ export default function ProjectPage() {
   const [lightboxAlt, setLightboxAlt] = createSignal<string>();
   const [lightboxType, setLightboxType] = createSignal<"image" | "video">();
   const [lightboxIndex, setLightboxIndex] = createSignal<number>(0);
-  const [mobileMetaOpen, setMobileMetaOpen] = createSignal<"breadcrumbs" | "tags" | null>(null);
-
-  const breadcrumbItems = createMemo(() => {
-    const current = project();
-    if (!current) return [];
-    return [
-      { name: "Work", url: "/projects" },
-      ...(current.clientName && current.clientName !== current.title
-        ? [
-            {
-              name: current.clientName,
-              url: `/projects?client=${encodeURIComponent(current.clientName)}`,
-            },
-          ]
-        : []),
-      {
-        name: current.title,
-        url: `/projects/${current.slug}`,
-      },
-    ];
-  });
-
-  const toggleMobileMeta = (panel: "breadcrumbs" | "tags") => {
-    setMobileMetaOpen((current) => (current === panel ? null : panel));
-  };
 
   const videos = createMemo(() => project() ? getProjectVideos(project()!) : []);
   const videosAtEnd = () => project()?.videoPlacement === "end";
@@ -134,13 +106,22 @@ export default function ProjectPage() {
   };
 
   createEffect(
+    () => ({ src: lightboxImg(), main: mainEl() }),
+    ({ src, main }) => {
+      if (!src || !main) return;
+      for (const video of main.querySelectorAll<HTMLVideoElement>("video")) {
+        if (!video.paused) video.pause();
+      }
+    },
+  );
+
+  createEffect(
     () => params.slug,
     () => {
       setLightboxIndex(0);
       setLightboxImg(undefined);
       setLightboxAlt(undefined);
       setLightboxType(undefined);
-      setMobileMetaOpen(null);
     },
     { defer: true },
   );
@@ -202,7 +183,7 @@ export default function ProjectPage() {
               />
             </Show>
             <section class="bg-canvas px-6 pt-28 pb-8 md:pb-12">
-              <article class="grid items-center gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-10 w-full max-w-[96rem] mx-auto">
+              <article class="grid items-center gap-6 lg:grid-cols-2 lg:gap-10 w-full max-w-[96rem] mx-auto">
                 <header class="flex flex-col items-start gap-5 max-w-lg">
                   <div class="hero-enter w-fit" style={{ "--enter-delay": "0ms" }}>
                     <img
@@ -210,9 +191,18 @@ export default function ProjectPage() {
                       class={
                         project()?.slug === "samantha-the-teaching-bcba"
                           ? "aspect-auto max-h-14 max-w-36 object-contain"
-                          : project()?.slug === "louka"
-                            ? "aspect-auto max-h-10 max-w-28 brightness-0 dark:invert object-contain"
-                            : "aspect-auto max-w-20 brightness-0 dark:invert max-h-10"
+                          : project()?.slug === "in-good-company"
+                            ? "aspect-auto max-h-10 max-w-52 brightness-0 dark:invert object-contain"
+                            : project()?.slug &&
+                                [
+                                  "louka",
+                                  "andrewjay",
+                                  "chubb-risk-engineering-center",
+                                  "hudson-valley-credit-union",
+                                  "liberty-mutual-ironshore",
+                                ].includes(project()!.slug)
+                              ? "aspect-auto max-h-10 max-w-36 brightness-0 dark:invert object-contain"
+                              : "aspect-auto max-w-20 brightness-0 dark:invert max-h-10"
                       }
                       loading="eager"
                       alt={`${project()?.clientName} logo`}
@@ -254,99 +244,7 @@ export default function ProjectPage() {
                 </button>
               </article>
             </section>
-            <section class="bg-canvas border-t border-b border-black/10 dark:border-white/10">
-              {/* Mobile compact icon + dropdown bar for breadcrumbs and tags */}
-              <div
-                class="lg:hidden border-b border-black/10 dark:border-white/10"
-                onKeyDown={(e) => {
-                  if (e.key === "Escape" && mobileMetaOpen()) {
-                    setMobileMetaOpen(null);
-                  }
-                }}
-              >
-                <div class="flex items-center justify-between gap-3 px-6 py-2.5 max-w-[96rem] mx-auto">
-                  <button
-                    type="button"
-                    aria-label="Project breadcrumbs"
-                    aria-expanded={mobileMetaOpen() === "breadcrumbs" ? "true" : "false"}
-                    aria-controls="mobile-project-breadcrumbs"
-                    onClick={() => toggleMobileMeta("breadcrumbs")}
-                    class={`inline-flex min-h-11 items-center gap-1.5 border px-3 py-2 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 ${
-                      mobileMetaOpen() === "breadcrumbs"
-                        ? "border-black bg-black text-white dark:border-white dark:bg-white dark:text-black"
-                        : "border-black/15 text-black/80 hover:border-black hover:text-black dark:border-white/15 dark:text-white/80 dark:hover:border-white dark:hover:text-white"
-                    }`}
-                  >
-                    <ActionIcon name="path" size={18} />
-                    <ActionIcon
-                      name="chevron-down"
-                      size={16}
-                      class={`transition-transform duration-200 ${
-                        mobileMetaOpen() === "breadcrumbs" ? "rotate-180" : ""
-                      }`}
-                    />
-                  </button>
-
-                  <Show when={project()?.tags && project()!.tags.length > 0}>
-                    <button
-                      type="button"
-                      aria-label="Project tags"
-                      aria-expanded={mobileMetaOpen() === "tags" ? "true" : "false"}
-                      aria-controls="mobile-project-tags"
-                      onClick={() => toggleMobileMeta("tags")}
-                      class={`inline-flex min-h-11 items-center gap-1.5 border px-3 py-2 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 ${
-                        mobileMetaOpen() === "tags"
-                          ? "border-black bg-black text-white dark:border-white dark:bg-white dark:text-black"
-                          : "border-black/15 text-black/80 hover:border-black hover:text-black dark:border-white/15 dark:text-white/80 dark:hover:border-white dark:hover:text-white"
-                      }`}
-                    >
-                      <ActionIcon name="tag" size={18} />
-                      <ActionIcon
-                        name="chevron-down"
-                        size={16}
-                        class={`transition-transform duration-200 ${
-                          mobileMetaOpen() === "tags" ? "rotate-180" : ""
-                        }`}
-                      />
-                    </button>
-                  </Show>
-                </div>
-
-                <Show when={mobileMetaOpen() === "breadcrumbs"}>
-                  <div
-                    id="mobile-project-breadcrumbs"
-                    class="border-t border-black/10 bg-black/3 px-6 py-3 dark:border-white/10 dark:bg-white/3"
-                  >
-                    <Breadcrumbs items={breadcrumbItems()} />
-                  </div>
-                </Show>
-
-                <Show when={mobileMetaOpen() === "tags"}>
-                  <div
-                    id="mobile-project-tags"
-                    class="border-t border-black/10 bg-black/3 px-6 py-3 dark:border-white/10 dark:bg-white/3"
-                  >
-                    <TagPills tags={project()?.tags} class="justify-start" />
-                  </div>
-                </Show>
-              </div>
-
-              {/* Desktop inline breadcrumbs and tags */}
-              <div class="hidden lg:block border-b border-black/10 dark:border-white/10">
-                <div
-                  data-reveal="section"
-                  data-reveal-variant="subtle"
-                  class="flex flex-row gap-3 justify-between items-center px-6 py-5 max-w-[96rem] mx-auto"
-                >
-                  <div class="w-fit">
-                    <Breadcrumbs items={breadcrumbItems()} />
-                  </div>
-                  <div class="w-full max-w-3xl">
-                    <TagPills tags={project()?.tags} class="justify-end" />
-                  </div>
-                </div>
-              </div>
-
+            <section class="bg-canvas border-t border-black/10 dark:border-white/10">
               <div class="builds-section-surface w-full">
                 <div class="w-full max-w-7xl mx-auto px-6 sm:px-10 lg:px-12 py-12 md:py-16 flex flex-col gap-10 md:gap-12">
                 <div
@@ -617,7 +515,7 @@ function KeypointSection(props: {
                           fallback={
                             <button
                               type="button"
-                              class="block w-full cursor-zoom-in"
+                              class="block w-fit max-w-full cursor-zoom-in text-left"
                               aria-label={`Enlarge: ${mediaObj.altText}`}
                               onClick={() => open()}
                             >
@@ -627,7 +525,7 @@ function KeypointSection(props: {
                                 alt={mediaObj.altText}
                                 width={mediaObj.width}
                                 height={mediaObj.height}
-                                class="w-full h-auto object-contain max-h-180"
+                                class="block h-auto max-h-180 w-auto max-w-full object-contain object-left"
                               />
                             </button>
                           }
@@ -642,6 +540,7 @@ function KeypointSection(props: {
                               client: "",
                               description: mediaObj.caption ?? "",
                             }}
+                            loop
                             class="w-full max-h-180 "
                           />
                         </Show>
@@ -651,7 +550,7 @@ function KeypointSection(props: {
                         <Show when={isVideo}>
                           <button
                             type="button"
-                            class="mt-2 inline-flex min-h-11 items-center px-3 py-2 text-sm font-normal underline underline-offset-4 text-black dark:text-white"
+                            class="mt-2 inline-flex min-h-11 cursor-pointer items-center px-3 py-2 text-sm font-normal underline underline-offset-4 text-black dark:text-white"
                             onClick={() => open()}
                           >
                             Open video in full view

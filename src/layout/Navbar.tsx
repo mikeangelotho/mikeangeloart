@@ -87,6 +87,7 @@ function MenuGlyph(props: { open?: boolean }) {
 }
 
 export default function Navbar() {
+  let navCutoffEl!: HTMLDivElement;
   let navPillEl!: HTMLDivElement;
   let menuButton!: HTMLButtonElement;
   let menuDialog: HTMLDialogElement | undefined;
@@ -101,6 +102,7 @@ export default function Navbar() {
   let scrollFrame = 0;
   let routeFrame = 0;
   let lastProgress = -1;
+  let lastCutoff = -1;
   let mounted = false;
 
   const updateNav = () => {
@@ -120,10 +122,22 @@ export default function Navbar() {
       lastProgress = eased;
       navPillEl?.style.setProperty("--nav-progress", eased.toFixed(3));
     }
+    const cutoff = isHome
+      ? Math.max(0, Math.min(1, window.scrollY / 60))
+      : 1;
+    if (
+      Math.abs(cutoff - lastCutoff) >= 0.005 ||
+      (cutoff === 0 && lastCutoff !== 0) ||
+      (cutoff === 1 && lastCutoff !== 1)
+    ) {
+      lastCutoff = cutoff;
+      navCutoffEl?.style.setProperty("--nav-cutoff-opacity", cutoff.toFixed(3));
+    }
   };
 
   onSettled(() => {
     mounted = true;
+    currentPathname = location.pathname;
     const handleScroll = () => {
       if (!scrollFrame) scrollFrame = requestAnimationFrame(updateNav);
     };
@@ -187,6 +201,11 @@ export default function Navbar() {
 
   return (
     <>
+      <div
+        ref={navCutoffEl}
+        aria-hidden="true"
+        class="nav-top-cutoff pointer-events-none fixed inset-x-0 top-0 z-90"
+      />
       <nav
         aria-label="Main navigation"
         class="pointer-events-none fixed inset-x-0 top-0 z-100 mx-auto w-full max-w-[100rem] px-6 pt-3 text-black dark:text-white"

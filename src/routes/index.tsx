@@ -15,12 +15,16 @@ import DitheredLogo3d, {
   setDitherLogoDissolve,
   type DitherLogoDissolveState,
 } from "~/components/DitheredLogo3d";
+import PortfolioMosaic from "~/components/PortfolioMosaic";
 import SEO from "~/components/SEO";
 import StackIcons from "~/components/StackIcons";
 import { Web3Form } from "~/components/Web3Form";
 import { siteContent as site } from "~/content/site-content";
 import { fetchContactAccessKey } from "~/utils/contact";
-import { fetchPersonalProjectTeasers } from "~/utils/content-database";
+import {
+  fetchPersonalProjectTeasers,
+  fetchPortfolioMosaic,
+} from "~/utils/content-database";
 import { applyDitherDissolve } from "~/utils/dither-mask";
 import { fetchPortfolio } from "~/utils/portfolio";
 import {
@@ -33,6 +37,9 @@ const TOP_ANCHORED_SLUGS = new Set([
   "samantha-the-teaching-bcba",
   "edgar-studio",
   "louka",
+  "andrewjay",
+  "in-good-company",
+  "woahkat",
 ]);
 
 const isGitHubLink = (href: string) => {
@@ -45,17 +52,19 @@ const isGitHubLink = (href: string) => {
 
 const FEATURED_CARD_DESCRIPTIONS: Record<string, string> = {
   "edgar-studio":
-    "Flagship studio site pairing custom typography, worker-offloaded WebGL physics, D3 process diagrams, and scrubbable video walkthroughs on Cloudflare.",
+    "Flagship studio site uniting custom typography, responsive interactive motion, scrubbable client walkthroughs, and illustrated process diagrams.",
   "loopwell-the-space-for-well-being":
-    "Brand identity, custom-extended Squarespace booking platform, and multi-camera A/V production turning an empty Montclair building into a 10+ weekly event wellness space.",
+    "Founding brand identity, custom-extended booking and membership website, and multi-camera A/V production supporting 10+ weekly community events.",
+  andrewjay:
+    "Calm, gallery-grade tattoo portfolio, studio film archive, and print viewing room with horizontal desktop pacing, 3D artwork previews, and Stripe checkout.",
   "benzel-busch-mercedes-benz-marketing":
-    "Ongoing multi-channel campaign creative spanning commercials, motion, paid social, print, and landing pages for Mercedes-Benz and Genesis dealerships.",
+    "Multi-year campaign direction spanning commercials, motion graphics, paid social, print, and landing pages for Mercedes-Benz and Genesis dealerships.",
   "bahlsen-drone-drop-pop-up":
     "Montclair drone-delivery pop-up extended into event films, interactive HTML5 banners, paid social motion, and campaign landing pages for Bahlsen.",
   louka:
-    "Elemental artist platform and SolidStart album-launch site for Something More, uniting Spotify previews, direct fan support, accessible motion controls, and Cloudflare edge delivery.",
+    "Elemental artist website for Louka's album Something More—pairing custom rune navigation, inline Spotify previews, live events, and accessible motion controls.",
   "samantha-the-teaching-bcba":
-    "Tactile brand system and SolidStart web platform organizing 64 exam-prep resources, live workshops, and self-serve R2 publishing with zero developer handoffs.",
+    "Tactile study-note brand identity and interactive exam-prep platform organizing 64+ study guides, live workshops, tutoring booking, and self-serve updates.",
 };
 
 export default function Home() {
@@ -70,6 +79,7 @@ export default function Home() {
   let selectedWorkHeaderRef!: HTMLElement;
   const [workGridEl, setWorkGridEl] = createSignal<HTMLDivElement>();
   const [buildsGridEl, setBuildsGridEl] = createSignal<HTMLUListElement>();
+  const [motionPlaying, setMotionPlaying] = createSignal(false);
   const logoDissolveState: DitherLogoDissolveState = { value: 0 };
 
   const portfolioCollection = createMemo(() => fetchPortfolio(), {
@@ -79,6 +89,9 @@ export default function Home() {
     () => fetchPersonalProjectTeasers(),
     { deferStream: true },
   );
+  const portfolioMosaic = createMemo(() => fetchPortfolioMosaic(), {
+    deferStream: true,
+  });
   const contactAccessKey = createMemo(() => fetchContactAccessKey(), {
     deferStream: true,
   });
@@ -91,6 +104,9 @@ export default function Home() {
     const motionPreference = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
     );
+    const syncMotionPreference = () =>
+      setMotionPlaying(!motionPreference.matches);
+    syncMotionPreference();
 
     let lastProgress = -1;
     let lastLogoProgress = -1;
@@ -215,11 +231,15 @@ export default function Home() {
       if (!scrollFrame) scrollFrame = requestAnimationFrame(updateScroll);
     };
 
+    const handleMotionChange = () => {
+      syncMotionPreference();
+      updateIntro();
+    };
     window.addEventListener("scroll", scheduleScroll, { passive: true });
     window.addEventListener("resize", scheduleScroll, { passive: true });
     introPanel.addEventListener("focusin", updateIntro);
     introPanel.addEventListener("focusout", updateIntro);
-    motionPreference.addEventListener("change", updateIntro);
+    motionPreference.addEventListener("change", handleMotionChange);
     updateIntro();
 
     const stopStaticReveals = observeScrollReveals(
@@ -233,7 +253,7 @@ export default function Home() {
       window.removeEventListener("resize", scheduleScroll);
       introPanel.removeEventListener("focusin", updateIntro);
       introPanel.removeEventListener("focusout", updateIntro);
-      motionPreference.removeEventListener("change", updateIntro);
+      motionPreference.removeEventListener("change", handleMotionChange);
       stopStaticReveals();
     };
   });
@@ -363,9 +383,9 @@ export default function Home() {
                   class="hero-enter max-w-2xl font-sans text-lg leading-[1.45] font-normal text-left text-black/85 dark:text-white/85"
                   style={{ "--enter-delay": "110ms" }}
                 >
-                  I design brand systems, web experiences, and motion campaigns —
-                  and build production web platforms and AI tools with SolidJS,
-                  TypeScript, and Cloudflare.
+                  I direct brand systems, web experiences, and motion campaigns —
+                  and build custom websites, creative tools, and AI workflows
+                  from concept to launch.
                 </p>
               </div>
               <div
@@ -681,7 +701,7 @@ export default function Home() {
           <section
             id="contact"
             aria-labelledby="contact-heading"
-            class="scroll-mt-24 flex min-h-[calc(75svh_-_var(--footer-space))] w-full items-center border-t border-black/10 bg-canvas py-16 dark:border-white/10 sm:min-h-[calc(82svh_-_var(--footer-space))] sm:py-20"
+            class="scroll-mt-24 flex w-full items-center border-t border-black/10 bg-canvas py-20 dark:border-white/10 sm:py-28"
           >
             <div class="mx-auto flex w-full max-w-xl flex-col items-center gap-10 px-6 text-center sm:gap-12">
               <header data-reveal="section" class="flex flex-col items-center">
@@ -697,6 +717,33 @@ export default function Home() {
               </div>
             </div>
           </section>
+
+          <Show when={portfolioMosaic().length > 0}>
+            <section
+              id="work-mosaic"
+              aria-label="Work mosaic"
+              class="builds-section-surface -mb-[var(--footer-space)] w-full border-t border-black/10 pb-[var(--footer-space)] dark:border-white/10"
+            >
+              <div class="mx-auto w-full max-w-[100rem] px-4 pt-8 pb-12 sm:px-6 sm:pt-10 sm:pb-14">
+                <PortfolioMosaic
+                  items={portfolioMosaic()}
+                  autoplay={motionPlaying()}
+                />
+
+                <div
+                  data-reveal="section"
+                  class="flex justify-center pt-12 sm:pt-14"
+                >
+                  <a
+                    href="/projects"
+                    class="group inline-flex min-h-11 items-center text-base font-medium uppercase tracking-[0.08em] text-black dark:text-white focus-visible:outline-2 focus-visible:outline-offset-4"
+                  >
+                    <span class="eq-link eq-link--hero">View all work</span>
+                  </a>
+                </div>
+              </div>
+            </section>
+          </Show>
         </div>
       </main>
     </>

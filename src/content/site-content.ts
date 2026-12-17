@@ -88,13 +88,13 @@ export const siteContent: SiteContent = {
   github: "https://github.com/mikeangelotho",
   resumeUrl: "/resume.pdf",
   description:
-    "Creative Technologist and Art Director in New Jersey and New York, uniting brand identity, multi-channel campaigns, and production web development in SolidJS, TypeScript, and Cloudflare.",
+    "Creative Technologist and Art Director in New Jersey and New York, uniting brand identity, multi-channel campaigns, motion, and custom web design and development.",
   ogImage: "https://cdn.mikeangelo.art/og-default.png",
   homePage: {
     introSummary:
-      "I direct brand systems and multi-channel campaigns—and engineer production web platforms, creative tools, and local AI builds from concept to launch.",
+      "I direct brand systems, campaigns, and motion—and design and build custom websites, creative tools, and AI workflows from concept to launch.",
     projectsIntro:
-      "Production web platforms, creative tools, and local AI builds—designed and coded from the ground up.",
+      "Creative tools, visual workspaces, studio platforms, and local AI builds—designed and coded from the ground up.",
     contactIntro:
       "Open to joining a dedicated full-time Creative Technologist, Art Director, or Interactive Design team across NYC, NJ, and Remote—as well as select client web projects.",
   },
@@ -103,19 +103,19 @@ export const siteContent: SiteContent = {
     description:
       "Explore client case studies by Mike Angelo across brand direction, integrated campaigns, web design & development, motion, and interactive media.",
     intro:
-      "Selected client case studies spanning brand identity, multi-channel campaigns, motion, and production web development—from agency accounts to independent builds.",
+      "Selected client case studies spanning brand identity, multi-channel campaigns, motion, and bespoke websites—from agency accounts to independent client builds.",
   },
   aboutPage: {
     description:
-      "Mike Angelo (Michael DiTomasso) is a Creative Technologist and Art Director in New Jersey and New York, bridging brand identity, campaigns, motion, and production web development.",
+      "Mike Angelo (Michael DiTomasso) is a Creative Technologist and Art Director in New Jersey and New York, bridging brand identity, campaigns, motion, and custom web development.",
     intro:
-      "I’m Mike Angelo (Michael DiTomasso), a Creative Technologist and Art Director based in New Jersey. I bridge brand direction, campaign design, and production web development—taking ideas from concept and Figma through SolidJS, TypeScript, Cloudflare, and live media. I’m currently open to joining a dedicated full-time Creative Technologist or Art Director team across NYC, NJ, and Remote.",
+      "I’m Mike Angelo (Michael DiTomasso), a Creative Technologist and Art Director based in New Jersey. I bridge brand direction, campaign design, motion, and custom web development—taking ideas from concept and Figma all the way through live websites, interactive tools, and finished films. I’m currently open to joining a dedicated full-time Creative Technologist or Art Director team across NYC, NJ, and Remote.",
     sections: [
       {
         id: "how-i-work",
         title: "How I Work",
         paragraphs: [
-          "My work spans automotive, food, fitness, wellness, and independent client builds. I direct brand systems and multi-channel campaigns, edit commercial and social video, craft motion graphics, and engineer custom production websites and tools in SolidJS, TypeScript, and Cloudflare.",
+          "My work spans automotive, food, fitness, wellness, enterprise insurance, financial services, and independent client websites. I direct brand systems and multi-channel campaigns, edit commercial and social video, craft motion graphics, and design and build custom websites and creative tools.",
           "I like projects where one idea has to hold up across every medium—from print and motion to live events, interactive web apps, and local AI workflows. Moving fluently between Figma, Adobe Creative Cloud, and code keeps creative intent intact all the way through shipping.",
         ],
       },
@@ -137,10 +137,10 @@ export const siteContent: SiteContent = {
         location: "New Jersey · Remote",
         context: "Independent client practice",
         summary:
-          "Independent client practice delivering custom brand identities, SolidJS/Cloudflare client websites, and client-operations tooling.",
+          "Independent design and development practice delivering custom brand identities, editorial client websites, and self-serve publishing tools.",
         highlights: [
-          "Designed and engineered the flagship Edgar studio site (SolidStart 2, worker-offloaded 60fps WebGL contour physics, GSAP, D3 process diagrams) and client platforms including Louka (eyeamlouka.com).",
-          "Architected Edgar Dashboard—a full-stack web platform for client management, Direct-R2 content workflows, and deliverables on Cloudflare Workers, D1, R2, and Durable Objects.",
+          "Designed and built the flagship Edgar studio site alongside custom client websites for Andrew Jay, Louka, Samantha (The Teaching BCBA), In Good Company, and WoahKat.",
+          "Built Edgar Dashboard—a custom studio operations hub and client portal uniting deliverables, invoicing, site analytics, and self-serve website publishing.",
         ],
       },
       {
@@ -150,7 +150,7 @@ export const siteContent: SiteContent = {
         period: "Sep 2019 – Present",
         location: "Montclair, NJ",
         summary:
-          "Progressed from Creative Intern to Lead / Senior Art Director (2021–2024) across flagship automotive, CPG, and fitness accounts; continuing on hourly contract projects for digital, motion, and web work.",
+          "Progressed from Creative Intern to Lead / Senior Art Director (2021–2024) across flagship automotive, CPG, fitness, enterprise insurance, and financial services accounts; continuing on hourly contract projects for digital, motion, and web work.",
         progression: [
           {
             title: "Art Director & Web Developer (Hourly Contract)",
@@ -170,7 +170,7 @@ export const siteContent: SiteContent = {
           },
         ],
         highlights: [
-          "Led multi-channel campaigns, commercial video editing, motion graphics, and web experiences for Benzel-Busch, Bahlsen USA, and Gym Source (2020–2024).",
+          "Led multi-channel campaigns, commercial video editing, motion graphics, and web experiences for Benzel-Busch, Bahlsen USA, Gym Source, Chubb, Hudson Valley Credit Union, and Liberty Mutual / Ironshore (2019–2024).",
           "Continue contributing on hourly contract projects for campaign landing pages, HTML5 rich media, motion, and web updates.",
         ],
       },
@@ -257,9 +257,9 @@ export const siteContent: SiteContent = {
   personalPage: {
     title: "Builds & Tools",
     description:
-      "Cruio, GenJam, Solobook, Edgar Dashboard, Indigo, and NetWatch: MCP spatial workspaces, neural audio DSP, multi-tenant Markdown book compilers, studio ops platforms, local AI, and network telemetry by Mike Angelo.",
+      "Cruio, Edgar Dashboard, Solobook, GenJam, NetWatch, and Indigo: visual workspaces, studio publishing platforms, book design tools, AI audio rigs, and local AI software by Mike Angelo.",
     intro:
-      "Production tools, spatial workspaces, local AI experiments, and interactive prototypes—designed and engineered end to end.",
+      "Interactive workspaces, publishing tools, studio platforms, and local AI experiments—designed and built end to end.",
     projectsHeading: "Software & Creative Tech",
     supportingHeading: "Smaller Utilities",
     supportingDescription:

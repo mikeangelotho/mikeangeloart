@@ -6,7 +6,7 @@ export default function ThemeToggle(props: {
   showLabel?: boolean;
   class?: string;
 }) {
-  const [darkMode, setDarkMode] = createSignal(true);
+  const [darkMode, setDarkMode] = createSignal(false);
 
   onSettled(() => {
     const root = document.documentElement;
