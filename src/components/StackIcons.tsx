@@ -39,7 +39,7 @@ export default function StackIcons(props: {
           return (
             <li
               title={tech}
-              class="inline-flex items-center text-black/65 transition-colors hover:text-black dark:text-white/65 dark:hover:text-white"
+              class="relative inline-flex items-center text-black/65 transition-colors hover:text-black dark:text-white/65 dark:hover:text-white"
             >
               <Show
                 when={spec()}

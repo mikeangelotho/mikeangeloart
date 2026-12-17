@@ -410,7 +410,7 @@ export default function CardDitherGlow(props: CardDitherGlowProps) {
       // under mix-blend-overlay against the live gradient canvas; normal mode tunes
       // peak opacity for a crisp monochrome white (dark) / ink (light) dither shadow
       // directly on solid page surfaces.
-      const tone = isDark ? 255 : 0;
+      const tone = isDark ? 255 : 17;
       const maxAlpha = isNormal ? (isDark ? 96 : 84) : (isDark ? 255 : 220);
       const pxHi = packRgba(tone, maxAlpha);
       const pxMid = packRgba(tone, Math.round(maxAlpha * (isNormal ? 0.66 : 0.76)));

@@ -50,7 +50,7 @@ export function RelatedProjects(props: RelatedProjectsProps) {
   });
 
   return (
-    <section class="w-full bg-white dark:bg-black">
+    <section class="w-full bg-canvas">
       <div class="max-w-[96rem] mx-auto px-6 py-10 md:py-14">
         <Show
           when={relatedProjects().length > 0}

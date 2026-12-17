@@ -360,7 +360,10 @@ export default function About() {
                 data-reveal="section"
                 class="flex flex-wrap items-center justify-between gap-4"
               >
-                <h2 id="about-resume-heading" class="type-heading">
+                <h2
+                  id="about-resume-heading"
+                  class="type-heading inline-flex items-center justify-center bg-black px-3.5 py-1.5 text-white dark:bg-white dark:text-black sm:px-4 sm:py-2"
+                >
                   Resume
                 </h2>
                 <div class="flex flex-wrap items-center gap-2">

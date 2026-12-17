@@ -213,7 +213,7 @@ export default function ProjectPage() {
                 onSelectIndex={openGalleryAt}
               />
             </Show>
-            <section class="bg-white dark:bg-black px-6 pt-28 pb-8 md:pb-12">
+            <section class="bg-canvas px-6 pt-28 pb-8 md:pb-12">
               <article class="grid items-center gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-10 w-full max-w-[96rem] mx-auto">
                 <header class="flex flex-col items-start gap-5 max-w-lg">
                   <div class="hero-enter w-fit" style={{ "--enter-delay": "0ms" }}>
@@ -266,7 +266,7 @@ export default function ProjectPage() {
                 </button>
               </article>
             </section>
-            <section class="bg-white dark:bg-black border-t border-b border-black/10 dark:border-white/10">
+            <section class="bg-canvas border-t border-b border-black/10 dark:border-white/10">
               {/* Mobile compact icon + dropdown bar for breadcrumbs and tags */}
               <div
                 class="lg:hidden border-b border-black/10 dark:border-white/10"

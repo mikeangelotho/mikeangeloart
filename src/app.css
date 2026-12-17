@@ -47,6 +47,8 @@
   --text-base--line-height: 1.65;
   --text-lg: 1.0625rem;
   --text-lg--line-height: 1.5;
+
+  --color-canvas: #fafafa;
 }
 
 /* Square corners are a site-wide rule, including lazy-loaded video controls. */
@@ -69,7 +71,7 @@
   }
 
   body {
-    color: #000;
+    color: var(--ink-primary);
     font-family: var(--font-sans);
     font-size: 0.9375rem;
     font-weight: 400;
@@ -77,7 +79,7 @@
   }
 
   .dark body {
-    color: #fff;
+    color: var(--ink-primary);
   }
 
   h1,
@@ -189,7 +191,7 @@
   overflow: visible;
   clip-path: none;
   white-space: normal;
-  background-color: #000;
+  background-color: var(--ink-primary);
   color: #fff;
   border: 1px solid #fff;
   font-family: var(--font-sans);
@@ -238,7 +240,7 @@
   --eq-gap: 1px;
   --eq-step: 3px;
   --eq-rest: #c8c8c8;
-  --eq-fill: #141414;
+  --eq-fill: #111111;
   position: relative;
   display: inline-block;
   width: fit-content;
@@ -259,7 +261,7 @@
 
 html:not(.dark) .eq-link--hero {
   --eq-rest: rgba(15, 23, 42, 0.35);
-  --eq-fill: #0a0a0a;
+  --eq-fill: #111111;
 }
 
 .eq-link::before,
@@ -331,7 +333,7 @@ html:not(.dark) .eq-link--hero {
 /* Homepage Software & Creative Tech section: significantly darker obsidian lift off pure
  * black with a whisper-subtle blue canvas gradient */
 .builds-section-surface {
-  background-color: #f6f8fa;
+  background-color: #f4f6f9;
   background-image:
     radial-gradient(
       85% 95% at 88% 100%,
@@ -808,12 +810,12 @@ html:not(.dark) .eq-link--lg {
 }
 
 .mobile-menu-surface {
-  background-color: rgba(255, 255, 255, 0.78);
+  background-color: rgba(250, 250, 250, 0.82);
   background-image:
     linear-gradient(
       180deg,
-      rgba(255, 255, 255, 0.82) 0%,
-      rgba(242, 248, 252, 0.84) 100%
+      rgba(255, 255, 255, 0.84) 0%,
+      rgba(244, 246, 249, 0.88) 100%
     ),
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36' shape-rendering='crispEdges'%3E%3Cg fill='%23000' fill-opacity='0.018'%3E%3Crect x='3' y='2' width='2' height='1'/%3E%3Crect x='14' y='1' width='1' height='1'/%3E%3Crect x='26' y='3' width='2' height='2'/%3E%3Crect x='8' y='7' width='1' height='2'/%3E%3Crect x='19' y='6' width='2' height='1'/%3E%3Crect x='12' y='14' width='2' height='2'/%3E%3Crect x='30' y='16' width='2' height='1'/%3E%3Crect x='6' y='20' width='2' height='1'/%3E%3Crect x='17' y='19' width='1' height='2'/%3E%3Crect x='3' y='27' width='2' height='2'/%3E%3Crect x='21' y='28' width='2' height='1'/%3E%3C/g%3E%3C/svg%3E");
   background-size: 100% 100%, 36px 36px;
@@ -835,7 +837,7 @@ html:not(.dark) .eq-link--lg {
 
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .mobile-menu-surface {
-    background-color: rgba(255, 255, 255, 0.98);
+    background-color: rgba(250, 250, 250, 0.98);
     background-image: none;
   }
 
@@ -927,11 +929,11 @@ html:not(.dark) .eq-link--lg {
 .content-top-feather {
   background: linear-gradient(
     to bottom,
-    rgba(255, 255, 255, 0) 0%,
-    rgba(255, 255, 255, 0.14) 28%,
-    rgba(255, 255, 255, 0.48) 58%,
-    rgba(255, 255, 255, 0.84) 82%,
-    rgb(255, 255, 255) 100%
+    rgba(250, 250, 250, 0) 0%,
+    rgba(250, 250, 250, 0.14) 28%,
+    rgba(250, 250, 250, 0.48) 58%,
+    rgba(250, 250, 250, 0.84) 82%,
+    rgb(250, 250, 250) 100%
   );
 }
 
@@ -950,15 +952,15 @@ html:not(.dark) .eq-link--lg {
 
 /* About workspace: quiet window borders and a compact, non-scrolling panel. */
 .about-workspace {
-  --workspace-surface: #ffffff;
-  --workspace-chrome: #00000008;
-  --workspace-border: #0000001a;
-  --workspace-active: #00000040;
-  --workspace-accent: #000000;
-  --workspace-selected: #0000000d;
-  --workspace-text: #000000;
-  background-color: #ffffff;
-  background-image: radial-gradient(#0000000d 0.6px, transparent 0.6px);
+  --workspace-surface: var(--surface-elevated);
+  --workspace-chrome: #11111108;
+  --workspace-border: #1111111a;
+  --workspace-active: #11111140;
+  --workspace-accent: var(--ink-primary);
+  --workspace-selected: #1111110d;
+  --workspace-text: var(--ink-primary);
+  background-color: var(--surface-page);
+  background-image: radial-gradient(#1111110e 0.6px, transparent 0.6px);
   background-size: 28px 28px;
 }
 
@@ -1025,12 +1027,22 @@ html:not(.dark) .eq-link--lg {
 }
 
 :root {
-  background-color: white;
+  --surface-page: #fafafa;
+  --surface-elevated: #ffffff;
+  --ink-primary: #111111;
+  --color-canvas: var(--surface-page);
+  --color-black: var(--ink-primary);
+  background-color: var(--surface-page);
   font-size: 100%;
 }
 
 .dark {
-  background-color: black;
+  --surface-page: #000000;
+  --surface-elevated: #000000;
+  --ink-primary: #ffffff;
+  --color-canvas: var(--surface-page);
+  --color-black: #000000;
+  background-color: var(--surface-page);
 }
 
 figure,
@@ -1126,7 +1138,7 @@ a:focus-visible,
 input:focus-visible,
 textarea:focus-visible,
 select:focus-visible {
-  outline: 2px solid #000;
+  outline: 2px solid var(--ink-primary);
   outline-offset: 2px;
 }
 

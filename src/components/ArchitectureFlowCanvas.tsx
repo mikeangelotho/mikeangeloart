@@ -128,7 +128,7 @@ export default function ArchitectureFlowCanvas(props: {
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, width, height);
 
-      const fg = isDark ? "255, 255, 255" : "0, 0, 0";
+      const fg = isDark ? "255, 255, 255" : "17, 17, 17";
       const nodeFill = isDark
         ? "rgba(8, 8, 8, 0.9)"
         : "rgba(255, 255, 255, 0.94)";

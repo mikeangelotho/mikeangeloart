@@ -103,7 +103,7 @@ const Lightbox = (props: {
       <dialog
         ref={dialog}
         aria-labelledby="media-viewer-title"
-        class="fixed inset-0 z-100 m-0 h-dvh w-screen max-h-none max-w-none border-0 bg-white/98 dark:bg-black/98 p-4 sm:p-6 text-black dark:text-white open:flex items-center justify-center"
+        class="fixed inset-0 z-100 m-0 h-dvh w-screen max-h-none max-w-none border-0 bg-canvas/98 p-4 sm:p-6 text-black dark:text-white open:flex items-center justify-center"
         data-lenis-prevent
         onCancel={(event) => {
           event.preventDefault();

@@ -57,7 +57,7 @@ export default function Footer() {
       ref={footerEl}
       aria-hidden={!nearBottom()}
       inert={!nearBottom() ? true : undefined}
-      class={`fixed inset-x-0 bottom-0 z-40 w-full border-t border-black/15 bg-white text-black transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] dark:border-white/15 dark:bg-black dark:text-white ${
+      class={`fixed inset-x-0 bottom-0 z-40 w-full border-t border-black/15 bg-canvas text-black transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] dark:border-white/15 dark:text-white ${
         nearBottom()
           ? "pointer-events-auto translate-y-0"
           : "pointer-events-none translate-y-full"

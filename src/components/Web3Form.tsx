@@ -56,7 +56,7 @@ export const Web3Form = () => {
     "type-label text-black/65 dark:text-white/65";
 
   const inputClass =
-    "w-full border border-black/15 bg-black/[0.02] px-4 py-3 font-sans text-base text-black placeholder-black/45 transition-colors duration-150 hover:border-black/35 focus:border-black focus:bg-transparent focus:outline-none dark:border-white/15 dark:bg-white/[0.03] dark:text-white dark:placeholder-white/45 dark:hover:border-white/35 dark:focus:border-white dark:focus:bg-transparent";
+    "w-full border border-black/15 bg-black/[0.02] px-4 py-3 font-sans text-base text-black placeholder-black/45 transition-colors duration-150 hover:border-black/35 focus:border-black focus:bg-white focus:outline-none dark:border-white/15 dark:bg-white/[0.03] dark:text-white dark:placeholder-white/45 dark:hover:border-white/35 dark:focus:border-white dark:focus:bg-transparent";
 
   return (
     <form

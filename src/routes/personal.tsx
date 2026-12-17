@@ -104,7 +104,7 @@ export default function PersonalProjects() {
               <section
                 id="software-builds"
                 aria-labelledby="software-builds-heading"
-                class="scroll-mt-28 pt-2 pb-16 sm:pb-20"
+                class="scroll-mt-28 pt-2 pb-18"
               >
                 <h2 id="software-builds-heading" class="sr-only">
                   {copy().projectsHeading}
@@ -130,7 +130,10 @@ export default function PersonalProjects() {
                 >
                   <div class="mx-auto mb-8 max-w-[90rem] px-6 text-center sm:mb-10">
                     <div data-reveal="section" class="flex flex-col items-center gap-2">
-                      <h2 id="creative-pieces-heading" class="type-heading">
+                      <h2
+                        id="creative-pieces-heading"
+                        class="type-heading inline-flex items-center justify-center bg-black px-3.5 py-1.5 text-white dark:bg-white dark:text-black sm:px-4 sm:py-2"
+                      >
                         {copy().mosaicHeading}
                       </h2>
                       <p class="max-w-xl text-balance text-sm leading-relaxed text-black/65 dark:text-white/65">
