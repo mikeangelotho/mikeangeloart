@@ -5,6 +5,10 @@
   X-Frame-Options: SAMEORIGIN
   Permissions-Policy: camera=(), microphone=(), geolocation=()
 
+# Content-hashed Vite build assets can be cached indefinitely.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
 # Font assets can be reused without a freshness request.
 /fonts/*
   Cache-Control: public, max-age=31536000, immutable

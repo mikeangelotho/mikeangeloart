@@ -1,6 +1,5 @@
-import { PortfolioCollection } from "~/types";
-import { createAsync, useSearchParams } from "@solidjs/router";
-import { createMemo, Show } from "solid-js";
+import { useSearchParams } from "@solidjs/router";
+import { createMemo } from "solid-js";
 import SEO from "~/components/SEO";
 import CollectionGrid from "~/components/Collection";
 import { siteContent } from "~/content/site-content";
@@ -8,7 +7,7 @@ import { fetchPortfolio } from "~/utils/portfolio";
 import { H1 } from "~/layout/Headings";
 
 export default function ProjectPage() {
-  const portfolioCollection = createAsync(() => fetchPortfolio(), {
+  const portfolioCollection = createMemo(() => fetchPortfolio(), {
     deferStream: true,
   });
   const [searchParams, setSearchParams] = useSearchParams();
@@ -28,7 +27,7 @@ export default function ProjectPage() {
 
   const clients = createMemo(() => {
     if (!searchParams.client) return [];
-    const known = [...new Set((portfolioCollection() ?? []).map((p) => p.clientName))];
+    const known = [...new Set(portfolioCollection().map((p) => p.clientName))];
     const knownSet = new Set(known);
     const rawEntries = Array.isArray(searchParams.client)
       ? searchParams.client
@@ -76,8 +75,8 @@ export default function ProjectPage() {
           url: "https://mikeangelo.art/projects",
           mainEntity: {
             "@type": "ItemList",
-            numberOfItems: portfolioCollection()?.length,
-            itemListElement: portfolioCollection()?.map((project, index) => ({
+            numberOfItems: portfolioCollection().length,
+            itemListElement: portfolioCollection().map((project, index) => ({
               "@type": "ListItem",
               position: index + 1,
               name: project.title,
@@ -99,30 +98,28 @@ export default function ProjectPage() {
             {siteContent.workPage.intro}
           </p>
         </header>
-        <Show when={portfolioCollection()}>
-          <CollectionGrid
-            onResetFilters={() => setSearchParams({ tags: undefined, client: undefined }, { scroll: false })}
-            sortByTags={{
-              get: tags,
-              set: (newTags) =>
-                setSearchParams({
-                  tags: newTags.length ? newTags.join(",") : undefined,
-                }, { scroll: false }),
-            }}
-            sortByClients={{
-              get: clients,
-              set: (newClients) =>
-                setSearchParams({
-                  client: newClients.length
-                    ? (newClients.length === 1 ? newClients[0] : newClients)
-                    : undefined,
-                }, { scroll: false }),
-            }}
-            enableFull={true}
-            data={portfolioCollection() as PortfolioCollection[]}
-            enableSearch={true}
-          />
-        </Show>
+        <CollectionGrid
+          onResetFilters={() => setSearchParams({ tags: undefined, client: undefined }, { scroll: false })}
+          sortByTags={{
+            get: tags,
+            set: (newTags) =>
+              setSearchParams({
+                tags: newTags.length ? newTags.join(",") : undefined,
+              }, { scroll: false }),
+          }}
+          sortByClients={{
+            get: clients,
+            set: (newClients) =>
+              setSearchParams({
+                client: newClients.length
+                  ? (newClients.length === 1 ? newClients[0] : newClients)
+                  : undefined,
+              }, { scroll: false }),
+          }}
+          enableFull={true}
+          data={portfolioCollection()}
+          enableSearch={true}
+        />
       </main>
     </>
   );

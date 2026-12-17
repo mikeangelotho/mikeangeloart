@@ -1,4 +1,4 @@
-import { createSignal, createUniqueId, onCleanup } from "solid-js";
+import { createSignal, createUniqueId, onSettled } from "solid-js";
 import ActionIcon from "~/components/ActionIcon";
 import { siteContent } from "~/content/site-content";
 
@@ -10,7 +10,7 @@ export const Web3Form = () => {
   let request: AbortController | undefined;
   let disposed = false;
 
-  onCleanup(() => {
+  onSettled(() => () => {
     disposed = true;
     request?.abort();
   });
@@ -62,14 +62,14 @@ export const Web3Form = () => {
     <form
       onSubmit={onSubmit}
       aria-label="Contact Mike Angelo"
-      aria-busy={isSubmitting()}
+      aria-busy={isSubmitting() ? "true" : "false"}
       class="flex w-full flex-col gap-5"
     >
       <input
         type="checkbox"
         name="botcheck"
         class="hidden"
-        tabIndex={-1}
+        tabindex={-1}
         autocomplete="off"
         aria-hidden="true"
       />

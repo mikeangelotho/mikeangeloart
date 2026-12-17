@@ -26,6 +26,6 @@
 - [Cruio](https://mikeangelo.art/personal#cruio): Spatial canvas and visual source of truth for AI coding agents and creative teams—uniting specs, diagrams, ink, and pin-annotated reference reviews across sessions.
 - [GenJam](https://mikeangelo.art/personal#genjam): Native C++17 studio rack pairing Google Magenta RT-3 live CUDA backing-band generation with real-time DSP scope, ASCII cascade, and media bit-bending.
 - [Solobook](https://mikeangelo.art/personal#solobook): Multi-tenant Markdown book studio and publishing press—compiling manuscripts into clothbound volumes, HTML, PDF, and EPUB 3 editions with live AI workflows.
-- [Edgar Dashboard](https://mikeangelo.art/personal#edgar-dashboard): Studio operations workbench and client portal powering Edgar—uniting project deliverables, time tracking, invoicing, self-serve content publishing, and site analytics.
+- [Edgar Dashboard](https://mikeangelo.art/personal#edgar-dashboard): Obsidian smoked-glass studio operations workbench and client portal powering Edgar—uniting project deliverables, time tracking, invoicing, multi-client Direct-R2 CMS publishing, first-party analytics, and post-quantum-ready access controls.
 - [Indigo](https://mikeangelo.art/personal#indigo): Local AI workspace prototype that distributes small and medium models across devices on a home network with shared GPU inference.
 - [NetWatch](https://mikeangelo.art/personal#netwatch): Autonomous network monitor and AI threat-triage terminal app mapping live traffic by process, ranking suspicious flows, and answering live investigations.

@@ -1,4 +1,3 @@
-import { A } from "@solidjs/router";
 import { Show } from "solid-js";
 import { PortfolioCollection } from "~/types";
 import CardDitherGlow from "./CardDitherGlow";
@@ -45,13 +44,13 @@ export function CollectionCell(props: {
           {props.data.clientName}
         </p>
         <h2 class="type-card-title text-black dark:text-white">
-          <A
+          <a
             href={`/projects/${props.data.slug}`}
             data-card-link
             class="after:absolute after:inset-0 after:z-10 after:content-[''] focus-visible:outline-none"
           >
             <span class="eq-link eq-link--hover-only">{props.data.title}</span>
-          </A>
+          </a>
         </h2>
         <Show when={props.data.caseStudy?.role}>
           <p class="mt-1.5 inline-flex w-fit items-center gap-2 border border-black/15 bg-black/[0.03] px-2.5 py-1 text-xs leading-snug font-medium text-black/75 dark:border-white/15 dark:bg-white/[0.04] dark:text-white/80">

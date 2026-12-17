@@ -1,4 +1,4 @@
-import { createSignal, onCleanup, onMount } from "solid-js";
+import { createSignal, onSettled } from "solid-js";
 import type DitherLogoScene from "~/three/DitherLogoScene";
 
 export interface DitherLogoDissolveState {
@@ -33,7 +33,8 @@ export default function DitheredLogo3d(props: DitheredLogo3dProps) {
   let wrapper!: HTMLDivElement;
   const [ready, setReady] = createSignal(false);
 
-  onMount(() => {
+  onSettled(() => {
+    if (import.meta.env.SSR) return;
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     let scene: DitherLogoScene | undefined;
     let disposed = false;
@@ -123,7 +124,7 @@ export default function DitheredLogo3d(props: DitheredLogo3dProps) {
     document.addEventListener("visibilitychange", updatePlayback);
     motion.addEventListener("change", updatePlayback);
 
-    onCleanup(() => {
+    return () => {
       disposed = true;
       if (props.dissolveState) props.dissolveState._sync = undefined;
       cancelAnimationFrame(scrollRaf);
@@ -134,7 +135,7 @@ export default function DitheredLogo3d(props: DitheredLogo3dProps) {
       document.removeEventListener("visibilitychange", updatePlayback);
       motion.removeEventListener("change", updatePlayback);
       scene?.dispose();
-    });
+    };
   });
 
   return (

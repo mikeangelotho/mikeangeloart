@@ -81,7 +81,7 @@ export function ResponsivePicture(props: ResponsivePictureProps) {
         height={props.height}
         onClick={handleClick}
         role={props.onClick ? "button" : undefined}
-        tabIndex={props.onClick ? 0 : undefined}
+        tabindex={props.onClick ? 0 : undefined}
         onKeyDown={(event) => {
           if (props.onClick && (event.key === "Enter" || event.key === " ")) {
             event.preventDefault();

@@ -1,4 +1,4 @@
-import { createEffect, createMemo, createSignal, For, onCleanup, onMount, Show } from "solid-js";
+import { createEffect, createMemo, createSignal, For, Show } from "solid-js";
 import type { Media } from "~/types";
 import { getVideoPoster } from "~/utils/media";
 import { observeScrollReveals } from "~/utils/scroll-reveal";
@@ -19,26 +19,27 @@ export default function VideoLib(props: VideoLibProps) {
       })
       .map((video) => ({ ...video, thumbnail: getVideoPoster(video) || "" }));
   });
-  const [selectedUrl, setSelectedUrl] = createSignal(props.videos?.[0]?.url);
+  const [selectedUrl, setSelectedUrl] = createSignal(() => props.videos?.[0]?.url);
   const video = createMemo(() => videoArray().find((item) => item.url === selectedUrl()) || videoArray()[0]);
   const setVideo = (item: Media) => setSelectedUrl(item.url);
   const [isGridView, setIsGridView] = createSignal(true);
   const [sectionEl, setSectionEl] = createSignal<HTMLElement>();
 
-  onMount(() => {
-    createEffect(() => {
-      const section = sectionEl();
-      void isGridView();
-      if (videoArray().length > 0 && section) {
-        onCleanup(
-          observeScrollReveals(
-            section.querySelectorAll<HTMLElement>("[data-reveal='video-item']"),
-            { staggerMs: 65, animateInView: true },
-          ),
+  createEffect(
+    () => ({
+      section: sectionEl(),
+      grid: isGridView(),
+      count: videoArray().length,
+    }),
+    ({ section, count }) => {
+      if (count > 0 && section) {
+        return observeScrollReveals(
+          section.querySelectorAll<HTMLElement>("[data-reveal='video-item']"),
+          { staggerMs: 65, animateInView: true },
         );
       }
-    });
-  });
+    },
+  );
 
   return (
     <Show when={videoArray().length > 0}>
@@ -87,7 +88,7 @@ export default function VideoLib(props: VideoLibProps) {
                   : "bg-black/3 dark:bg-white/3 text-black/65 dark:text-white/70 hover:bg-black/8 dark:hover:bg-white/8"
                   }`}
                 aria-label="Grid view"
-                aria-pressed={isGridView()}
+                aria-pressed={isGridView() ? "true" : "false"}
               >
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
@@ -101,7 +102,7 @@ export default function VideoLib(props: VideoLibProps) {
                   : "bg-black/3 dark:bg-white/3 text-black/65 dark:text-white/70 hover:bg-black/8 dark:hover:bg-white/8"
                   }`}
                 aria-label="List view"
-                aria-pressed={!isGridView()}
+                aria-pressed={!isGridView() ? "true" : "false"}
               >
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
@@ -119,7 +120,7 @@ export default function VideoLib(props: VideoLibProps) {
                     type="button"
                     data-reveal="video-item"
                     aria-label={`Select ${currentVideo.title || "project video"}`}
-                    aria-pressed={isSelected()}
+                    aria-pressed={isSelected() ? "true" : "false"}
                     class={`group relative overflow-hidden text-left transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-black dark:focus-visible:ring-white ${isSelected()
                       ? "ring-2 ring-black dark:ring-white ring-offset-2 dark:ring-offset-black"
                       : "hover:ring-2 hover:ring-black/30 dark:hover:ring-white/30 hover:ring-offset-2 dark:hover:ring-offset-black"
@@ -176,7 +177,7 @@ export default function VideoLib(props: VideoLibProps) {
                     type="button"
                     data-reveal="video-item"
                     aria-label={`Select ${currentVideo.title || "project video"}`}
-                    aria-pressed={isSelected()}
+                    aria-pressed={isSelected() ? "true" : "false"}
                     class={`group flex items-center gap-3 p-3 transition-all duration-200 w-full text-left focus-visible:outline-2 focus-visible:outline-offset-2 ${isSelected()
                       ? "bg-black/5 dark:bg-white/5 border-l-4 border-black dark:border-white"
                       : "hover:bg-black/3 dark:hover:bg-white/3 border-l-4 border-transparent"

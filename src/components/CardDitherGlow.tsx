@@ -1,4 +1,4 @@
-import { onCleanup, onMount } from "solid-js";
+import { onSettled } from "solid-js";
 
 const BAYER_4X4_RAW = [
   0, 8, 2, 10,
@@ -260,7 +260,7 @@ const mobileFocalCoordinator = (() => {
 export default function CardDitherGlow(props: CardDitherGlowProps) {
   let canvas!: HTMLCanvasElement;
 
-  onMount(() => {
+  onSettled(() => {
     const parent = canvas.parentElement;
     if (!parent) return;
     const triggerEl = parent.closest<HTMLElement>("[data-dither-trigger]") ?? parent;
@@ -614,7 +614,7 @@ export default function CardDitherGlow(props: CardDitherGlowProps) {
     motion.addEventListener("change", handleVisibilityOrMotion);
     document.addEventListener("visibilitychange", handleVisibilityOrMotion);
 
-    onCleanup(() => {
+    return () => {
       active = false;
       unregisterScrollFocus();
       if (rafId) cancelAnimationFrame(rafId);
@@ -630,7 +630,7 @@ export default function CardDitherGlow(props: CardDitherGlowProps) {
       mobileSpread.removeEventListener("change", handleSpreadChange);
       motion.removeEventListener("change", handleVisibilityOrMotion);
       document.removeEventListener("visibilitychange", handleVisibilityOrMotion);
-    });
+    };
   });
 
   const pad = () => (props.compact ? 16 : 22);

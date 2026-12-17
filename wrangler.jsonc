@@ -5,14 +5,13 @@
 {
 	"$schema": "node_modules/wrangler/config-schema.json",
 	"name": "mikeangeloart",
-	"main": "./.output/server/index.mjs",
-	"compatibility_date": "2025-10-22",
+	"main": "./src/worker.ts",
+	"compatibility_date": "2026-12-01",
 	"compatibility_flags": [
 		"nodejs_compat"
 	],
 	"assets": {
-		"binding": "ASSETS",
-		"directory": "./.output/public"
+		"binding": "ASSETS"
 	},
 	"observability": {
 		"enabled": true

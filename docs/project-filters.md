@@ -19,10 +19,9 @@ match. The URL holds the selection, so links, reloads, and browser history work.
 Changing a filter preserves the scroll position.
 
 If links filter the gallery but Filter and Reset are both inert, check whether
-client scripts are loading. Two Vinxi servers in the same checkout can overwrite
-each other's dependency cache, affecting all buttons rather than just filters.
-The dev/build scripts now share a process lock to prevent this conflict. Stop
-the existing preview before starting another server or building, then reload
+client scripts are loading. Running multiple Vite servers concurrently against
+the same checkout can cause stale asset or cache mismatches. Stop any existing
+dev or preview server before starting another server or building, then reload
 the page after a restart.
 
 The database uses eight concise disciplines: Art Direction, Brand Design, Web

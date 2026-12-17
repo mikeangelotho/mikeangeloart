@@ -1,5 +1,5 @@
-import { Accessor, createMemo, onCleanup, onMount, Setter, Show } from "solid-js";
-import { Portal } from "solid-js/web";
+import { Accessor, createMemo, onSettled, Setter, Show } from "solid-js";
+import { Portal } from "@solidjs/web";
 import ActionIcon from "~/components/ActionIcon";
 import { Picture } from "~/components/Picture";
 import VideoPlayer from "~/components/VideoPlayer";
@@ -69,7 +69,7 @@ const Lightbox = (props: {
     props.onSelectIndex((props.activeIndex() + 1) % total);
   };
 
-  onMount(() => {
+  onSettled(() => {
     const previousFocus = document.activeElement;
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
@@ -88,14 +88,14 @@ const Lightbox = (props: {
     };
 
     dialog.addEventListener("keydown", handleKeyDown);
-    onCleanup(() => {
+    return () => {
       dialog.removeEventListener("keydown", handleKeyDown);
       dialog.close();
       document.body.style.overflow = previousOverflow;
       if (previousFocus instanceof HTMLElement && previousFocus.isConnected) {
         previousFocus.focus({ preventScroll: true });
       }
-    });
+    };
   });
 
   return (

@@ -1,4 +1,4 @@
-import { Accessor, createEffect, createMemo, createSignal, For, onCleanup, onMount, Show } from "solid-js";
+import { Accessor, createEffect, createMemo, createSignal, For, Show } from "solid-js";
 import { CollectionCell } from "./CollectionCell";
 import ProjectFilters from "./ProjectFilters";
 import type { PortfolioCollection } from "~/types";
@@ -33,19 +33,20 @@ export default function CollectionGrid(props: {
   };
   const textButton = "inline-flex min-h-11 items-center gap-2 cursor-pointer text-sm font-medium text-black/65 hover:text-black focus-visible:outline-2 focus-visible:outline-offset-4 dark:text-white/65 dark:hover:text-white";
 
-  onMount(() => {
-    createEffect(() => {
-      const container = listContainerEl();
-      if (filteredData().length > 0 && container) {
-        onCleanup(
-          observeScrollReveals(
-            container.querySelectorAll<HTMLElement>(".cell-container"),
-            { staggerMs: 75, animateInView: true },
-          ),
+  createEffect(
+    () => ({
+      container: listContainerEl(),
+      ids: filteredData().map((item) => item.id).join(","),
+    }),
+    ({ container, ids }) => {
+      if (ids && container) {
+        return observeScrollReveals(
+          container.querySelectorAll<HTMLElement>(".cell-container"),
+          { staggerMs: 75, animateInView: true },
         );
       }
-    });
-  });
+    },
+  );
 
   return (
     <section class="w-full pb-18">

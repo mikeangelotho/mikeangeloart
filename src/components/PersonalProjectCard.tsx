@@ -1,4 +1,4 @@
-import { For, Show, createEffect, createMemo, createSignal, onCleanup, onMount } from "solid-js";
+import { For, Show, createEffect, createMemo, createSignal, onSettled } from "solid-js";
 import type {
   PersonalProject,
   ProjectDemoVideo,
@@ -32,22 +32,24 @@ function DemoVideoStage(props: {
   let videoEl!: HTMLVideoElement;
   let isVisible = false;
   let userPaused = false;
+  let motionQuery: MediaQueryList | undefined;
 
-  const syncPlayback = (reducedMotion: boolean) => {
+  const syncPlayback = (active: boolean, reducedMotion: boolean) => {
     if (!videoEl) return;
-    if (props.active && isVisible && !reducedMotion && !userPaused) {
+    if (active && isVisible && !reducedMotion && !userPaused) {
       videoEl.play().catch(() => {});
     } else if (!videoEl.paused) {
       videoEl.pause();
     }
   };
 
-  onMount(() => {
+  onSettled(() => {
     videoEl.muted = true;
-    const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const query = window.matchMedia("(prefers-reduced-motion: reduce)");
+    motionQuery = query;
 
     const onPause = () => {
-      if (props.active && isVisible && !motionQuery.matches && !videoEl.ended) {
+      if (props.active && isVisible && !query.matches && !videoEl.ended) {
         userPaused = true;
       }
     };
@@ -59,53 +61,58 @@ function DemoVideoStage(props: {
         props.onEnded?.();
       }
     };
-    const handleMotionChange = () => syncPlayback(motionQuery.matches);
+    const handleMotionChange = () => syncPlayback(props.active, query.matches);
 
     videoEl.addEventListener("pause", onPause);
     videoEl.addEventListener("play", onPlay);
     videoEl.addEventListener("ended", onEnded);
-    motionQuery.addEventListener("change", handleMotionChange);
-
-    createEffect(() => {
-      if (props.active) {
-        userPaused = false;
-        if (videoEl.ended) {
-          videoEl.currentTime = 0;
-        }
-      }
-      syncPlayback(motionQuery.matches);
-    });
+    query.addEventListener("change", handleMotionChange);
 
     if (!("IntersectionObserver" in window)) {
       isVisible = true;
-      syncPlayback(motionQuery.matches);
-      onCleanup(() => {
+      syncPlayback(props.active, query.matches);
+      return () => {
+        motionQuery = undefined;
         videoEl.removeEventListener("pause", onPause);
         videoEl.removeEventListener("play", onPlay);
         videoEl.removeEventListener("ended", onEnded);
-        motionQuery.removeEventListener("change", handleMotionChange);
-      });
-      return;
+        query.removeEventListener("change", handleMotionChange);
+      };
     }
 
     const observer = new IntersectionObserver(
       (entries) => {
         isVisible = entries.some((entry) => entry.isIntersecting);
-        syncPlayback(motionQuery.matches);
+        syncPlayback(props.active, query.matches);
       },
       { threshold: 0.25 },
     );
 
     observer.observe(videoEl);
 
-    onCleanup(() => {
+    return () => {
+      motionQuery = undefined;
       observer.disconnect();
       videoEl.removeEventListener("pause", onPause);
       videoEl.removeEventListener("play", onPlay);
       videoEl.removeEventListener("ended", onEnded);
-      motionQuery.removeEventListener("change", handleMotionChange);
-    });
+      query.removeEventListener("change", handleMotionChange);
+    };
   });
+
+  createEffect(
+    () => props.active,
+    (active) => {
+      if (!videoEl) return;
+      if (active) {
+        userPaused = false;
+        if (videoEl.ended) {
+          videoEl.currentTime = 0;
+        }
+      }
+      syncPlayback(active, motionQuery?.matches ?? false);
+    },
+  );
 
   return (
     <div class="relative h-full w-full overflow-hidden bg-black">
@@ -130,7 +137,7 @@ function DemoVideoStage(props: {
         aria-haspopup="dialog"
         aria-label="Open walkthrough video in lightbox"
         title="Expand in lightbox"
-        onClick={props.open}
+        onClick={() => props.open()}
         class="absolute top-2.5 right-2.5 z-10 inline-flex h-7 w-7 cursor-pointer items-center justify-center border border-white/25 bg-black/70 text-white/90 backdrop-blur-xs transition-[background-color,border-color,color] duration-150 hover:border-white/75 hover:bg-black/90 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
       >
         <ActionIcon name="expand" size={13} strokeWidth={1.8} />
@@ -146,19 +153,22 @@ function ScreenshotStage(props: {
   open: (src: string, alt: string) => void;
 }) {
   let button!: HTMLButtonElement;
-  let displayedUrl = props.screenshot.src || "";
+  let displayedUrl = "";
   const [failed, setFailed] = createSignal(false);
 
-  createEffect(() => {
-    displayedUrl = props.screenshot.src || "";
-    setFailed(false);
-  });
+  createEffect(
+    () => props.screenshot.src || "",
+    (src) => {
+      displayedUrl = src;
+      setFailed(false);
+    },
+  );
 
   const canEnlarge = () => !!props.screenshot.src && !failed();
   const fitClass = () =>
     shouldCoverScreenshot(props.screenshot) ? "object-cover" : "object-contain";
 
-  onMount(() => {
+  onSettled(() => {
     const image = button.querySelector("img");
     if (image?.complete && image.naturalWidth === 0) {
       const hasAlternativeSource = !!image.closest("picture")?.querySelector("source[srcset]");
@@ -181,7 +191,7 @@ function ScreenshotStage(props: {
             : `Open ${props.screenshot.title} in lightbox`
       }
       aria-haspopup={canEnlarge() ? "dialog" : undefined}
-      onClick={() => props.open(displayedUrl, props.screenshot.alt)}
+      onClick={() => props.open(displayedUrl || props.screenshot.src || "", props.screenshot.alt)}
       class="group/media relative grid h-full w-full cursor-zoom-in place-items-center overflow-hidden bg-neutral-100 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-default dark:bg-neutral-950 [&>picture]:absolute [&>picture]:inset-0 [&>picture]:block [&>picture]:h-full [&>picture]:w-full"
     >
       <Show
@@ -230,6 +240,8 @@ export function PersonalProjectCard(props: {
   const [lightboxType, setLightboxType] = createSignal<"image" | "video">();
   const [lightboxIndex, setLightboxIndex] = createSignal(0);
   const [detailsOpen, setDetailsOpen] = createSignal(false);
+  const [reducedMotion, setReducedMotion] = createSignal(false);
+  const [docHidden, setDocHidden] = createSignal(false);
 
   const headingId = () => `personal-project-${props.project.id}`;
   const detailsId = () => `personal-project-details-${props.project.id}`;
@@ -284,10 +296,10 @@ export function PersonalProjectCard(props: {
     setActiveIndex((current) => (current + 1) % total);
   };
 
-  onMount(() => {
+  onSettled(() => {
     const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const [reducedMotion, setReducedMotion] = createSignal(motionQuery.matches);
-    const [docHidden, setDocHidden] = createSignal(document.hidden);
+    setReducedMotion(motionQuery.matches);
+    setDocHidden(document.hidden);
 
     const onMotionChange = () => setReducedMotion(motionQuery.matches);
     const onVisibilityChange = () => setDocHidden(document.hidden);
@@ -355,27 +367,7 @@ export function PersonalProjectCard(props: {
       setStageVisible(true);
     }
 
-    createEffect(() => {
-      const items = stageItems();
-      const current = items[activeIndex()];
-      if (
-        items.length <= 1 ||
-        !current ||
-        current.kind === "video" ||
-        !stageVisible() ||
-        stagePaused() ||
-        !!lightboxSrc() ||
-        reducedMotion() ||
-        docHidden()
-      ) {
-        return;
-      }
-
-      const timer = window.setTimeout(goNext, SLIDE_INTERVAL_MS);
-      onCleanup(() => window.clearTimeout(timer));
-    });
-
-    onCleanup(() => {
+    return () => {
       observer?.disconnect();
       motionQuery.removeEventListener("change", onMotionChange);
       document.removeEventListener("visibilitychange", onVisibilityChange);
@@ -383,8 +375,42 @@ export function PersonalProjectCard(props: {
       stageRef?.removeEventListener("touchstart", onTouchStart);
       stageRef?.removeEventListener("touchend", onTouchEnd);
       stageRef?.removeEventListener("touchcancel", onTouchCancel);
-    });
+    };
   });
+
+  createEffect(
+    () => {
+      const items = stageItems();
+      const idx = activeIndex();
+      return {
+        total: items.length,
+        currentKind: items[idx]?.kind,
+        visible: stageVisible(),
+        paused: stagePaused(),
+        lightboxOpen: !!lightboxSrc(),
+        reduced: reducedMotion(),
+        hidden: docHidden(),
+        idx,
+      };
+    },
+    ({ total, currentKind, visible, paused, lightboxOpen, reduced, hidden }) => {
+      if (
+        total <= 1 ||
+        !currentKind ||
+        currentKind === "video" ||
+        !visible ||
+        paused ||
+        lightboxOpen ||
+        reduced ||
+        hidden
+      ) {
+        return;
+      }
+
+      const timer = window.setTimeout(goNext, SLIDE_INTERVAL_MS);
+      return () => window.clearTimeout(timer);
+    },
+  );
 
   const galleryItems = createMemo<LightboxItem[]>(() => {
     const items: LightboxItem[] = [];
@@ -490,7 +516,7 @@ export function PersonalProjectCard(props: {
                 const isActive = () => activeIndex() === index();
                 return (
                   <div
-                    aria-hidden={!isActive()}
+                    aria-hidden={!isActive() ? "true" : "false"}
                     inert={!isActive() ? true : undefined}
                     class="relative h-full w-full shrink-0"
                   >
@@ -535,7 +561,7 @@ export function PersonalProjectCard(props: {
                   <button
                     type="button"
                     role="tab"
-                    aria-selected={isSelected()}
+                    aria-selected={isSelected() ? "true" : "false"}
                     aria-label={`Slide ${index() + 1}: ${item.label}`}
                     title={item.label}
                     onClick={() => setActiveIndex(index())}
@@ -608,7 +634,7 @@ export function PersonalProjectCard(props: {
               <Show when={hasCollapsibleDetails()}>
                 <button
                   type="button"
-                  aria-expanded={detailsOpen()}
+                  aria-expanded={detailsOpen() ? "true" : "false"}
                   aria-controls={detailsId()}
                   onClick={() => setDetailsOpen((open) => !open)}
                   class="group inline-flex min-h-11 cursor-pointer items-center gap-2 text-left text-base font-medium text-black/80 transition-colors duration-150 hover:text-black focus-visible:outline-2 focus-visible:outline-offset-4 dark:text-white/80 dark:hover:text-white"
@@ -682,7 +708,7 @@ export function PersonalProjectCard(props: {
             <Show when={hasCollapsibleDetails()}>
               <div
                 id={detailsId()}
-                aria-hidden={!detailsOpen()}
+                aria-hidden={!detailsOpen() ? "true" : "false"}
                 inert={!detailsOpen() ? true : undefined}
                 class={`relative grid overflow-hidden transition-[grid-template-rows,opacity] duration-300 ease-out motion-reduce:transition-none ${
                   detailsOpen()

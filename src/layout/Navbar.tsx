@@ -1,12 +1,5 @@
-import { A, useLocation } from "@solidjs/router";
-import {
-  createEffect,
-  createSignal,
-  For,
-  onCleanup,
-  onMount,
-  Show,
-} from "solid-js";
+import { useLocation } from "@solidjs/router";
+import { createEffect, createSignal, For, onSettled, Show } from "solid-js";
 import ActionIcon from "~/components/ActionIcon";
 import { siteContent } from "~/content/site-content";
 import { getHeroIntroScrollProgress } from "~/utils/scroll-navigation";
@@ -104,28 +97,33 @@ export default function Navbar() {
     location.pathname === slug ||
     (slug === "/projects" && location.pathname.startsWith("/projects/"));
 
-  onMount(() => {
-    let scrollFrame = 0;
-    let routeFrame = 0;
-    let lastProgress = -1;
+  let currentPathname = "/";
+  let scrollFrame = 0;
+  let routeFrame = 0;
+  let lastProgress = -1;
+  let mounted = false;
 
-    const updateNav = () => {
-      scrollFrame = 0;
-      const isHome = location.pathname === "/";
-      const raw = isHome
-        ? getHeroIntroScrollProgress(window.scrollY, window.innerHeight || 844)
-        : Math.max(0, Math.min(1, (window.scrollY - 12) / 128));
-      // Symmetric smoothstep easing so down-scroll and up-scroll timing match
-      const eased = raw * raw * (3 - 2 * raw);
-      if (
-        Math.abs(eased - lastProgress) >= 0.002 ||
-        (eased === 0 && lastProgress !== 0) ||
-        (eased === 1 && lastProgress !== 1)
-      ) {
-        lastProgress = eased;
-        navPillEl?.style.setProperty("--nav-progress", eased.toFixed(3));
-      }
-    };
+  const updateNav = () => {
+    scrollFrame = 0;
+    if (!mounted) return;
+    const isHome = currentPathname === "/";
+    const raw = isHome
+      ? getHeroIntroScrollProgress(window.scrollY, window.innerHeight || 844)
+      : Math.max(0, Math.min(1, (window.scrollY - 12) / 128));
+    // Symmetric smoothstep easing so down-scroll and up-scroll timing match
+    const eased = raw * raw * (3 - 2 * raw);
+    if (
+      Math.abs(eased - lastProgress) >= 0.002 ||
+      (eased === 0 && lastProgress !== 0) ||
+      (eased === 1 && lastProgress !== 1)
+    ) {
+      lastProgress = eased;
+      navPillEl?.style.setProperty("--nav-progress", eased.toFixed(3));
+    }
+  };
+
+  onSettled(() => {
+    mounted = true;
     const handleScroll = () => {
       if (!scrollFrame) scrollFrame = requestAnimationFrame(updateNav);
     };
@@ -141,31 +139,8 @@ export default function Navbar() {
     desktop.addEventListener("change", handleResize);
     window.addEventListener("resize", handleResize);
 
-    createEffect(() => {
-      location.pathname;
-      setShowMobileMenu(false);
-      updateNav();
-      cancelAnimationFrame(routeFrame);
-      routeFrame = requestAnimationFrame(updateNav);
-    });
-
-    createEffect(() => {
-      if (!showMobileMenu()) return;
-      const previousOverflow = document.body.style.overflow;
-      document.body.style.overflow = "hidden";
-      queueMicrotask(() => {
-        if (!showMobileMenu() || !menuDialog?.isConnected) return;
-        menuDialog.showModal();
-        menuDialog.querySelector<HTMLAnchorElement>("nav ul a")?.focus();
-      });
-      onCleanup(() => {
-        menuDialog?.close();
-        document.body.style.overflow = previousOverflow;
-        if (menuButton?.isConnected && !desktop.matches) menuButton.focus();
-      });
-    });
-
-    onCleanup(() => {
+    return () => {
+      mounted = false;
       cancelAnimationFrame(scrollFrame);
       cancelAnimationFrame(routeFrame);
       cancelAnimationFrame(restoreFrame);
@@ -173,8 +148,42 @@ export default function Navbar() {
       window.removeEventListener("pageshow", handleScroll);
       desktop.removeEventListener("change", handleResize);
       window.removeEventListener("resize", handleResize);
-    });
+    };
   });
+
+  createEffect(
+    () => location.pathname,
+    (pathname) => {
+      currentPathname = pathname;
+      setShowMobileMenu(false);
+      if (!mounted) return;
+      updateNav();
+      cancelAnimationFrame(routeFrame);
+      routeFrame = requestAnimationFrame(updateNav);
+    },
+  );
+
+  createEffect(
+    () => showMobileMenu(),
+    (open) => {
+      if (!open) return;
+      const previousOverflow = document.body.style.overflow;
+      document.body.style.overflow = "hidden";
+      let cancelled = false;
+      queueMicrotask(() => {
+        if (cancelled || !menuDialog?.isConnected) return;
+        menuDialog.showModal();
+        menuDialog.querySelector<HTMLAnchorElement>("nav ul a")?.focus();
+      });
+      return () => {
+        cancelled = true;
+        menuDialog?.close();
+        document.body.style.overflow = previousOverflow;
+        const isDesktop = window.matchMedia("(min-width: 1024px)").matches;
+        if (menuButton?.isConnected && !isDesktop) menuButton.focus();
+      };
+    },
+  );
 
   return (
     <>
@@ -190,7 +199,7 @@ export default function Navbar() {
             aria-hidden="true"
             class="nav-pill-surface pointer-events-none absolute inset-0"
           />
-          <A
+          <a
             href="/"
             aria-label="Mike Angelo home"
             class="nav-pill-brand group relative z-10 font-sans flex items-center min-h-11 gap-2.5 sm:gap-3"
@@ -209,14 +218,14 @@ export default function Navbar() {
             >
               {siteContent.name}
             </span>
-          </A>
+          </a>
 
           <div class="nav-pill-desktop-actions relative z-10 hidden lg:flex items-center gap-2.5">
             <ul class="flex items-center gap-2.5">
               <For each={links}>
                 {(link) => (
                   <li>
-                    <A
+                    <a
                       class="inline-flex items-center px-1.5 py-0.5 leading-tight text-base uppercase tracking-wide transition-colors duration-200 hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black"
                       aria-current={
                         location.pathname === link.slug ? "page" : undefined
@@ -230,7 +239,7 @@ export default function Navbar() {
                       >
                         {link.label}
                       </span>
-                    </A>
+                    </a>
                   </li>
                 )}
               </For>
@@ -264,7 +273,7 @@ export default function Navbar() {
               class="nav-pill-mobile-btn nav-menu-trigger group relative cursor-pointer bg-transparent text-current h-9 w-9 after:absolute after:-inset-1 after:content-[''] transition-colors duration-200 flex items-center justify-center hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black"
               onClick={() => setShowMobileMenu((open) => !open)}
               aria-label="Open navigation menu"
-              aria-expanded={showMobileMenu()}
+              aria-expanded={showMobileMenu() ? "true" : "false"}
               aria-controls="mobile-navigation"
             >
               <MenuGlyph />
@@ -288,7 +297,7 @@ export default function Navbar() {
           <div class="mobile-menu-surface flex h-full w-full flex-col">
             {/* Top header bar aligned subpixel-for-subpixel with <Navbar /> */}
             <header class="flex w-full shrink-0 items-center justify-between border-b border-b-black/15 px-6 py-3 dark:border-b-white/15">
-              <A
+              <a
                 href="/"
                 aria-label="Mike Angelo home"
                 onClick={() => setShowMobileMenu(false)}
@@ -308,7 +317,7 @@ export default function Navbar() {
                 >
                   {siteContent.name}
                 </span>
-              </A>
+              </a>
 
               <button
                 type="button"
@@ -341,7 +350,7 @@ export default function Navbar() {
                           class="mobile-menu-item"
                           style={{ "--menu-index": `${index()}` }}
                         >
-                          <A
+                          <a
                             href={link.slug}
                             aria-current={
                               location.pathname === link.slug
@@ -378,7 +387,7 @@ export default function Navbar() {
                                 class="h-2 w-2 shrink-0 bg-black dark:bg-white"
                               />
                             </Show>
-                          </A>
+                          </a>
                         </li>
                       );
                     }}

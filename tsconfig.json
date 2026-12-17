@@ -6,7 +6,7 @@
     "allowSyntheticDefaultImports": true,
     "esModuleInterop": true,
     "jsx": "preserve",
-    "jsxImportSource": "solid-js",
+    "jsxImportSource": "@solidjs/web",
     "allowJs": true,
     "resolveJsonModule": true,
     "allowImportingTsExtensions": true,
@@ -14,13 +14,13 @@
     "strict": true,
     "skipLibCheck": true,
     "types": [
-        "node",
-        "vinxi/types/client"
+      "node",
+      "vite/client"
     ],
     "isolatedModules": true,
     "paths": {
       "~/*": ["./src/*"]
     }
   },
-  "include": ["src", "app.config.ts"]
+  "include": ["src", "vite.config.ts"]
 }

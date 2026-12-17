@@ -1,11 +1,9 @@
-import { createAsync, useParams } from "@solidjs/router";
+import { useParams } from "@solidjs/router";
 import {
   createEffect,
   createMemo,
   createSignal,
   For,
-  onCleanup,
-  onMount,
   Show,
 } from "solid-js";
 import { H1, H2, SectionHeading } from "~/layout/Headings";
@@ -30,24 +28,10 @@ export default function ProjectPage() {
   const params = useParams();
   const [mainEl, setMainEl] = createSignal<HTMLElement>();
 
-  const projectContent = createAsync(() => fetchProject(params.slug ?? ""), { deferStream: true });
-  const project = () => projectContent()?.project;
-
-  onMount(() => {
-    createEffect(() => {
-      const main = mainEl();
-      const current = project();
-      void videos().length;
-      if (current && main) {
-        onCleanup(
-          observeScrollReveals(
-            main.querySelectorAll<HTMLElement>("[data-reveal='section']"),
-            { staggerMs: 80, animateInView: true },
-          ),
-        );
-      }
-    });
+  const projectContent = createMemo(() => fetchProject(params.slug ?? ""), {
+    deferStream: true,
   });
+  const project = () => projectContent().project;
 
   const [lightboxImg, setLightboxImg] = createSignal<string>();
   const [lightboxAlt, setLightboxAlt] = createSignal<string>();
@@ -81,6 +65,22 @@ export default function ProjectPage() {
 
   const videos = createMemo(() => project() ? getProjectVideos(project()!) : []);
   const videosAtEnd = () => project()?.videoPlacement === "end";
+
+  createEffect(
+    () => ({
+      main: mainEl(),
+      slug: project()?.slug,
+      videoCount: videos().length,
+    }),
+    ({ main, slug }) => {
+      if (slug && main) {
+        return observeScrollReveals(
+          main.querySelectorAll<HTMLElement>("[data-reveal='section']"),
+          { staggerMs: 80, animateInView: true },
+        );
+      }
+    },
+  );
 
   const galleryItems = createMemo<LightboxItem[]>(() => {
     const current = project();
@@ -133,14 +133,17 @@ export default function ProjectPage() {
     setLightboxType(type);
   };
 
-  createEffect(() => {
-    params.slug;
-    setLightboxIndex(0);
-    setLightboxImg(undefined);
-    setLightboxAlt(undefined);
-    setLightboxType(undefined);
-    setMobileMetaOpen(null);
-  });
+  createEffect(
+    () => params.slug,
+    () => {
+      setLightboxIndex(0);
+      setLightboxImg(undefined);
+      setLightboxAlt(undefined);
+      setLightboxType(undefined);
+      setMobileMetaOpen(null);
+    },
+    { defer: true },
+  );
 
   return (
     <>
@@ -185,22 +188,7 @@ export default function ProjectPage() {
         )}
       </Show>
       <div class="w-full">
-        <Show
-          when={project()}
-          keyed
-          fallback={
-            <Show
-              when={projectContent()}
-              fallback={
-                <main id="main-content" class="h-screen flex items-center justify-center" role="status">
-                  Loading…
-                </main>
-              }
-            >
-              <PageNotFound />
-            </Show>
-          }
-        >
+        <Show when={project()} keyed fallback={<PageNotFound />}>
           {(_currentProject) => (
           <main ref={setMainEl} id="main-content" class="w-full">
             <Show when={lightboxImg()}>
@@ -280,7 +268,7 @@ export default function ProjectPage() {
                   <button
                     type="button"
                     aria-label="Project breadcrumbs"
-                    aria-expanded={mobileMetaOpen() === "breadcrumbs"}
+                    aria-expanded={mobileMetaOpen() === "breadcrumbs" ? "true" : "false"}
                     aria-controls="mobile-project-breadcrumbs"
                     onClick={() => toggleMobileMeta("breadcrumbs")}
                     class={`inline-flex min-h-11 items-center gap-1.5 border px-3 py-2 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 ${
@@ -303,7 +291,7 @@ export default function ProjectPage() {
                     <button
                       type="button"
                       aria-label="Project tags"
-                      aria-expanded={mobileMetaOpen() === "tags"}
+                      aria-expanded={mobileMetaOpen() === "tags" ? "true" : "false"}
                       aria-controls="mobile-project-tags"
                       onClick={() => toggleMobileMeta("tags")}
                       class={`inline-flex min-h-11 items-center gap-1.5 border px-3 py-2 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 ${
@@ -456,7 +444,7 @@ export default function ProjectPage() {
               </section>
               <RelatedProjects
                 currentProject={project()!}
-                allProjects={projectContent()?.related || []}
+                allProjects={projectContent().related}
                 maxItems={3}
               />
             </section>
@@ -472,132 +460,135 @@ function KeypointSection(props: {
   projectKeypoints?: PortfolioKeypoint[];
   onOpenMedia: (url: string, alt: string, type: "image" | "video") => void;
 }) {
-  let containerRef: HTMLDivElement | undefined;
+  const [containerEl, setContainerEl] = createSignal<HTMLElement>();
 
-  onMount(() => {
-    if (!containerRef) return;
-    createEffect(() => {
-      if (props.projectKeypoints?.length) {
-        const stopReveals = observeScrollReveals(
-          containerRef!.querySelectorAll<HTMLElement>(".keypoint-box, .keypoint-media"),
-          { staggerMs: 85, animateInView: true },
-        );
+  createEffect(
+    () => ({
+      container: containerEl(),
+      count: props.projectKeypoints?.length ?? 0,
+    }),
+    ({ container, count }) => {
+      if (!container || count === 0) return;
 
-        const stickyCols = Array.from(
-          containerRef!.querySelectorAll<HTMLElement>("[data-sticky-center]"),
-        );
-        const desktopQuery = window.matchMedia("(min-width: 1024px)");
-        const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-        const stickyTopMap = new Map<HTMLElement, number>();
-        const lastOpacityMap = new Map<HTMLElement, number>();
-        let resizeRaf = 0;
-        let scrollRaf = 0;
+      const stopReveals = observeScrollReveals(
+        container.querySelectorAll<HTMLElement>(".keypoint-box, .keypoint-media"),
+        { staggerMs: 85, animateInView: true },
+      );
 
-        const syncStickyFade = () => {
-          scrollRaf = 0;
-          const isDesktop = desktopQuery.matches;
-          const reducedMotion = motionQuery.matches;
+      const stickyCols = Array.from(
+        container.querySelectorAll<HTMLElement>("[data-sticky-center]"),
+      );
+      const desktopQuery = window.matchMedia("(min-width: 1024px)");
+      const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+      const stickyTopMap = new Map<HTMLElement, number>();
+      const lastOpacityMap = new Map<HTMLElement, number>();
+      let resizeRaf = 0;
+      let scrollRaf = 0;
 
-          // Read all bounding rects first to avoid forced synchronous layouts
-          const tops = stickyCols.map((col) => col.getBoundingClientRect().top);
+      const syncStickyFade = () => {
+        scrollRaf = 0;
+        const isDesktop = desktopQuery.matches;
+        const reducedMotion = motionQuery.matches;
 
-          for (let i = 0; i < stickyCols.length; i++) {
-            const col = stickyCols[i];
-            if (!isDesktop || reducedMotion || col.contains(document.activeElement)) {
-              if (lastOpacityMap.get(col) !== 1) {
-                lastOpacityMap.set(col, 1);
-                col.style.removeProperty("opacity");
-              }
-              continue;
+        // Read all bounding rects first to avoid forced synchronous layouts
+        const tops = stickyCols.map((col) => col.getBoundingClientRect().top);
+
+        for (let i = 0; i < stickyCols.length; i++) {
+          const col = stickyCols[i];
+          if (!isDesktop || reducedMotion || col.contains(document.activeElement)) {
+            if (lastOpacityMap.get(col) !== 1) {
+              lastOpacityMap.set(col, 1);
+              col.style.removeProperty("opacity");
             }
+            continue;
+          }
 
-            const stickTop = stickyTopMap.get(col) ?? 96;
-            const currentTop = tops[i];
-            // Only fade out once the end of the row pushes the sticky box upward past stickTop
-            const pushedUp = stickTop - currentTop;
-            let nextOpacity = 1;
-            if (pushedUp > 1) {
-              const fadeDist = Math.max(120, Math.min(240, stickTop - 48));
-              const t = Math.max(0, Math.min(1, pushedUp / fadeDist));
-              // Smoothstep ease out
-              nextOpacity = 1 - t * t * (3 - 2 * t);
-            }
+          const stickTop = stickyTopMap.get(col) ?? 96;
+          const currentTop = tops[i];
+          // Only fade out once the end of the row pushes the sticky box upward past stickTop
+          const pushedUp = stickTop - currentTop;
+          let nextOpacity = 1;
+          if (pushedUp > 1) {
+            const fadeDist = Math.max(120, Math.min(240, stickTop - 48));
+            const t = Math.max(0, Math.min(1, pushedUp / fadeDist));
+            // Smoothstep ease out
+            nextOpacity = 1 - t * t * (3 - 2 * t);
+          }
 
-            const prevOpacity = lastOpacityMap.get(col) ?? 1;
-            if (
-              Math.abs(nextOpacity - prevOpacity) >= 0.004 ||
-              (nextOpacity === 1 && prevOpacity !== 1) ||
-              (nextOpacity === 0 && prevOpacity !== 0)
-            ) {
-              lastOpacityMap.set(col, nextOpacity);
-              if (nextOpacity >= 0.999) {
-                col.style.removeProperty("opacity");
-              } else {
-                col.style.opacity = nextOpacity.toFixed(3);
-              }
+          const prevOpacity = lastOpacityMap.get(col) ?? 1;
+          if (
+            Math.abs(nextOpacity - prevOpacity) >= 0.004 ||
+            (nextOpacity === 1 && prevOpacity !== 1) ||
+            (nextOpacity === 0 && prevOpacity !== 0)
+          ) {
+            lastOpacityMap.set(col, nextOpacity);
+            if (nextOpacity >= 0.999) {
+              col.style.removeProperty("opacity");
+            } else {
+              col.style.opacity = nextOpacity.toFixed(3);
             }
           }
-        };
-
-        const syncStickyCenter = () => {
-          resizeRaf = 0;
-          const isDesktop = desktopQuery.matches;
-          const vh = window.innerHeight || 900;
-          const minTop = 96; // Clear the fixed navbar (6rem)
-          for (const col of stickyCols) {
-            if (!isDesktop) {
-              stickyTopMap.delete(col);
-              col.style.removeProperty("top");
-              continue;
-            }
-            const h = col.offsetHeight;
-            const centeredTop = Math.max(minTop, Math.round((vh - h) / 2));
-            stickyTopMap.set(col, centeredTop);
-            col.style.top = `${centeredTop}px`;
-          }
-          syncStickyFade();
-        };
-
-        const scheduleResize = () => {
-          if (!resizeRaf) resizeRaf = requestAnimationFrame(syncStickyCenter);
-        };
-
-        const scheduleScroll = () => {
-          if (!scrollRaf) scrollRaf = requestAnimationFrame(syncStickyFade);
-        };
-
-        syncStickyCenter();
-        window.addEventListener("scroll", scheduleScroll, { passive: true });
-        window.addEventListener("resize", scheduleResize, { passive: true });
-        desktopQuery.addEventListener("change", scheduleResize);
-        motionQuery.addEventListener("change", scheduleScroll);
-
-        let resizeObserver: ResizeObserver | undefined;
-        if (typeof ResizeObserver !== "undefined" && stickyCols.length > 0) {
-          resizeObserver = new ResizeObserver(scheduleResize);
-          for (const col of stickyCols) resizeObserver.observe(col);
         }
+      };
 
-        onCleanup(() => {
-          stopReveals();
-          if (resizeRaf) cancelAnimationFrame(resizeRaf);
-          if (scrollRaf) cancelAnimationFrame(scrollRaf);
-          window.removeEventListener("scroll", scheduleScroll);
-          window.removeEventListener("resize", scheduleResize);
-          desktopQuery.removeEventListener("change", scheduleResize);
-          motionQuery.removeEventListener("change", scheduleScroll);
-          resizeObserver?.disconnect();
-          for (const col of stickyCols) {
+      const syncStickyCenter = () => {
+        resizeRaf = 0;
+        const isDesktop = desktopQuery.matches;
+        const vh = window.innerHeight || 900;
+        const minTop = 96; // Clear the fixed navbar (6rem)
+        for (const col of stickyCols) {
+          if (!isDesktop) {
+            stickyTopMap.delete(col);
             col.style.removeProperty("top");
-            col.style.removeProperty("opacity");
+            continue;
           }
-        });
+          const h = col.offsetHeight;
+          const centeredTop = Math.max(minTop, Math.round((vh - h) / 2));
+          stickyTopMap.set(col, centeredTop);
+          col.style.top = `${centeredTop}px`;
+        }
+        syncStickyFade();
+      };
+
+      const scheduleResize = () => {
+        if (!resizeRaf) resizeRaf = requestAnimationFrame(syncStickyCenter);
+      };
+
+      const scheduleScroll = () => {
+        if (!scrollRaf) scrollRaf = requestAnimationFrame(syncStickyFade);
+      };
+
+      syncStickyCenter();
+      window.addEventListener("scroll", scheduleScroll, { passive: true });
+      window.addEventListener("resize", scheduleResize, { passive: true });
+      desktopQuery.addEventListener("change", scheduleResize);
+      motionQuery.addEventListener("change", scheduleScroll);
+
+      let resizeObserver: ResizeObserver | undefined;
+      if (typeof ResizeObserver !== "undefined" && stickyCols.length > 0) {
+        resizeObserver = new ResizeObserver(scheduleResize);
+        for (const col of stickyCols) resizeObserver.observe(col);
       }
-    });
-  });
+
+      return () => {
+        stopReveals();
+        if (resizeRaf) cancelAnimationFrame(resizeRaf);
+        if (scrollRaf) cancelAnimationFrame(scrollRaf);
+        window.removeEventListener("scroll", scheduleScroll);
+        window.removeEventListener("resize", scheduleResize);
+        desktopQuery.removeEventListener("change", scheduleResize);
+        motionQuery.removeEventListener("change", scheduleScroll);
+        resizeObserver?.disconnect();
+        for (const col of stickyCols) {
+          col.style.removeProperty("top");
+          col.style.removeProperty("opacity");
+        }
+      };
+    },
+  );
 
   return (
-    <section ref={containerRef} class="flex flex-col gap-12 lg:gap-16 py-8 md:py-12 max-w-[96rem] mx-auto">
+    <section ref={setContainerEl} class="flex flex-col gap-12 lg:gap-16 py-8 md:py-12 max-w-[96rem] mx-auto">
       <For each={props.projectKeypoints}>
         {(keypoint) => (
           <div class={`w-full grid gap-5 lg:gap-10 items-start ${keypoint.media.length ? "lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]" : "max-w-prose"}`}>

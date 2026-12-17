@@ -1,4 +1,4 @@
-import { Title, Meta, Link } from "@solidjs/meta";
+import { Title, Meta, Link, Script } from "@solidjs/meta";
 import { createMemo, Show } from "solid-js";
 import { siteContent } from "~/content/site-content";
 import { buildSchemaGraph } from "~/utils/schema";
@@ -86,10 +86,9 @@ export default function SEO(props: SEOProps) {
       <Meta name="author" content={siteContent.name} />
       <Show when={structuredData()}>
         {(schema) => (
-          <script
-            type="application/ld+json"
-            innerHTML={serializeJsonLd(schema())}
-          />
+          <Script key="json-ld" type="application/ld+json">
+            {serializeJsonLd(schema())}
+          </Script>
         )}
       </Show>
     </>

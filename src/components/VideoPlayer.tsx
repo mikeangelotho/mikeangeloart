@@ -1,4 +1,4 @@
-import { createMemo, createSignal, lazy, onCleanup, onMount, Show, Suspense, Switch, Match } from "solid-js";
+import { createMemo, createSignal, lazy, Loading, onSettled, Show, Switch, Match } from "solid-js";
 import type { Media } from "~/types";
 import { getMediaKind, getVideoPoster, getVimeoEmbedUrl } from "~/utils/media";
 
@@ -10,7 +10,7 @@ export default function VideoPlayer(props: { video: Media; class?: string }) {
   const kind = createMemo(() => getMediaKind(props.video.url, props.video.type));
   const title = () => props.video.title || props.video.altText || "Project video";
 
-  onMount(() => {
+  onSettled(() => {
     if (!("IntersectionObserver" in window)) {
       setReady(true);
       return;
@@ -22,7 +22,7 @@ export default function VideoPlayer(props: { video: Media; class?: string }) {
       }
     }, { rootMargin: "200px" });
     observer.observe(container);
-    onCleanup(() => observer.disconnect());
+    return () => observer.disconnect();
   });
 
   return (
@@ -55,7 +55,7 @@ export default function VideoPlayer(props: { video: Media; class?: string }) {
             />
           </Match>
           <Match when={kind() === "hls"}>
-            <Suspense fallback={
+            <Loading fallback={
               <div class="relative aspect-video w-full bg-black" role="status">
                 <Show when={getVideoPoster(props.video)}>
                   {(poster) => <img src={poster()} alt="" class="h-full w-full object-contain" />}
@@ -64,7 +64,7 @@ export default function VideoPlayer(props: { video: Media; class?: string }) {
               </div>
             }>
               <VideoJSPlayer video={props.video} />
-            </Suspense>
+            </Loading>
           </Match>
           <Match when={kind() !== "vimeo" && kind() !== "hls"}>
             <video

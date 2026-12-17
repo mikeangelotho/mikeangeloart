@@ -3,19 +3,15 @@ import {
   createMemo,
   createSignal,
   For,
-  lazy,
-  onCleanup,
-  onMount,
+  onSettled,
   Show,
-  Suspense,
 } from "solid-js";
-import { A, createAsync } from "@solidjs/router";
 import ActionIcon from "~/components/ActionIcon";
 import CardDitherGlow from "~/components/CardDitherGlow";
 import CardImageSlideshow, {
   buildProjectCardSlides,
 } from "~/components/CardImageSlideshow";
-import {
+import DitheredLogo3d, {
   setDitherLogoDissolve,
   type DitherLogoDissolveState,
 } from "~/components/DitheredLogo3d";
@@ -31,8 +27,6 @@ import {
   HERO_INTRO_SCROLL_START,
 } from "~/utils/scroll-navigation";
 import { observeScrollReveals } from "~/utils/scroll-reveal";
-
-const DitheredLogo3d = lazy(() => import("~/components/DitheredLogo3d"));
 
 const TOP_ANCHORED_SLUGS = new Set([
   "samantha-the-teaching-bcba",
@@ -77,19 +71,19 @@ export default function Home() {
   const [buildsGridEl, setBuildsGridEl] = createSignal<HTMLUListElement>();
   const logoDissolveState: DitherLogoDissolveState = { value: 0 };
 
-  const portfolioCollection = createAsync(() => fetchPortfolio(), {
+  const portfolioCollection = createMemo(() => fetchPortfolio(), {
     deferStream: true,
   });
-  const personalProjectTeasers = createAsync(
+  const personalProjectTeasers = createMemo(
     () => fetchPersonalProjectTeasers(),
     { deferStream: true },
   );
 
   const featuredCaseStudies = createMemo(() =>
-    (portfolioCollection() ?? []).slice(0, 4),
+    portfolioCollection().slice(0, 4),
   );
 
-  onMount(() => {
+  onSettled(() => {
     const motionPreference = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
     );
@@ -229,31 +223,7 @@ export default function Home() {
       { staggerMs: 90 },
     );
 
-    createEffect(() => {
-      const grid = workGridEl();
-      if (featuredCaseStudies().length > 0 && grid) {
-        onCleanup(
-          observeScrollReveals(
-            grid.querySelectorAll<HTMLElement>("[data-reveal='work-card']"),
-            { staggerMs: 110, animateInView: true },
-          ),
-        );
-      }
-    });
-
-    createEffect(() => {
-      const grid = buildsGridEl();
-      if ((personalProjectTeasers()?.length ?? 0) > 0 && grid) {
-        onCleanup(
-          observeScrollReveals(
-            grid.querySelectorAll<HTMLElement>("[data-reveal='build-card']"),
-            { staggerMs: 110, animateInView: true },
-          ),
-        );
-      }
-    });
-
-    onCleanup(() => {
+    return () => {
       cancelAnimationFrame(scrollFrame);
       window.removeEventListener("scroll", scheduleScroll);
       window.removeEventListener("resize", scheduleScroll);
@@ -261,8 +231,32 @@ export default function Home() {
       introPanel.removeEventListener("focusout", updateIntro);
       motionPreference.removeEventListener("change", updateIntro);
       stopStaticReveals();
-    });
+    };
   });
+
+  createEffect(
+    () => ({ grid: workGridEl(), count: featuredCaseStudies().length }),
+    ({ grid, count }) => {
+      if (count > 0 && grid) {
+        return observeScrollReveals(
+          grid.querySelectorAll<HTMLElement>("[data-reveal='work-card']"),
+          { staggerMs: 110, animateInView: true },
+        );
+      }
+    },
+  );
+
+  createEffect(
+    () => ({ grid: buildsGridEl(), count: personalProjectTeasers().length }),
+    ({ grid, count }) => {
+      if (count > 0 && grid) {
+        return observeScrollReveals(
+          grid.querySelectorAll<HTMLElement>("[data-reveal='build-card']"),
+          { staggerMs: 110, animateInView: true },
+        );
+      }
+    },
+  );
 
   return (
     <>
@@ -316,20 +310,18 @@ export default function Home() {
           aria-hidden="true"
           class="home-intro-stage pointer-events-none w-full home-intro-height fixed top-0 left-0 -z-10"
         >
-          <Suspense>
-            <div
-              ref={introLogoRef}
-              class="home-intro-logo--dither home-intro-height w-full flex justify-center items-center relative z-10 overflow-hidden"
-              style={{ "--intro-progress": "0" }}
-            >
-              <div class="relative h-full w-full">
-                <DitheredLogo3d
-                  model="/hero/MA_Logo_3D.glb"
-                  dissolveState={logoDissolveState}
-                />
-              </div>
+          <div
+            ref={introLogoRef}
+            class="home-intro-logo--dither home-intro-height w-full flex justify-center items-center relative z-10 overflow-hidden"
+            style={{ "--intro-progress": "0" }}
+          >
+            <div class="relative h-full w-full">
+              <DitheredLogo3d
+                model="/hero/MA_Logo_3D.glb"
+                dissolveState={logoDissolveState}
+              />
             </div>
-          </Suspense>
+          </div>
         </section>
 
         {/* Flow spacer reserving the hero viewport height while the hero copy stays pinned in place */}
@@ -387,12 +379,12 @@ export default function Home() {
                   >
                     <span class="eq-link eq-link--hero">Selected Work</span>
                   </a>
-                  <A
+                  <a
                     href="/personal"
                     class="group inline-flex min-h-11 items-end text-base font-bold text-black dark:text-white focus-visible:outline-2 focus-visible:outline-offset-4"
                   >
                     <span class="eq-link eq-link--hero">Builds &amp; AI</span>
-                  </A>
+                  </a>
                 </div>
               </div>
             </div>
@@ -449,14 +441,14 @@ export default function Home() {
                           <div class="card-info-overlay flex flex-col justify-between gap-7 border-t border-black/15 p-6 dark:border-white/15 sm:p-7 md:border-t-0 md:border-l lg:p-9">
                             <div class="flex flex-col gap-5">
                               <h3 class="type-heading text-black dark:text-white">
-                                <A
+                                <a
                                   href={`/projects/${project.slug}`}
                                   class="group inline-block focus-visible:outline-2 focus-visible:outline-offset-4"
                                 >
                                   <span class="eq-link eq-link--hover-only">
                                     {project.title}
                                   </span>
-                                </A>
+                                </a>
                               </h3>
                               <div class="flex flex-col gap-2.5">
                                 <p class="max-w-[44ch] text-base leading-relaxed text-black/80 dark:text-white/80">
@@ -476,7 +468,7 @@ export default function Home() {
                             </div>
 
                             <div class="flex items-center">
-                              <A
+                              <a
                                 href={`/projects/${project.slug}`}
                                 aria-label={`View Project: ${project.title}`}
                                 class="group inline-flex min-h-11 items-center gap-2 text-base font-medium uppercase tracking-[0.08em] text-black/75 transition-colors hover:text-black focus-visible:outline-2 focus-visible:outline-offset-4 dark:text-white/75 dark:hover:text-white"
@@ -489,7 +481,7 @@ export default function Home() {
                                   size={16}
                                   class="mb-1.5 motion-safe:transition-transform motion-safe:duration-200 motion-safe:group-hover:translate-x-1"
                                 />
-                              </A>
+                              </a>
                             </div>
                           </div>
                         </div>
@@ -503,12 +495,12 @@ export default function Home() {
                 data-reveal="section"
                 class="flex justify-center py-14 sm:py-16"
               >
-                <A
+                <a
                   href="/projects"
                   class="group inline-flex min-h-11 items-center text-base font-medium uppercase tracking-[0.08em] text-black dark:text-white focus-visible:outline-2 focus-visible:outline-offset-4"
                 >
                   <span class="eq-link eq-link--hero">View all work</span>
-                </A>
+                </a>
               </div>
             </div>
           </section>
@@ -529,7 +521,7 @@ export default function Home() {
                   Software &amp; Creative Tech
                 </h2>
               </header>
-              <Show when={personalProjectTeasers()?.length}>
+              <Show when={personalProjectTeasers().length > 0}>
                 <ul
                   ref={setBuildsGridEl}
                   class="flex flex-col gap-14 sm:gap-16"
@@ -561,7 +553,7 @@ export default function Home() {
                             <div class="flex flex-col gap-4">
                               <div class="flex flex-col gap-2.5">
                                 <h3 class="type-heading text-black dark:text-white">
-                                  <A
+                                  <a
                                     href={`/personal#${project.id}`}
                                     aria-describedby={`home-project-summary-${project.id}`}
                                     class="group inline-block focus-visible:outline-2 focus-visible:outline-offset-4"
@@ -569,7 +561,7 @@ export default function Home() {
                                     <span class="eq-link eq-link--hover-only">
                                       {project.title}
                                     </span>
-                                  </A>
+                                  </a>
                                 </h3>
                                 <p class="inline-flex w-fit items-center gap-2 border border-black/15 bg-black/[0.03] px-2.5 py-1 text-xs leading-snug font-medium text-black/75 dark:border-white/15 dark:bg-white/[0.04] dark:text-white/80">
                                   <span
@@ -596,7 +588,7 @@ export default function Home() {
                             </div>
 
                             <div class="flex flex-wrap items-center justify-between gap-3">
-                              <A
+                              <a
                                 href={`/personal#${project.id}`}
                                 aria-label={`View Build: ${project.title}`}
                                 class="group inline-flex min-h-11 items-center gap-2 text-base font-medium uppercase tracking-[0.08em] text-black/75 transition-colors hover:text-black focus-visible:outline-2 focus-visible:outline-offset-4 dark:text-white/75 dark:hover:text-white"
@@ -609,7 +601,7 @@ export default function Home() {
                                   size={16}
                                   class="mb-1.5 motion-safe:transition-transform motion-safe:duration-200 motion-safe:group-hover:translate-x-1"
                                 />
-                              </A>
+                              </a>
                               <Show
                                 when={project.link}
                                 fallback={
@@ -672,12 +664,12 @@ export default function Home() {
                 data-reveal="section"
                 class="flex justify-center py-14 sm:py-16"
               >
-                <A
+                <a
                   href="/personal"
                   class="group inline-flex min-h-11 items-center text-base font-medium uppercase tracking-[0.08em] text-black dark:text-white focus-visible:outline-2 focus-visible:outline-offset-4"
                 >
                   <span class="eq-link eq-link--hero">View all builds</span>
-                </A>
+                </a>
               </div>
             </div>
           </section>

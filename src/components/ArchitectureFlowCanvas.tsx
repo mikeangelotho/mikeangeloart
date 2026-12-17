@@ -1,4 +1,4 @@
-import { For, createEffect, onCleanup, onMount } from "solid-js";
+import { For, createEffect, onSettled } from "solid-js";
 import type { SystemArchitecture } from "~/content/content-model";
 
 interface NodeRect {
@@ -111,8 +111,9 @@ export default function ArchitectureFlowCanvas(props: {
 }) {
   let containerRef!: HTMLDivElement;
   let canvasRef!: HTMLCanvasElement;
+  let renderFn: (() => void) | undefined;
 
-  onMount(() => {
+  onSettled(() => {
     const ctx = canvasRef.getContext("2d");
     if (!ctx) return;
 
@@ -311,20 +312,25 @@ export default function ArchitectureFlowCanvas(props: {
       if (!cancelled) resizeAndRender();
     });
 
-    createEffect(() => {
-      void props.architecture.steps;
-      void props.active;
-      resizeAndRender();
-    });
+    renderFn = resizeAndRender;
+    resizeAndRender();
 
-    onCleanup(() => {
+    return () => {
       cancelled = true;
+      renderFn = undefined;
       if (resizeRaf) cancelAnimationFrame(resizeRaf);
       themeObserver.disconnect();
       resizeObserver.disconnect();
       canvasRef.removeEventListener("pointermove", onPointerMove);
-    });
+    };
   });
+
+  createEffect(
+    () => [props.architecture.steps, props.active] as const,
+    () => {
+      renderFn?.();
+    },
+  );
 
   return (
     <div

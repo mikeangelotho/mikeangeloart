@@ -1,4 +1,4 @@
-import { For, Match, Switch, onCleanup, onMount } from "solid-js";
+import { For, Match, Switch, onSettled } from "solid-js";
 import ActionIcon from "~/components/ActionIcon";
 import SEO from "~/components/SEO";
 import { siteContent as site } from "~/content/site-content";
@@ -218,9 +218,9 @@ function OfficialAppIcon(props: { item: AppStackItem }) {
 export default function About() {
   let windowBodyRef!: HTMLDivElement;
 
-  onMount(() => {
+  onSettled(() => {
     if (!windowBodyRef) return;
-    const stopReveals = observeScrollReveals(
+    return observeScrollReveals(
       windowBodyRef.querySelectorAll<HTMLElement>("[data-reveal='section']"),
       {
         root: windowBodyRef,
@@ -229,7 +229,6 @@ export default function About() {
         animateInView: true,
       },
     );
-    onCleanup(stopReveals);
   });
 
   const aboutUrl = `${site.url.replace(/\/$/, "")}/about`;
@@ -298,7 +297,7 @@ export default function About() {
           <div
             ref={windowBodyRef}
             data-lenis-prevent
-            tabIndex={0}
+            tabindex={0}
             aria-label="About window content"
             class="about-window-body flex min-h-0 flex-1 flex-col gap-10 overflow-y-auto overscroll-contain p-6 select-text focus-visible:outline-2 focus-visible:outline-offset-[-2px] sm:gap-12 sm:p-8 lg:p-10"
           >

@@ -1,5 +1,5 @@
 import { useLocation } from "@solidjs/router";
-import { createEffect, createSignal, onCleanup, onMount } from "solid-js";
+import { createEffect, createSignal, onSettled } from "solid-js";
 import BackToTop from "~/components/BackToTop";
 import Icon from "~/components/Icon";
 import ThemeToggle from "~/components/ThemeToggle";
@@ -10,24 +10,24 @@ export default function Footer() {
   const location = useLocation();
   const [nearBottom, setNearBottom] = createSignal(false);
 
-  onMount(() => {
-    let rafId = 0;
+  let rafId = 0;
+  let mounted = false;
 
-    createEffect(() => {
-      if (footerEl) footerEl.inert = !nearBottom();
-    });
+  const checkProximity = () => {
+    rafId = 0;
+    if (!mounted) return;
+    const scrollHeight = document.documentElement.scrollHeight;
+    const distanceFromBottom =
+      scrollHeight - (window.scrollY + window.innerHeight);
+    setNearBottom(distanceFromBottom <= 160);
+  };
 
-    const checkProximity = () => {
-      rafId = 0;
-      const scrollHeight = document.documentElement.scrollHeight;
-      const distanceFromBottom = scrollHeight - (window.scrollY + window.innerHeight);
-      setNearBottom(distanceFromBottom <= 160);
-    };
+  const scheduleCheck = () => {
+    if (mounted && !rafId) rafId = requestAnimationFrame(checkProximity);
+  };
 
-    const scheduleCheck = () => {
-      if (!rafId) rafId = requestAnimationFrame(checkProximity);
-    };
-
+  onSettled(() => {
+    mounted = true;
     window.addEventListener("scroll", scheduleCheck, { passive: true });
     window.addEventListener("resize", scheduleCheck, { passive: true });
 
@@ -37,25 +37,36 @@ export default function Footer() {
       resizeObserver.observe(document.body);
     }
 
-    createEffect(() => {
-      location.pathname;
-      scheduleCheck();
-    });
-
     checkProximity();
 
-    onCleanup(() => {
+    return () => {
+      mounted = false;
       cancelAnimationFrame(rafId);
+      rafId = 0;
       window.removeEventListener("scroll", scheduleCheck);
       window.removeEventListener("resize", scheduleCheck);
       resizeObserver?.disconnect();
-    });
+    };
   });
+
+  createEffect(
+    () => nearBottom(),
+    (isNear) => {
+      if (footerEl) footerEl.inert = !isNear;
+    },
+  );
+
+  createEffect(
+    () => location.pathname,
+    () => {
+      scheduleCheck();
+    },
+  );
 
   return (
     <footer
       ref={footerEl}
-      aria-hidden={!nearBottom()}
+      aria-hidden={!nearBottom() ? "true" : "false"}
       inert={!nearBottom() ? true : undefined}
       class={`fixed inset-x-0 bottom-0 z-40 w-full border-t border-black/15 bg-canvas text-black transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] dark:border-white/15 dark:text-white ${
         nearBottom()

@@ -1,7 +1,19 @@
-import { onMount, onCleanup, createContext, useContext, createSignal, createEffect } from "solid-js";
+import {
+  createContext,
+  useContext,
+  createSignal,
+  createEffect,
+  onSettled,
+} from "solid-js";
+import type { JSX } from "@solidjs/web";
 import { useIsRouting, useLocation, useNavigate } from "@solidjs/router";
 import Lenis from "lenis";
-import { anchorDestination, findAnchor, focusScrollTarget, synchronizeScroll } from "~/utils/scroll-navigation";
+import {
+  anchorDestination,
+  findAnchor,
+  focusScrollTarget,
+  synchronizeScroll,
+} from "~/utils/scroll-navigation";
 
 type RafCallback = (time: number, delta: number) => void;
 
@@ -11,13 +23,13 @@ interface LenisContextValue {
   scrollToTop: () => void;
 }
 
-const LenisContext = createContext<LenisContextValue>();
+const LenisContext = createContext<LenisContextValue | null>(null);
 
 export function useLenis() {
   return useContext(LenisContext);
 }
 
-export default function LenisProvider(props: { children: any }) {
+export default function LenisProvider(props: { children: JSX.Element }) {
   const [lenisInstance, setLenisInstance] = createSignal<Lenis | null>(null);
   const location = useLocation();
   const navigate = useNavigate();
@@ -75,7 +87,11 @@ export default function LenisProvider(props: { children: any }) {
     syncRafLoop();
   };
 
-  const scrollTo = (target: HTMLElement | number, immediate = false, focus = true) => {
+  const scrollTo = (
+    target: HTMLElement | number,
+    immediate = false,
+    focus = true,
+  ) => {
     const scrolling = lenisInstance();
     if (!scrolling) return;
     synchronizeScroll(scrolling);
@@ -123,10 +139,13 @@ export default function LenisProvider(props: { children: any }) {
 
   const publishAnchorUrl = (destination: URL, replace = false) => {
     if (destination.href === window.location.href) return;
-    if (replace) window.history.replaceState(window.history.state, "", destination);
+    if (replace)
+      window.history.replaceState(window.history.state, "", destination);
     else window.history.pushState(undefined, "", destination);
     // Notify the router without its unconditional native scrollIntoView for hashes.
-    window.dispatchEvent(new PopStateEvent("popstate", { state: window.history.state }));
+    window.dispatchEvent(
+      new PopStateEvent("popstate", { state: window.history.state }),
+    );
   };
 
   const scrollToTop = () => {
@@ -138,7 +157,7 @@ export default function LenisProvider(props: { children: any }) {
     scrollTo(0);
   };
 
-  onMount(() => {
+  onSettled(() => {
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     reducedMotion = motion.matches;
     const lenis = new Lenis({
@@ -153,18 +172,32 @@ export default function LenisProvider(props: { children: any }) {
     });
     setLenisInstance(lenis);
 
-    const removeScrollHandoff = lenis.on("virtual-scroll", ({ deltaX, deltaY, event }) => {
-      if (deltaX || deltaY) {
-        cancelAnchorWait();
-        wakeRaf();
-      }
-      if (event.ctrlKey || lenis.isScrolling !== "smooth" || deltaX === 0 || Math.abs(deltaX) < Math.abs(deltaY)) return;
-      const isHorizontalScroller = event.composedPath().some((node) =>
-        node instanceof HTMLElement && node.hasAttribute("data-lenis-prevent-horizontal"),
-      );
-      // End vertical inertia before a native horizontal or diagonal gesture takes over.
-      if (isHorizontalScroller) lenis.scrollTo(lenis.actualScroll, { immediate: true });
-    });
+    const removeScrollHandoff = lenis.on(
+      "virtual-scroll",
+      ({ deltaX, deltaY, event }) => {
+        if (deltaX || deltaY) {
+          cancelAnchorWait();
+          wakeRaf();
+        }
+        if (
+          event.ctrlKey ||
+          lenis.isScrolling !== "smooth" ||
+          deltaX === 0 ||
+          Math.abs(deltaX) < Math.abs(deltaY)
+        )
+          return;
+        const isHorizontalScroller = event
+          .composedPath()
+          .some(
+            (node) =>
+              node instanceof HTMLElement &&
+              node.hasAttribute("data-lenis-prevent-horizontal"),
+          );
+        // End vertical inertia before a native horizontal or diagonal gesture takes over.
+        if (isHorizontalScroller)
+          lenis.scrollTo(lenis.actualScroll, { immediate: true });
+      },
+    );
 
     const handleNativeScrollWake = () => wakeRaf(160);
 
@@ -177,16 +210,38 @@ export default function LenisProvider(props: { children: any }) {
     motion.addEventListener("change", handleMotionChange);
 
     const handleAnchorClick = (event: MouseEvent) => {
-      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      const anchor = event.composedPath().find((node): node is HTMLAnchorElement => node instanceof HTMLAnchorElement);
-      if (!anchor || anchor.hasAttribute("download") || anchor.hasAttribute("data-native-scroll") ||
-        (anchor.target && anchor.target !== "_self") || anchor.rel.split(/\s+/).includes("external")) return;
-      const destination = anchorDestination(anchor.getAttribute("href") || "", window.location.href);
+      if (
+        event.defaultPrevented ||
+        event.button !== 0 ||
+        event.metaKey ||
+        event.ctrlKey ||
+        event.shiftKey ||
+        event.altKey
+      )
+        return;
+      const anchor = event
+        .composedPath()
+        .find((node): node is HTMLAnchorElement => node instanceof HTMLAnchorElement);
+      if (
+        !anchor ||
+        anchor.hasAttribute("download") ||
+        anchor.hasAttribute("data-native-scroll") ||
+        (anchor.target && anchor.target !== "_self") ||
+        anchor.rel.split(/\s+/).includes("external")
+      )
+        return;
+      const destination = anchorDestination(
+        anchor.getAttribute("href") || "",
+        window.location.href,
+      );
       if (!destination) return;
       event.preventDefault();
       cancelAnchorWait();
       synchronizeScroll(lenis);
-      if (destination.pathname === window.location.pathname && destination.search === window.location.search) {
+      if (
+        destination.pathname === window.location.pathname &&
+        destination.search === window.location.search
+      ) {
         pendingRouteAnchor = undefined;
         publishAnchorUrl(destination, anchor.hasAttribute("replace"));
         scrollToAnchor(destination.hash);
@@ -215,11 +270,28 @@ export default function LenisProvider(props: { children: any }) {
       });
     };
     const handleScrollKey = (event: KeyboardEvent) => {
-      if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey ||
-        !["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "].includes(event.key)) return;
+      if (
+        event.defaultPrevented ||
+        event.metaKey ||
+        event.ctrlKey ||
+        event.altKey ||
+        ![
+          "ArrowUp",
+          "ArrowDown",
+          "PageUp",
+          "PageDown",
+          "Home",
+          "End",
+          " ",
+        ].includes(event.key)
+      )
+        return;
       const target = event.target instanceof HTMLElement ? event.target : null;
-      if (target?.closest("input, textarea, select, [contenteditable='true']") ||
-        (event.key === " " && target?.closest("button, a"))) return;
+      if (
+        target?.closest("input, textarea, select, [contenteditable='true']") ||
+        (event.key === " " && target?.closest("button, a"))
+      )
+        return;
       cancelAnchorWait();
       if (lenis.isScrolling === "smooth") synchronizeScroll(lenis);
     };
@@ -255,7 +327,7 @@ export default function LenisProvider(props: { children: any }) {
     mounted = true;
     syncRafLoop();
 
-    onCleanup(() => {
+    return () => {
       mounted = false;
       rafStep = undefined;
       stopRafLoop();
@@ -271,47 +343,58 @@ export default function LenisProvider(props: { children: any }) {
       motion.removeEventListener("change", handleMotionChange);
       lenis.destroy();
       callbacks.clear();
-    });
+    };
   });
 
-  createEffect(() => {
-    const pathname = location.pathname;
-    const scrolling = lenisInstance();
-    if (!scrolling || isRouting()) return;
-    const initial = lastPath === undefined;
-    const changed = lastPath !== pathname;
-    lastPath = pathname;
-    if (historyNavigation) {
-      synchronizeScroll(scrolling);
-      historyNavigation = false;
-    } else if (pendingRouteAnchor?.pathname === pathname && pendingRouteAnchor.search === location.search) {
-      const destination = pendingRouteAnchor;
-      pendingRouteAnchor = undefined;
-      publishAnchorUrl(destination, true);
-      scrollToAnchor(destination.hash);
-    } else if (changed) {
-      cancelAnchorWait();
-      pendingRouteAnchor = undefined;
-      if (window.location.hash) scrollToAnchor(window.location.hash, initial);
-      else if (initial) synchronizeScroll(scrolling);
-      else scrollTo(0, true, false);
-    }
-  });
+  createEffect(
+    () => ({
+      pathname: location.pathname,
+      search: location.search,
+      scrolling: lenisInstance(),
+      routing: isRouting(),
+    }),
+    ({ pathname, search, scrolling, routing }) => {
+      if (!scrolling || routing) return;
+      const initial = lastPath === undefined;
+      const changed = lastPath !== pathname;
+      lastPath = pathname;
+      if (historyNavigation) {
+        synchronizeScroll(scrolling);
+        historyNavigation = false;
+      } else if (
+        pendingRouteAnchor?.pathname === pathname &&
+        pendingRouteAnchor.search === search
+      ) {
+        const destination = pendingRouteAnchor;
+        pendingRouteAnchor = undefined;
+        publishAnchorUrl(destination, true);
+        scrollToAnchor(destination.hash);
+      } else if (changed) {
+        cancelAnchorWait();
+        pendingRouteAnchor = undefined;
+        if (window.location.hash) scrollToAnchor(window.location.hash, initial);
+        else if (initial) synchronizeScroll(scrolling);
+        else scrollTo(0, true, false);
+      }
+    },
+  );
 
   return (
-    <LenisContext.Provider value={{
-      lenis: lenisInstance,
-      scrollToTop,
-      registerCallback: (callback) => {
-        callbacks.add(callback);
-        syncRafLoop();
-        return () => {
-          callbacks.delete(callback);
+    <LenisContext
+      value={{
+        lenis: lenisInstance,
+        scrollToTop,
+        registerCallback: (callback) => {
+          callbacks.add(callback);
           syncRafLoop();
-        };
-      },
-    }}>
+          return () => {
+            callbacks.delete(callback);
+            syncRafLoop();
+          };
+        },
+      }}
+    >
       {props.children}
-    </LenisContext.Provider>
+    </LenisContext>
   );
 }

@@ -1,4 +1,4 @@
-import { createEffect, createSignal, For, onCleanup, onMount, Show } from "solid-js";
+import { createEffect, createSignal, For, onSettled, Show } from "solid-js";
 import { Lightbox } from "~/components/Lightbox";
 import { MediaCluster } from "~/components/MediaCluster";
 import { Picture } from "~/components/Picture";
@@ -19,13 +19,12 @@ function MosaicArtwork(props: { item: MosaicItem; onOpen: (item: MosaicItem) => 
     }
   };
 
-  onMount(() => {
+  onSettled(() => {
     // Media errors do not bubble, so capture video errors on the preview button.
     const handleError = (event: Event) => {
       if (event.target instanceof HTMLVideoElement) setFailed(true);
     };
     button.addEventListener("error", handleError, true);
-    onCleanup(() => button.removeEventListener("error", handleError, true));
 
     // SSR media can finish loading before Solid attaches its error handlers.
     // A failed optional Picture source still needs its original-image fallback.
@@ -37,6 +36,8 @@ function MosaicArtwork(props: { item: MosaicItem; onOpen: (item: MosaicItem) => 
       if (!hasAlternativeSource || displayedSource === originalSource) setFailed(true);
     }
     if (button.querySelector("video")?.error) setFailed(true);
+
+    return () => button.removeEventListener("error", handleError, true);
   });
 
   return (
@@ -102,18 +103,16 @@ export default function CreativeMosaic(props: { items: readonly MosaicItem[] }) 
     setSelectedSource(item.src);
   };
 
-  onMount(() => {
-    createEffect(() => {
-      const grid = gridEl();
-      if (props.items.length > 0 && grid) {
-        onCleanup(
-          observeScrollReveals(grid.querySelectorAll<HTMLElement>("figure"), {
-            staggerMs: 65,
-          }),
-        );
+  createEffect(
+    () => ({ grid: gridEl(), count: props.items.length }),
+    ({ grid, count }) => {
+      if (count > 0 && grid) {
+        return observeScrollReveals(grid.querySelectorAll<HTMLElement>("figure"), {
+          staggerMs: 65,
+        });
       }
-    });
-  });
+    },
+  );
 
   return (
     <>

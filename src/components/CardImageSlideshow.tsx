@@ -1,12 +1,10 @@
-import { A } from "@solidjs/router";
 import {
   For,
   Show,
   createEffect,
   createMemo,
   createSignal,
-  onCleanup,
-  onMount,
+  onSettled,
 } from "solid-js";
 import ActionIcon from "~/components/ActionIcon";
 import { Picture } from "~/components/Picture";
@@ -117,7 +115,10 @@ export default function CardImageSlideshow(props: {
   const [hasBeenVisible, setHasBeenVisible] = createSignal(false);
   const [paused, setPaused] = createSignal(false);
   const [manualTick, setManualTick] = createSignal(0);
+  const [reducedMotion, setReducedMotion] = createSignal(false);
+  const [docHidden, setDocHidden] = createSignal(false);
 
+  let firstAdvanceDone = false;
   let suppressNextClick = false;
   let touchStartX = 0;
   let touchStartY = 0;
@@ -200,10 +201,10 @@ export default function CardImageSlideshow(props: {
     setManualTick((n) => n + 1);
   };
 
-  onMount(() => {
+  onSettled(() => {
     const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const [reducedMotion, setReducedMotion] = createSignal(motionQuery.matches);
-    const [docHidden, setDocHidden] = createSignal(document.hidden);
+    setReducedMotion(motionQuery.matches);
+    setDocHidden(document.hidden);
 
     const onMotionChange = () => {
       setReducedMotion(motionQuery.matches);
@@ -307,49 +308,73 @@ export default function CardImageSlideshow(props: {
       setHasBeenVisible(true);
     }
 
-    let firstAdvanceDone = false;
-    let resetTimer: number | undefined;
+    return () => {
+      preloadObserver?.disconnect();
+      visibilityObserver?.disconnect();
+      motionQuery.removeEventListener("change", onMotionChange);
+      document.removeEventListener("visibilitychange", onVisibilityChange);
+      rootRef.removeEventListener("pointerenter", onPause);
+      rootRef.removeEventListener("pointerleave", onResume);
+      rootRef.removeEventListener("focusin", onPause);
+      rootRef.removeEventListener("focusout", onFocusOut);
+      rootRef.removeEventListener("wheel", onWheel);
+      rootRef.removeEventListener("touchstart", onTouchStart);
+      rootRef.removeEventListener("touchend", onTouchEnd);
+      rootRef.removeEventListener("touchcancel", onTouchCancel);
+    };
+  });
 
-    // Dedicated effect for seamless clone-to-0 snap so pause/visibility toggles
-    // never leave trackIndex stranded on the tail clone.
-    createEffect(() => {
-      const total = count();
-      const idx = trackIndex();
+  // Dedicated effect for seamless clone-to-0 snap so pause/visibility toggles
+  // never leave trackIndex stranded on the tail clone.
+  createEffect(
+    () => ({ total: count(), idx: trackIndex() }),
+    ({ total, idx }) => {
       if (total > 1 && idx === total) {
-        resetTimer = window.setTimeout(() => {
-          resetTimer = undefined;
+        const timer = window.setTimeout(() => {
           setInstant(true);
           setTrackIndex(0);
         }, TRANSITION_MS + 40);
-        onCleanup(() => {
-          if (resetTimer !== undefined) {
-            window.clearTimeout(resetTimer);
-            resetTimer = undefined;
-          }
-        });
+        return () => window.clearTimeout(timer);
       }
-    });
+    },
+  );
 
-    // Auto-advance timer effect
-    createEffect(() => {
-      const total = count();
-      const idx = trackIndex();
-      // Restart timer cadence whenever the user manually changes slides
-      void manualTick();
-
+  // Auto-advance timer effect
+  createEffect(
+    () => ({
+      total: count(),
+      idx: trackIndex(),
+      tick: manualTick(),
+      isVisible: visible(),
+      isPaused: paused(),
+      reduced: reducedMotion(),
+      hidden: docHidden(),
+      intervalMs: props.intervalMs,
+      staggerIndex: props.staggerIndex,
+    }),
+    ({
+      total,
+      idx,
+      isVisible,
+      isPaused,
+      reduced,
+      hidden,
+      intervalMs,
+      staggerIndex,
+    }) => {
       if (
         total <= 1 ||
         idx === total ||
-        !visible() ||
-        paused() ||
-        reducedMotion() ||
-        docHidden()
+        !isVisible ||
+        isPaused ||
+        reduced ||
+        hidden
       ) {
         return;
       }
 
-      const baseInterval = props.intervalMs ?? SLIDE_INTERVAL_MS;
-      const stagger = ((props.staggerIndex ?? 0) % 4) * 750;
+      const baseInterval = intervalMs ?? SLIDE_INTERVAL_MS;
+      const stagger = ((staggerIndex ?? 0) % 4) * 750;
       const delay = firstAdvanceDone
         ? baseInterval
         : Math.max(1800, 1900 + stagger);
@@ -363,25 +388,9 @@ export default function CardImageSlideshow(props: {
         });
       }, delay);
 
-      onCleanup(() => window.clearTimeout(timer));
-    });
-
-    onCleanup(() => {
-      if (resetTimer !== undefined) window.clearTimeout(resetTimer);
-      preloadObserver?.disconnect();
-      visibilityObserver?.disconnect();
-      motionQuery.removeEventListener("change", onMotionChange);
-      document.removeEventListener("visibilitychange", onVisibilityChange);
-      rootRef.removeEventListener("pointerenter", onPause);
-      rootRef.removeEventListener("pointerleave", onResume);
-      rootRef.removeEventListener("focusin", onPause);
-      rootRef.removeEventListener("focusout", onFocusOut);
-      rootRef.removeEventListener("wheel", onWheel);
-      rootRef.removeEventListener("touchstart", onTouchStart);
-      rootRef.removeEventListener("touchend", onTouchEnd);
-      rootRef.removeEventListener("touchcancel", onTouchCancel);
-    });
-  });
+      return () => window.clearTimeout(timer);
+    },
+  );
 
   const labelText = () => props.label || "Project";
 
@@ -432,9 +441,9 @@ export default function CardImageSlideshow(props: {
       {/* Sibling navigation link covering the image frame (keeps control buttons outside <a>) */}
       <Show when={props.href}>
         {(href) => (
-          <A
+          <a
             href={href()}
-            tabIndex={-1}
+            tabindex={-1}
             aria-hidden="true"
             onClick={(event) => {
               if (suppressNextClick) {
@@ -485,7 +494,7 @@ export default function CardImageSlideshow(props: {
                 <button
                   type="button"
                   role="tab"
-                  aria-selected={isSelected()}
+                  aria-selected={isSelected() ? "true" : "false"}
                   aria-label={`Show ${labelText()} slide ${index() + 1} of ${count()}`}
                   onClick={(event) => {
                     event.stopPropagation();

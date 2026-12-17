@@ -1,4 +1,4 @@
-import { createSignal, createUniqueId, For, onCleanup, onMount, Show } from "solid-js";
+import { createSignal, createUniqueId, For, onSettled, Show } from "solid-js";
 import { Tag } from "~/layout/Cards";
 import ActionIcon from "~/components/ActionIcon";
 
@@ -59,7 +59,7 @@ export default function ProjectFilters(props: {
     buttons.discipline?.focus();
   };
 
-  onMount(() => {
+  onSettled(() => {
     const dismissOutside = (event: Event) => {
       if (open() && event.target instanceof Node && !container.contains(event.target)) setOpen(null);
     };
@@ -73,15 +73,15 @@ export default function ProjectFilters(props: {
     document.addEventListener("pointerdown", dismissOutside);
     document.addEventListener("focusin", dismissOutside);
     container.addEventListener("keydown", escape);
-    onCleanup(() => {
+    return () => {
       document.removeEventListener("pointerdown", dismissOutside);
       document.removeEventListener("focusin", dismissOutside);
       container.removeEventListener("keydown", escape);
-    });
+    };
   });
 
   return (
-    <div class="hero-enter mx-auto max-w-[90rem] px-6" style={{ "--enter-delay": "140ms" }}>
+    <div class="hero-enter relative z-30 mx-auto max-w-[90rem] px-6" style={{ "--enter-delay": "140ms" }}>
       <div
         ref={container}
         role="region"
@@ -111,11 +111,11 @@ export default function ProjectFilters(props: {
                       ? `${group.ariaLabel} (${selectedCount()} selected)`
                       : group.ariaLabel
                   }
-                  class={triggerClass}
-                  classList={{
-                    "text-black dark:text-white": isOpen() || selectedCount() > 0,
-                  }}
-                  aria-expanded={isOpen()}
+                  class={[
+                    triggerClass,
+                    { "text-black dark:text-white": isOpen() || selectedCount() > 0 },
+                  ]}
+                  aria-expanded={isOpen() ? "true" : "false"}
                   aria-controls={`${id}-${group.key}`}
                   onClick={() => setOpen(isOpen() ? null : group.key)}
                 >

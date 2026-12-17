@@ -1,4 +1,3 @@
-import { A } from "@solidjs/router";
 import { createMemo, For } from "solid-js";
 import { PortfolioCollection } from "~/types";
 import { disciplineTags } from "~/utils/portfolio-filters";
@@ -29,12 +28,12 @@ export default function TagPills(props: {
                 ·
               </span>
             )}
-            <A
+            <a
               href={`/projects?tags=${encodeURIComponent(tag)}`}
               class="inline-flex min-h-11 items-center underline decoration-transparent hover:text-black hover:decoration-current dark:hover:text-white"
             >
               {tag}
-            </A>
+            </a>
           </li>
         )}
       </For>

@@ -1,5 +1,5 @@
 import { Picture } from "./Picture";
-import { createEffect, createSignal, onCleanup, onMount, Show, Switch, Match } from "solid-js";
+import { createEffect, createSignal, onSettled, Show, Switch, Match } from "solid-js";
 import { getMediaKind, getVideoPoster } from "~/utils/media";
 
 interface MediaClusterProps {
@@ -23,7 +23,7 @@ function LoopingPreview(props: MediaClusterProps) {
   const [reducedMotion, setReducedMotion] = createSignal(true);
   const shouldPlay = () => pageVisible() && visible() && (!reducedMotion() || props.respectReducedMotion === false) && props.autoplay !== false;
 
-  onMount(() => {
+  onSettled(() => {
     const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
     const updateMotion = () => setReducedMotion(motionQuery.matches);
     const updatePageVisibility = () => setPageVisible(!document.hidden);
@@ -65,20 +65,23 @@ function LoopingPreview(props: MediaClusterProps) {
       setPosterLoaded(true);
       setVisible(true);
     }
-    onCleanup(() => {
+    return () => {
       observer?.disconnect();
       posterObserver?.disconnect();
       motionQuery.removeEventListener("change", updateMotion);
       document.removeEventListener("visibilitychange", updatePageVisibility);
       video.pause();
-    });
+    };
   });
 
-  createEffect(() => {
-    if (!video) return;
-    if (shouldPlay()) void video.play().catch(() => {});
-    else video.pause();
-  });
+  createEffect(
+    () => shouldPlay(),
+    (play) => {
+      if (!video) return;
+      if (play) void video.play().catch(() => {});
+      else video.pause();
+    },
+  );
 
   return (
     <video

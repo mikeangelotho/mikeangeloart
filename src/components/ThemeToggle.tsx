@@ -1,4 +1,4 @@
-import { createSignal, onCleanup, onMount } from "solid-js";
+import { createSignal, onSettled } from "solid-js";
 import ActionIcon from "~/components/ActionIcon";
 
 export default function ThemeToggle(props: {
@@ -8,7 +8,7 @@ export default function ThemeToggle(props: {
 }) {
   const [darkMode, setDarkMode] = createSignal(true);
 
-  onMount(() => {
+  onSettled(() => {
     const root = document.documentElement;
     const syncTheme = () => setDarkMode(root.classList.contains("dark"));
     syncTheme();
@@ -21,10 +21,10 @@ export default function ThemeToggle(props: {
       }
     };
     window.addEventListener("storage", handleStorage);
-    onCleanup(() => {
+    return () => {
       observer.disconnect();
       window.removeEventListener("storage", handleStorage);
-    });
+    };
   });
 
   const clickHandler = () => {
@@ -47,7 +47,7 @@ export default function ThemeToggle(props: {
       }`}
       onClick={clickHandler}
       aria-label={`Switch to ${darkMode() ? "light" : "dark"} mode`}
-      aria-pressed={darkMode()}
+      aria-pressed={darkMode() ? "true" : "false"}
     >
       <ActionIcon name={darkMode() ? "sun" : "moon"} size={props.showLabel ? 18 : 20} />
       {props.showLabel && (

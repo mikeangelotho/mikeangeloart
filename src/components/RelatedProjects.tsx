@@ -1,6 +1,5 @@
-import { createEffect, createMemo, createSignal, For, onCleanup, onMount, Show } from "solid-js";
+import { createEffect, createMemo, createSignal, For, Show } from "solid-js";
 import { PortfolioCollection } from "~/types";
-import { A } from "@solidjs/router";
 import { observeScrollReveals } from "~/utils/scroll-reveal";
 
 interface RelatedProjectsProps {
@@ -35,19 +34,17 @@ export function RelatedProjects(props: RelatedProjectsProps) {
       .slice(0, props.maxItems ?? 3);
   });
 
-  onMount(() => {
-    createEffect(() => {
-      const grid = gridEl();
-      if (relatedProjects().length > 0 && grid) {
-        onCleanup(
-          observeScrollReveals(
-            grid.querySelectorAll<HTMLElement>("article"),
-            { staggerMs: 95, animateInView: true },
-          ),
-        );
+  createEffect(
+    () => ({ grid: gridEl(), count: relatedProjects().length }),
+    ({ grid, count }) => {
+      if (count > 0 && grid) {
+        return observeScrollReveals(grid.querySelectorAll<HTMLElement>("article"), {
+          staggerMs: 95,
+          animateInView: true,
+        });
       }
-    });
-  });
+    },
+  );
 
   return (
     <section class="w-full bg-canvas">
@@ -57,12 +54,12 @@ export function RelatedProjects(props: RelatedProjectsProps) {
           fallback={
             <div class="text-center py-8">
               <p class="text-black/65 dark:text-white/65">
-                <A
+                <a
                   href="/projects"
                   class="text-black dark:text-white underline underline-offset-4"
                 >
                   View all work
-                </A>
+                </a>
               </p>
             </div>
           }
@@ -71,7 +68,7 @@ export function RelatedProjects(props: RelatedProjectsProps) {
             <For each={relatedProjects()}>
               {(project) => (
                 <article class="group flex flex-col">
-                  <A
+                  <a
                     href={`/projects/${project.slug}`}
                     class="flex h-full flex-col focus-visible:outline-2 focus-visible:outline-offset-4"
                   >
@@ -99,7 +96,7 @@ export function RelatedProjects(props: RelatedProjectsProps) {
                         {project.title}
                       </h3>
                     </div>
-                  </A>
+                  </a>
                 </article>
               )}
             </For>
