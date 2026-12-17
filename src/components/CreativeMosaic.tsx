@@ -1,8 +1,9 @@
-import { createSignal, For, onCleanup, onMount, Show } from "solid-js";
+import { createEffect, createSignal, For, onCleanup, onMount, Show } from "solid-js";
 import { Lightbox } from "~/components/Lightbox";
 import { MediaCluster } from "~/components/MediaCluster";
 import { Picture } from "~/components/Picture";
 import type { CreativePiece } from "~/content/content-model";
+import { observeScrollReveals } from "~/utils/scroll-reveal";
 
 export type MosaicItem = CreativePiece;
 
@@ -91,6 +92,7 @@ function MosaicArtwork(props: { item: MosaicItem; onOpen: (item: MosaicItem) => 
 }
 
 export default function CreativeMosaic(props: { items: readonly MosaicItem[] }) {
+  const [gridEl, setGridEl] = createSignal<HTMLDivElement>();
   const [selectedSource, setSelectedSource] = createSignal<string>();
   const [selectedAlt, setSelectedAlt] = createSignal<string>();
   const [selectedType, setSelectedType] = createSignal<"image" | "video">();
@@ -100,9 +102,25 @@ export default function CreativeMosaic(props: { items: readonly MosaicItem[] }) 
     setSelectedSource(item.src);
   };
 
+  onMount(() => {
+    createEffect(() => {
+      const grid = gridEl();
+      if (props.items.length > 0 && grid) {
+        onCleanup(
+          observeScrollReveals(grid.querySelectorAll<HTMLElement>("figure"), {
+            staggerMs: 65,
+          }),
+        );
+      }
+    });
+  });
+
   return (
     <>
-      <div class="grid w-full grid-cols-2 auto-rows-[clamp(10rem,18vw,20rem)] gap-3 md:grid-cols-4 xl:grid-cols-6">
+      <div
+        ref={setGridEl}
+        class="grid w-full grid-cols-2 auto-rows-[clamp(10rem,18vw,20rem)] gap-3 md:grid-cols-4 xl:grid-cols-6"
+      >
         <For each={props.items}>
           {(item) => <MosaicArtwork item={item} onOpen={open} />}
         </For>

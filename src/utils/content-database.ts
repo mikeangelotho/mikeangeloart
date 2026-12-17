@@ -1,12 +1,7 @@
 import { query } from "@solidjs/router";
 import { loadContentDatabase } from "./content-loader";
-import { portfolioMosaicMedia } from "./portfolio-mosaic";
 
-/** Send only the images and videos explicitly selected for the homepage mosaic. */
-export const fetchPortfolioMosaic = query(async () => {
-  "use server";
-  return portfolioMosaicMedia(await loadContentDatabase());
-}, "portfolio-mosaic");
+const HOME_TEASER_IDS = ["cruio", "genjam", "solobook", "edgar-dashboard"] as const;
 
 /** Keep the home preview small, and prefer featured projects with real images. */
 export const fetchPersonalProjectTeasers = query(async () => {
@@ -17,8 +12,19 @@ export const fetchPersonalProjectTeasers = query(async () => {
     ...projects.filter((project) => project.presentation !== "compact"),
     ...projects.filter((project) => project.presentation === "compact"),
   ];
+  const byId = new Map(ordered.map((project) => [project.id, project]));
+  const prioritized = [
+    ...HOME_TEASER_IDS.flatMap((id) => {
+      const match = byId.get(id);
+      return match ? [match] : [];
+    }),
+    ...ordered.filter(
+      (project) =>
+        !HOME_TEASER_IDS.includes(project.id as (typeof HOME_TEASER_IDS)[number]),
+    ),
+  ];
 
-  return ordered.flatMap((project) => {
+  return prioritized.flatMap((project) => {
     const screenshots = project.screenshots.filter((image) => !!image.src).slice(0, 4);
     const screenshot = screenshots[0];
     return screenshot ? [{
@@ -28,10 +34,11 @@ export const fetchPersonalProjectTeasers = query(async () => {
       status: project.status,
       stack: project.stack,
       summary: project.summary,
+      link: project.link,
       screenshot,
       screenshots,
     }] : [];
-  }).slice(0, 3);
+  }).slice(0, 4);
 }, "personal-project-teasers");
 
 /** Send this page only its content, without sending the case-study walkthroughs. */

@@ -1,6 +1,5 @@
 export type ActionIconName =
   | "arrow-right"
-  | "arrow-up-right"
   | "arrow-down"
   | "chevron-left"
   | "chevron-right"
@@ -23,7 +22,6 @@ export type ActionIconName =
 
 const paths: Record<ActionIconName, string> = {
   "arrow-right": "M4 12h16m-6-6 6 6-6 6",
-  "arrow-up-right": "M5 19 19 5M5 5h14v14",
   "arrow-down": "M12 4v16m-6-6 6 6 6-6",
   "chevron-left": "m15 5-7 7 7 7",
   "chevron-right": "m9 5 7 7-7 7",

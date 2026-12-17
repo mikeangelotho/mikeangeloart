@@ -25,6 +25,7 @@ export default function LenisProvider(props: { children: any }) {
   const callbacks = new Set<RafCallback>();
   let rafId = 0;
   let lastTime = 0;
+  let activeUntil = 0;
   let reducedMotion = false;
   let tabHidden = false;
   let mounted = false;
@@ -35,7 +36,20 @@ export default function LenisProvider(props: { children: any }) {
   let historyFrame = 0;
   let cancelAnchorWait = () => {};
 
-  const shouldRunRaf = () => mounted && !tabHidden && (!reducedMotion || callbacks.size > 0);
+  const IDLE_GRACE_MS = 280;
+
+  const isScrollActive = (now: number) => {
+    const scrolling = lenisInstance();
+    if (!scrolling || reducedMotion) return false;
+    return (
+      scrolling.isScrolling !== false ||
+      Math.abs(scrolling.velocity) > 0.001 ||
+      now < activeUntil
+    );
+  };
+
+  const shouldRunRaf = (now = performance.now()) =>
+    mounted && !tabHidden && (callbacks.size > 0 || isScrollActive(now));
 
   const stopRafLoop = () => {
     if (rafId) {
@@ -56,12 +70,22 @@ export default function LenisProvider(props: { children: any }) {
     }
   };
 
+  const wakeRaf = (graceMs = IDLE_GRACE_MS) => {
+    activeUntil = Math.max(activeUntil, performance.now() + graceMs);
+    syncRafLoop();
+  };
+
   const scrollTo = (target: HTMLElement | number, immediate = false, focus = true) => {
     const scrolling = lenisInstance();
     if (!scrolling) return;
     synchronizeScroll(scrolling);
+    const shouldSnap = immediate || reducedMotion;
+    if (shouldSnap && typeof target === "number") {
+      window.scrollTo(0, target);
+    }
+    wakeRaf(shouldSnap ? IDLE_GRACE_MS : 1300);
     scrolling.scrollTo(target, {
-      immediate: immediate || reducedMotion,
+      immediate: shouldSnap,
       duration: 1.1,
       onComplete: focus ? () => focusScrollTarget(target) : undefined,
     });
@@ -130,7 +154,10 @@ export default function LenisProvider(props: { children: any }) {
     setLenisInstance(lenis);
 
     const removeScrollHandoff = lenis.on("virtual-scroll", ({ deltaX, deltaY, event }) => {
-      if (deltaX || deltaY) cancelAnchorWait();
+      if (deltaX || deltaY) {
+        cancelAnchorWait();
+        wakeRaf();
+      }
       if (event.ctrlKey || lenis.isScrolling !== "smooth" || deltaX === 0 || Math.abs(deltaX) < Math.abs(deltaY)) return;
       const isHorizontalScroller = event.composedPath().some((node) =>
         node instanceof HTMLElement && node.hasAttribute("data-lenis-prevent-horizontal"),
@@ -138,6 +165,8 @@ export default function LenisProvider(props: { children: any }) {
       // End vertical inertia before a native horizontal or diagonal gesture takes over.
       if (isHorizontalScroller) lenis.scrollTo(lenis.actualScroll, { immediate: true });
     });
+
+    const handleNativeScrollWake = () => wakeRaf(160);
 
     const handleMotionChange = () => {
       reducedMotion = motion.matches;
@@ -201,12 +230,13 @@ export default function LenisProvider(props: { children: any }) {
     tabHidden = document.hidden;
     document.addEventListener("visibilitychange", handleVisibilityChange);
     document.addEventListener("click", handleAnchorClick, true);
+    window.addEventListener("scroll", handleNativeScrollWake, { passive: true });
     window.addEventListener("popstate", handleHistory, true);
     window.addEventListener("hashchange", handleHistory);
     window.addEventListener("keydown", handleScrollKey);
 
     rafStep = (time: number) => {
-      if (!shouldRunRaf()) {
+      if (!shouldRunRaf(time)) {
         rafId = 0;
         lastTime = 0;
         return;
@@ -215,7 +245,7 @@ export default function LenisProvider(props: { children: any }) {
       lastTime = time;
       if (!reducedMotion) lenis.raf(time);
       callbacks.forEach((callback) => callback(time, delta));
-      if (shouldRunRaf()) {
+      if (shouldRunRaf(time)) {
         rafId = requestAnimationFrame(rafStep!);
       } else {
         rafId = 0;
@@ -234,6 +264,7 @@ export default function LenisProvider(props: { children: any }) {
       cancelAnimationFrame(historyFrame);
       document.removeEventListener("visibilitychange", handleVisibilityChange);
       document.removeEventListener("click", handleAnchorClick, true);
+      window.removeEventListener("scroll", handleNativeScrollWake);
       window.removeEventListener("popstate", handleHistory, true);
       window.removeEventListener("hashchange", handleHistory);
       window.removeEventListener("keydown", handleScrollKey);

@@ -2,11 +2,11 @@ import { JSX, JSXElement } from "solid-js";
 
 export const SectionHeading = (props: { children: JSXElement }) => {
   return (
-    <h2 class="type-section-label border-t border-b border-black/15 dark:border-white/15 px-6 py-4 text-black/65 dark:text-white/65">
-      <div class="max-w-7xl mx-auto flex justify-center items-center">
+    <div class="w-full border-t border-black/10 px-6 pt-14 pb-2 dark:border-white/10 sm:pt-16 sm:pb-4">
+      <h2 class="type-heading mx-auto max-w-[96rem] text-center text-black dark:text-white">
         {props.children}
-      </div>
-    </h2>
+      </h2>
+    </div>
   );
 };
 
@@ -27,13 +27,5 @@ export const H2 = (props: {
     >
       {props.children}
     </h2>
-  );
-};
-
-export const H3 = (props: { children: JSX.Element }) => {
-  return (
-    <h3 class="type-card-title text-black dark:text-white mb-2 line-clamp-2">
-      {props.children}
-    </h3>
   );
 };

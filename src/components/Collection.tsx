@@ -56,15 +56,16 @@ export default function CollectionGrid(props: {
           allTags={allTags()}
           allClients={allClients()}
           resultCount={filteredData().length}
+          totalCount={props.data.length}
           onTagsChange={updateTags}
           onClientsChange={updateClients}
           onReset={clear}
         />
       </Show>
       <Show when={filteredData().length} fallback={<div class="px-6 py-18 text-center text-black/65 dark:text-white/65"><p>No projects match these filters.</p><button type="button" class={textButton + " underline underline-offset-4 mt-3"} onClick={clear}>Reset filters</button></div>}>
-        <div ref={setListContainerEl} class="pt-8">
-          <Show when={props.enableFull} fallback={<div class="md:px-12 w-full overflow-x-auto scroll-smooth" data-lenis-prevent-horizontal><div class="gap-x-6 flex justify-start w-full"><For each={filteredData()}>{(item) => <CollectionCell galleryCover={true} data={item} />}</For></div></div>}>
-            <div class="mx-auto max-w-7xl grid grid-cols-1 gap-8 px-6 md:grid-cols-2 lg:gap-10"><For each={filteredData()}>{(item) => <CollectionCell galleryCover={true} enableFull={true} data={item} />}</For></div>
+        <div ref={setListContainerEl} class="pt-12 sm:pt-14">
+          <Show when={props.enableFull} fallback={<div class="md:px-12 w-full overflow-x-auto scroll-smooth" data-lenis-prevent-horizontal><div class="gap-x-6 flex justify-start w-full"><For each={filteredData()}>{(item, index) => <CollectionCell galleryCover={true} index={index()} data={item} />}</For></div></div>}>
+            <div class="mx-auto max-w-[90rem] grid grid-cols-1 gap-x-6 gap-y-16 px-6 md:grid-cols-2 lg:gap-y-20"><For each={filteredData()}>{(item, index) => <CollectionCell galleryCover={true} enableFull={true} index={index()} data={item} />}</For></div>
           </Show>
         </div>
       </Show>

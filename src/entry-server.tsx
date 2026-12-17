@@ -11,8 +11,8 @@ export default createHandler(() => (
           <link rel="describedby" href="/llms.txt" type="text/plain" />
           <link rel="preconnect" href="https://cdn.mikeangelo.art" crossorigin="anonymous" />
           <link rel="dns-prefetch" href="https://video.gumlet.io" />
-          <link rel="preload" href="/fonts/VT323-Regular.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
-          <link rel="preload" href="/fonts/Handjet-VariableFont_ELGR,ELSH,wght.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+          <link rel="preload" href="/fonts/GeistPixel-Square.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+          <link rel="preload" href="/fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
           <script>{`(function () {
   var saved;
   try { saved = localStorage.getItem('portfolio-theme'); } catch (_) {}
@@ -35,7 +35,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
 })(window,document,'script','dataLayer','GTM-NXLD3RCS');`}</script>
           {/* End Google Tag Manager */}
-          <link rel="icon" href="https://cdn.mikeangelo.art/favicon.svg" />
+          <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+          <link rel="icon" href="/favicon-32x32.png" sizes="32x32" type="image/png" />
+          <link rel="icon" href="/favicon.ico" sizes="any" />
+          <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
           {assets}
         </head>
         <body>

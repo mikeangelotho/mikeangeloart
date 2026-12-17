@@ -73,30 +73,42 @@ it is not currently an autonomous agent system.
 
 Source: [Indigo repository](https://github.com/mikeangelotho/indigo).
 
-## Solobook and R2D2
+## Solobook
 
-Each compact card now has two real screenshots supplied on October 6, 2026.
-They are lossless WebP exports of the original PNGs, now served from the same
-CDN `projects-screens` folder as Cruio and RAID.
+Four desktop captures (`1024 × 640`, Archival light mode) taken from the overhauled multi-tenant Solobook build are stored in `public/projects/solobook/` as WebP exports totaling 143.7 KB:
 
-| Project | Capture | Purpose |
+| Slot | Capture | Purpose |
 | --- | --- | --- |
-| Solobook | Chapter reader (`reader-v1.webp`, 3836 × 1840) | Show formatted Markdown, chapter navigation, reading statistics, and progress. |
-| Solobook | Chapter organization (`chapters-v1.webp`, 560 × 642) | Show adding files, chapter word counts, and reorder/remove controls in a sidebar detail. |
-| R2D2 | Tree editor (`tree-v1.webp`, 3840 × 1844) | Show the bucket file browser and nested, typed JSON editing using the portfolio database. |
-| R2D2 | Table editor (`table-v1.webp`, 3838 × 1612) | Show inline editing with keys, values, types, and actions visible. This capture is not a diff. |
+| 1. Archival library | `library.webp`, 1024 × 640 | Show clothbound starter volumes, collections, drag-and-drop Markdown/ZIP ingestion, and workspace switcher. |
+| 2. Split-pane typesetter studio | `studio-split.webp`, 1024 × 640 | Show side-by-side Markdown editing with live compiled callouts, wiki-links, Mermaid flowchart SVGs, and KaTeX math. |
+| 3. Publishing & export pipeline | `export-pipeline.webp`, 1024 × 640 | Show preset-driven compilation targets (Standalone HTML Book, Print-Ready PDF, EPUB 3, Markdown Archive ZIP) over the monograph reader. |
+| 4. Workspaces & remote MCP | `mcp-settings.webp`, 1024 × 640 | Show paper theme switching and workspace-scoped Streamable HTTP MCP Personal Access Token management. |
 
-The four exports total 264,166 bytes, with original resolution and image content
-preserved. Compact cards use matching preview frames to balance the wide reader
-and portrait sidebar detail; each opens at full resolution in the lightbox.
+Source: [Solobook](https://github.com/mikeangelotho/solobook).
 
-Use sample content and remove credentials or private file names from captures.
-The public code supports reading/navigation and JSON editing respectively;
-the copy does not promise book publishing, cloud sync, full JSON Schema
-validation, or production security.
+## GenJam
 
-Sources: [Solobook](https://github.com/mikeangelotho/solobook),
-[R2D2](https://github.com/mikeangelotho/r2d2).
+Four desktop captures (`1024 × 640`) from the GenJam hardware studio rack and DSP visualizers are stored in `public/projects/genjam/` as WebP exports (quality 86, effort 5) totaling 312,582 bytes (~305.3 KB):
+
+| Slot | Capture | Purpose |
+| --- | --- | --- |
+| 1. Studio rack & CRT scope | `rack-scope.webp`, 1024 × 640 (59,974 bytes) | Show the 19-inch master meter bridge, dual VU meters, and GenJam CRT with P31 waveform persistence, onset flux spikes, 12-TET chroma, and VFD readout. |
+| 2. Magenta RT-3, mixer & patchbay | `magenta-mixer.webp`, 1024 × 640 (57,988 bytes) | Show the Magenta RT-3 quick preset bank, role matrix pads, style tape bay, rotary guidance knobs, 3-channel mixer with reel-to-reel recorder, and expanded SVG patchbay. |
+| 3. Fullscreen ASCII Cascade | `ascii-cascade.webp`, 1024 × 640 (127,464 bytes) | Show fullscreen stage mode with the 4×4 Bayer-dithered harmonic ASCII waterfall and docked performance HUD bar. |
+| 4. Bitbend Deck | `bitbend.webp`, 1024 × 640 (67,156 bytes) | Show the audio-reactive media glitch deck warping artwork in Harmonic Bits mode inside the CRT hood with live LSB telemetry and VU meters. |
+
+Source: [GenJam](https://github.com/mikeangelotho/genjam).
+
+## Edgar Dashboard
+
+Four desktop captures (`1440 × 900`, Obsidian Smoked-Glass dark mode) taken from the isolated synthetic-client Showcase Mode (`bun run dev:showcase`) using purely fictional clients (Meridian Prep Lab, Vespera Audio, Kestrel Ceramics, Solstice Movement) are stored in `public/projects/edgar-dashboard/` as WebP exports:
+
+| Slot | Capture | Purpose |
+| --- | --- | --- |
+| 1. Studio overview | `overview.webp`, 1440 × 900 | Show the Obsidian smoked-glass financial KPI deck, 10-day billing velocity bars, unbilled client share, invoices ledger, and live pulse. |
+| 2. Direct-R2 publishing | `publishing.webp`, 1440 × 900 | Show the split-pane schema-validated CMS with `Verified R3` release badge, live/draft status indicators, and private draft controls. |
+| 3. Site analytics & Web Vitals | `analytics.webp`, 1440 × 900 | Show first-party 30-day telemetry, P75 Core Web Vitals meters (LCP, INP, CLS), organic daily traffic curve, and top pages/referrers. |
+| 4. Security, PQC posture & audit trail | `security-settings.webp`, 1440 × 900 | Show studio billing defaults beside the PP-26-4956 post-quantum security posture panel (Hybrid PQ TLS, HMAC-SHA-512 key-ring, algorithm-agile JWKS) and live audit trail. |
 
 ## Presentation
 

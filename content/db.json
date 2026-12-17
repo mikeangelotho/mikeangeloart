@@ -212,6 +212,7 @@
       "publishedAt": "2025-12-02",
       "updatedAt": "2026-10-05",
       "visibility": "public",
+      "videoPlacement": "end",
       "client": {
         "name": "Loopwell",
         "logo": {
@@ -534,6 +535,7 @@
       "publishedAt": "2025-12-02",
       "updatedAt": "2026-10-05",
       "visibility": "public",
+      "videoPlacement": "end",
       "client": {
         "name": "Benzel-Busch",
         "logo": {
@@ -846,6 +848,7 @@
       "publishedAt": "2025-12-02",
       "updatedAt": "2026-10-05",
       "visibility": "public",
+      "videoPlacement": "top",
       "client": {
         "name": "Bahlsen",
         "logo": {
@@ -1701,6 +1704,7 @@
       "publishedAt": "2025-12-02",
       "updatedAt": "2026-10-05",
       "visibility": "public",
+      "videoPlacement": "end",
       "client": {
         "name": "Benzel-Busch",
         "logo": {
@@ -2019,6 +2023,7 @@
       "publishedAt": "2025-12-02",
       "updatedAt": "2026-10-05",
       "visibility": "public",
+      "videoPlacement": "end",
       "client": {
         "name": "Bahlsen",
         "logo": {
@@ -2177,12 +2182,279 @@
   ],
   "personalProjects": [
     {
+      "id": "cruio",
+      "presentation": "featured",
+      "title": "Cruio",
+      "category": "MCP Visual Workspace",
+      "summary": "Spatial canvas and visual source of truth for AI coding agents and creative teams—uniting specs, diagrams, ink, and pin-annotated reference reviews across sessions.",
+      "status": "Demo on request",
+      "stack": [
+        "MCP",
+        "SolidJS",
+        "TypeScript",
+        "Vite",
+        "Tailwind CSS",
+        "Markdown"
+      ],
+      "highlights": [
+        "Bundled 25-tool stdio MCP server and interactive MCP App letting AI agents inspect boards, author specs and diagrams, attach visual references, and reply on pinned review threads across sessions",
+        "Infinite multi-board canvas uniting Markdown spec cards, sticky notes, curved flowchart connections, framed groups, freehand marker ink, and pin-annotated reference image version reviews",
+        "Local-first Drizzle SQLite multi-tenant workspace organizing projects with live SVG schematic board previews, entity scoping, tags, and role-based access controls"
+      ],
+      "architecture": {
+        "title": "MCP Agent Bridge, Local SQLite & Spatial Canvas Flow",
+        "steps": [
+          {
+            "label": "25-Tool MCP & App",
+            "detail": "Exposes boards, specs, diagrams, and pinned reference threads to AI agents via stdio MCP and an interactive MCP App"
+          },
+          {
+            "label": "Local SQLite Core",
+            "detail": "Persists local-first Drizzle SQLite workspaces, entities, RBAC roles, and multi-board SVG schematic previews"
+          },
+          {
+            "label": "Spatial Canvas",
+            "detail": "Fine-grained SolidJS board uniting Markdown specs, sticky notes, curved connectors, framed groups, and ink strokes"
+          },
+          {
+            "label": "Pin-Annotated Review",
+            "detail": "Versioned visual references with numbered pin threads, agent comments, side-by-side comparisons, and share links"
+          }
+        ]
+      },
+      "link": {
+        "label": "Request Demo",
+        "href": "/#contact"
+      },
+      "screenshots": [
+        {
+          "id": "cruio-canvas",
+          "title": "Spatial brainstorm canvas",
+          "caption": "Operational vertical-slice workflow combining Markdown spec cards, labeled flowchart connections, sticky notes, marker ink, and real MEL visual references.",
+          "alt": "Cruio light-mode canvas showing the Operational Throughput Intake Tutorial board with framed groups, Markdown spec cards, curved flowchart arrows, sticky notes, a violet marker underline, and three MEL label reference cards",
+          "type": "image",
+          "src": "/projects/cruio/canvas.webp",
+          "width": 1024,
+          "height": 640
+        },
+        {
+          "id": "cruio-boards",
+          "title": "Project boards overview",
+          "caption": "Live SVG schematic previews organize multiple boards per project with sorting, filtering, selection, and inline creation.",
+          "alt": "Cruio light-mode Project Boards view for Operational (EGG001) displaying four board cards with live SVG schematic previews for Throughput Intake Tutorial, UX Overhaul & HUD Clarity, V-LAD 5T Surveillance AI, and Arm IK & Blender Rigging",
+          "type": "image",
+          "src": "/projects/cruio/boards.webp",
+          "width": 1024,
+          "height": 640
+        },
+        {
+          "id": "cruio-review",
+          "title": "Reference & pin review",
+          "caption": "Inspect versioned visual references with numbered pin annotations, MCP agent replies, side-by-side comparisons, and thread resolution.",
+          "alt": "Cruio light-mode reference review showing UNIT-00 Anomalous MEL version v2 with three numbered pins, version compare controls, and a Threads sidebar displaying comments from Mike Angelo and Cruio MCP",
+          "type": "image",
+          "src": "/projects/cruio/review.webp",
+          "width": 1024,
+          "height": 640
+        },
+        {
+          "id": "cruio-projects",
+          "title": "Multi-tenant projects",
+          "caption": "Scope projects across workspaces and entities with status badges, board and asset rollups, tag filters, and instant search.",
+          "alt": "Cruio light-mode Projects directory for Studio Workspace showing four project cards — Operational (EGG001), Edgar Publishing Engine, NetWatch Triage Pipeline, and Jam-Ear DSP Visualizer — with entity labels and a unified filter toolbar",
+          "type": "image",
+          "src": "/projects/cruio/projects.webp",
+          "width": 1024,
+          "height": 640
+        }
+      ],
+      "visibility": "public"
+    },
+    {
+      "id": "genjam",
+      "title": "GenJam",
+      "category": "Neural Jam Rig & Audio DSP",
+      "presentation": "featured",
+      "summary": "Native C++17 studio rack pairing Google Magenta RT-3 live CUDA backing-band generation with real-time DSP scope, ASCII cascade, and media bit-bending.",
+      "status": "Open source",
+      "stack": [
+        "C++",
+        "NVIDIA CUDA",
+        "Windows WASAPI",
+        "Google Magenta"
+      ],
+      "highlights": [
+        "Full-duplex 48 kHz Windows WASAPI engine with lock-free SPSC rings and live signal-tap routing across Guitar In, Band Out, and Master Mix",
+        "Real-time Google Magenta RT-3 CUDA accompaniment (40 ms streaming steps) paired with off-GPU MusicCoCa text and WAV style conditioning",
+        "19-inch hardware rack UI with P31 phosphor CRT scope, Bayer-dithered ASCII Cascade, Harmonic/Bitplane/JPEG-DQT Bitbend deck, and streaming WAV reel recorder"
+      ],
+      "architecture": {
+        "title": "WASAPI Capture, Dual-FFT DSP, CUDA Magenta RT-3 & Rack UI Flow",
+        "steps": [
+          {
+            "label": "WASAPI Full-Duplex",
+            "detail": "Streams 48 kHz stereo capture and render on MMCSS Pro Audio threads via lock-free SPSC rings"
+          },
+          {
+            "label": "Magenta RT-3 CUDA",
+            "detail": "Generates 40 ms neural backing-band frames on GPU with CPU MusicCoCa text and WAV style conditioning"
+          },
+          {
+            "label": "Dual-Window DSP",
+            "detail": "Computes 1024-pt onset flux, 8192-pt 12-TET chroma, chord/key templates, and 3,392-byte binary telemetry"
+          },
+          {
+            "label": "Hardware Rack UI",
+            "detail": "Renders 60 FPS P31 CRT scope, Bayer ASCII cascade, Bitbend deck, 3-channel mixer, and SVG patchbay"
+          }
+        ]
+      },
+      "visibility": "public",
+      "link": {
+        "label": "GitHub",
+        "href": "https://github.com/mikeangelotho/genjam"
+      },
+      "screenshots": [
+        {
+          "id": "genjam-rack-scope",
+          "type": "image",
+          "title": "Studio rack & CRT scope",
+          "caption": "19-inch master meter bridge and GenJam CRT showing P31 phosphor waveform persistence, onset flux spikes, 12-TET chroma, and live VFD telemetry.",
+          "alt": "GenJam 19-inch hardware studio rack in Full Rig mode showing the sticky Master Router and dual segmented VU meters above the GenJam CRT with a P31 phosphor Schmitt-triggered waveform, 2.6-second amber onset flux spikes, 12-TET chroma histogram, and warm-amber VFD musical readout strip",
+          "src": "/projects/genjam/rack-scope.webp",
+          "width": 1024,
+          "height": 640
+        },
+        {
+          "id": "genjam-magenta-mixer",
+          "type": "image",
+          "title": "Magenta RT-3, mixer & patchbay",
+          "caption": "Quick preset bank, silicone role matrix pads, style tape bay, rotary guidance knobs, 3-channel mixer with reel-to-reel deck, and animated SVG signal-flow patchbay.",
+          "alt": "GenJam lower rack modules displaying the Magenta RT-3 neural accompaniment panel with Funk preset, Bass and Drums role pads, style text bay, and four machined rotary guidance knobs beside the 3-channel mixer with an active Reel-to-Reel tape recorder and the expanded Studio Patchbay signal-flow SVG diagram",
+          "src": "/projects/genjam/magenta-mixer.webp",
+          "width": 1024,
+          "height": 640
+        },
+        {
+          "id": "genjam-cascade",
+          "type": "image",
+          "title": "Fullscreen ASCII Cascade",
+          "caption": "Full-viewport 4×4 Bayer-dithered harmonic ASCII waterfall with docked stage HUD displaying live BPM, chord, key, pitch, and tap controls.",
+          "alt": "GenJam fullscreen stage mode displaying a full-viewport phosphor-green 4x4 Bayer-dithered harmonic ASCII cascade above a dark translucent performance HUD bar showing ASCII mode, Mix tap, 118 BPM, G major chord, C major key, and live pitch readout",
+          "src": "/projects/genjam/ascii-cascade.webp",
+          "width": 1024,
+          "height": 640
+        },
+        {
+          "id": "genjam-bitbend",
+          "type": "image",
+          "title": "Bitbend Deck",
+          "caption": "Audio-reactive media glitch deck warping artwork in Harmonic Bits, Bitplane, and JPEG DQT modes with live warp knob, fill toggle, and LSB telemetry.",
+          "alt": "GenJam Bitbend Deck warping its procedural Studio Prism solar horizon artwork full-bleed inside the concave CRT hood in Harmonic Bits mode at 1.45x warp with live LSB telemetry, VFD musical readout, and dual master VU meters",
+          "src": "/projects/genjam/bitbend.webp",
+          "width": 1024,
+          "height": 640
+        }
+      ]
+    },
+    {
+      "id": "solobook",
+      "title": "Solobook",
+      "category": "Book Compiler & MCP",
+      "presentation": "featured",
+      "summary": "Multi-tenant Markdown book studio and publishing press—compiling manuscripts into clothbound volumes, HTML, PDF, and EPUB 3 editions with live AI workflows.",
+      "status": "Demo on request",
+      "stack": [
+        "SolidJS",
+        "TypeScript",
+        "Tailwind CSS",
+        "Cloudflare Workers",
+        "D1",
+        "R2",
+        "MCP",
+        "Markdown"
+      ],
+      "highlights": [
+        "Multi-tenant D1 and R2 workspaces with Better Auth RBAC, invite-key onboarding, 24-hour ephemeral demo sandboxes, and opt-in public share links",
+        "Stateless remote Streamable HTTP MCP server (/mcp) with 18 workspace-scoped tools and SHA-256 Personal Access Tokens that live-sync edits into open tabs",
+        "Split-pane Typesetter Studio compiling frontmatter, syntax-highlighted code, KaTeX math, Mermaid SVGs, and [[wiki-links]] into HTML, PDF, EPUB 3, and ZIP"
+      ],
+      "architecture": {
+        "title": "Multi-Tenant Edge Press, AST Compiler & Remote MCP Flow",
+        "steps": [
+          {
+            "label": "Typesetter Studio",
+            "detail": "SolidJS Archival library, Write/Split/Read studio, clothbound Cover Studio, and Command Palette"
+          },
+          {
+            "label": "AST Book Compiler",
+            "detail": "Compiles Markdown, frontmatter, KaTeX, Mermaid SVGs, and wiki-links to HTML, PDF, EPUB 3, and ZIP"
+          },
+          {
+            "label": "Workers, D1 & R2",
+            "detail": "Tenant-isolated Drizzle D1 books, R2 cover artwork, Better Auth RBAC, and hourly Cron demo purge"
+          },
+          {
+            "label": "Remote MCP (/mcp)",
+            "detail": "18 Streamable HTTP tools behind workspace-scoped 256-bit PATs with live revision sync to open tabs"
+          }
+        ]
+      },
+      "visibility": "public",
+      "link": {
+        "label": "Request Demo",
+        "href": "/#contact"
+      },
+      "screenshots": [
+        {
+          "id": "solobook-library",
+          "type": "image",
+          "title": "Archival library",
+          "caption": "Swiss archival library displaying clothbound volumes, collections, drag-and-drop Markdown/ZIP ingestion, and quick HTML, PDF, and EPUB actions.",
+          "alt": "Solobook Archival library showing Personal Press workspace, sidebar navigation for Library, All Chapters, Templates, and Export Presets, a Markdown and ZIP dropzone, and three clothbound volumes: Field Notes on Design, Rust Systems Guide, and Local-First Architecture",
+          "src": "/projects/solobook/library.webp",
+          "width": 1024,
+          "height": 640
+        },
+        {
+          "id": "solobook-studio-split",
+          "type": "image",
+          "title": "Split-pane typesetter studio",
+          "caption": "Side-by-side Markdown editor and live proof sheet compiling YAML frontmatter, callouts, [[wiki-links]], Mermaid flowcharts, and KaTeX math.",
+          "alt": "Solobook Typesetter Studio in Split mode editing Concurrency & Channels from Rust Systems Guide, with the chapter rail on the left, monospace Markdown source in the center, and a live compiled preview showing a wiki-link chip, WARNING callout, Mermaid flowchart SVG, and KaTeX equation on the right",
+          "src": "/projects/solobook/studio-split.webp",
+          "width": 1024,
+          "height": 640
+        },
+        {
+          "id": "solobook-export-pipeline",
+          "type": "image",
+          "title": "Publishing & export pipeline",
+          "caption": "Preset-driven publishing pipeline compiling manuscripts into Standalone HTML Books, Print-Ready PDFs, EPUB 3 packages, and re-importable Markdown archives.",
+          "alt": "Solobook Compile & Export dialog over the archival monograph reader showing the Swiss Archival Monograph preset and four export targets: Standalone HTML Book, Print-Ready PDF, EPUB 3 E-Book, and Markdown Archive ZIP",
+          "src": "/projects/solobook/export-pipeline.webp",
+          "width": 1024,
+          "height": 640
+        },
+        {
+          "id": "solobook-mcp-settings",
+          "type": "image",
+          "title": "Workspaces & remote MCP",
+          "caption": "Multi-tenant workspace configuration with Archival, Sepia, and Obsidian paper surfaces alongside workspace-scoped Streamable HTTP MCP access tokens.",
+          "alt": "Solobook Account & MCP settings showing Archival, Sepia, and Obsidian theme cards above the MCP Access Tokens panel with the Streamable HTTP endpoint, workspace scope badge, and Personal Access Token minting form",
+          "src": "/projects/solobook/mcp-settings.webp",
+          "width": 1024,
+          "height": 640
+        }
+      ]
+    },
+    {
       "id": "edgar-dashboard",
       "presentation": "featured",
       "title": "Edgar Dashboard",
-      "category": "Studio Ops & Client Portal",
-      "summary": "Unified studio operations workbench and multi-tenant client publishing/analytics portal powering my practice Edgar. Studio staff manage projects, deliverables, time tracking, and invoicing while clients get strict tenant-scoped access to Direct-R2 live content publishing and Core Web Vitals site analytics.",
-      "status": "In production",
+      "category": "Studio Ops Platform",
+      "summary": "Obsidian smoked-glass studio operations workbench and client portal powering Edgar—uniting project deliverables, time tracking, invoicing, multi-client Direct-R2 CMS publishing, first-party analytics, and post-quantum-ready access controls.",
+      "status": "Internal only",
       "stack": [
         "SolidJS",
         "TypeScript",
@@ -2193,51 +2465,43 @@
         "Durable Objects"
       ],
       "highlights": [
-        "Hard server-side RBAC boundaries isolating studio financials from tenant-scoped client portals",
-        "Zero-redeploy Direct-R2 CMS publishing backed by atomic CAS grants and a Durable Object coordinator",
-        "Built-in site telemetry (Visits, Pageviews, LCP/INP/CLS) plus automated security, isolation, and financial test suites"
+        "Hard server-side RBAC ceilings, owner-tier locks, immutable audit trails, and PP-26-4956 post-quantum-ready auth (algorithm-agile JWKS, HMAC-SHA-512 key-ring sessions, HSTS over hybrid PQ TLS)",
+        "Zero-redeploy Direct-R2 CMS publishing across multi-client workspaces backed by atomic CAS grants, SHA-256 verified media pipelines, and a Durable Object coordinator",
+        "Obsidian smoked-glass UI with unified geometric stroke iconography, first-party site telemetry (Visits, Pageviews, P75 LCP/INP/CLS), and automated isolation test suites"
       ],
       "architecture": {
-        "title": "Multi-Tenant Isolation & Direct-R2 Publishing Flow",
+        "title": "Multi-Tenant Isolation, PQC Security & Direct-R2 Publishing Flow",
         "steps": [
           {
-            "label": "RBAC Boundary",
-            "detail": "Isolates studio roles (billing, time, internal drafts) from tenant-scoped client accounts"
+            "label": "PQC Edge & RBAC",
+            "detail": "Hybrid PQ TLS + HSTS, algorithm-agile Cloudflare Access JWKS, rate limiting, and hard tenant ceilings"
           },
           {
             "label": "Cloudflare D1",
-            "detail": "Persists projects, deliverables, time tracking, invoices, and granular portal grants"
+            "detail": "Persists projects, time tracking, invoices, studio audit trails, and granular portal grants"
           },
           {
             "label": "Durable Object",
-            "detail": "PublishingCoordinator enforces atomic grant_version CAS publish locks"
+            "detail": "PublishingCoordinator enforces atomic grant_version CAS publish locks per collection"
           },
           {
             "label": "Direct R2 Publish",
-            "detail": "Pushes schema-validated JSON and SHA-256 verified media directly to client apps"
+            "detail": "Pushes schema-validated JSON and scoped SHA-256 verified WebP media directly to client apps"
           }
         ],
         "decisions": [
-          "Enforced unconditional server-side permission ceilings so client logins can never query studio rates, timesheets, or other clients' records.",
-          "Verified security boundaries, tenant isolation, publishing locks, and financial calculations with an automated Bun test suite."
+          "Enforced unconditional server-side permission ceilings, owner hierarchy locks, and immutable studio audit logging so client logins can never query studio rates, timesheets, or cross-tenant data.",
+          "Prepared auth and session cryptography for post-quantum migration (NSA/CISA PP-26-4956) using algorithm-agile JWKS verification, HMAC-SHA-512 kid key-ring rotation, and automated Bun security tests."
         ]
-      },
-      "demoVideo": {
-        "src": "/projects/edgar-dashboard/walkthrough.webm",
-        "poster": "/projects/edgar-dashboard/walkthrough-poster.webp",
-        "width": 1280,
-        "height": 720,
-        "alt": "Live UI walkthrough of Edgar Dashboard in synthetic demo mode showing Studio Overview, Direct-R2 Publishing workbench, and Site Analytics",
-        "caption": "Live screen capture (synthetic demo workspace): Studio Overview, Direct-R2 CMS editor, and first-party site telemetry."
       },
       "screenshots": [
         {
           "id": "edgar-dashboard-overview",
           "type": "image",
           "title": "Studio overview",
-          "caption": "Obsidian Instrument Deck tracking billing velocity, unbilled client share, invoices, and live activity.",
+          "caption": "Obsidian smoked-glass deck tracking 10-day billing velocity, unbilled client share, invoices, and live studio pulse (synthetic demo clients).",
           "src": "/projects/edgar-dashboard/overview.webp",
-          "alt": "Edgar Dashboard studio overview showing billing KPI gauges, 10-day velocity chart, client progress bars, and invoices ledger",
+          "alt": "Edgar Dashboard obsidian dark studio overview showing billing KPI rings, 10-day velocity chart, unbilled client progress bars, and invoices ledger using fictional demo clients",
           "width": 1440,
           "height": 900
         },
@@ -2245,9 +2509,9 @@
           "id": "edgar-dashboard-publishing",
           "type": "image",
           "title": "Direct-R2 publishing",
-          "caption": "Schema-validated split-pane CMS publishing live client collections directly to Cloudflare R2 without redeploys.",
+          "caption": "Schema-validated split-pane CMS publishing verified collection revisions directly to Cloudflare R2 without redeploys (synthetic demo workspace).",
           "src": "/projects/edgar-dashboard/publishing.webp",
-          "alt": "Edgar Dashboard Direct-R2 publishing workbench editing Samantha the Teaching BCBA study resources with draft and publish controls",
+          "alt": "Edgar Dashboard Direct-R2 publishing workbench editing a published study guide in a synthetic demo workspace with verified revision badge and draft controls",
           "width": 1440,
           "height": 900
         },
@@ -2257,7 +2521,17 @@
           "title": "Site analytics & Web Vitals",
           "caption": "First-party client telemetry combining 30-day visits, pageviews, referrers, and P75 Core Web Vitals.",
           "src": "/projects/edgar-dashboard/analytics.webp",
-          "alt": "Edgar Dashboard analytics view displaying 30-day visits, pageviews, LCP, INP, CLS metrics, daily trend chart, and top pages",
+          "alt": "Edgar Dashboard analytics view displaying 30-day visits, pageviews, P75 LCP, INP, CLS meters, organic daily traffic chart, and top pages",
+          "width": 1440,
+          "height": 900
+        },
+        {
+          "id": "edgar-dashboard-security-settings",
+          "type": "image",
+          "title": "Security, PQC posture & audit trail",
+          "caption": "Studio defaults paired with live post-quantum security posture (PP-26-4956, hybrid PQ TLS, HMAC-SHA-512 key-ring) and immutable audit activity.",
+          "src": "/projects/edgar-dashboard/security-settings.webp",
+          "alt": "Edgar Dashboard studio settings showing invoice defaults beside the Security and Post-Quantum Cryptography posture panel and live audit activity log",
           "width": 1440,
           "height": 900
         }
@@ -2267,15 +2541,16 @@
     {
       "id": "indigo",
       "title": "Indigo",
-      "category": "Local AI workspace",
+      "category": "Local AI Workspace",
       "presentation": "featured",
-      "summary": "Indigo is a prototype for local AI inference. It spawns small and medium models across devices on a local network, with basic GPU inference sharing.",
+      "summary": "Local AI workspace prototype that distributes small and medium models across devices on a home network with shared GPU inference.",
       "status": "Prototype",
       "stack": [
         "SolidJS",
         "Rust",
         "TypeScript",
-        "Local LLMs"
+        "Vite",
+        "NVIDIA"
       ],
       "highlights": [
         "Rust-backed orchestration spawning small and medium local LLMs across devices on a LAN",
@@ -2300,7 +2575,7 @@
       },
       "visibility": "public",
       "link": {
-        "label": "View source on GitHub",
+        "label": "GitHub",
         "href": "https://github.com/mikeangelotho/indigo"
       },
       "screenshots": [
@@ -2337,208 +2612,89 @@
       ]
     },
     {
-      "id": "cruio",
+      "id": "netwatch",
       "presentation": "featured",
-      "title": "Cruio",
-      "category": "App",
-      "summary": "I’m designing and building Cruio, a visual workspace for creative projects. Files and deliverables live on a spatial canvas, with pinned feedback, revision comparisons, and approvals attached to the work. A shared library and linked tasks keep assets, feedback, and next steps connected.",
-      "status": "In development",
+      "title": "NetWatch",
+      "category": "AI Network Monitor",
+      "summary": "Autonomous network monitor and AI threat-triage terminal app mapping live traffic by process, ranking suspicious flows, and answering live investigations.",
+      "status": "Open source",
       "stack": [
-        "SolidJS",
-        "TypeScript",
-        "Spatial Canvas UI"
+        "Rust",
+        "Vulkan",
+        "Hugging Face",
+        "MCP"
       ],
       "highlights": [
-        "Infinite spatial canvas grouping campaign deliverables with pinned review comments and approval states",
-        "Side-by-side revision comparisons connected to a shared client asset library"
+        "Raw IPv4 packet parsing (SIO_RCVALL) and Windows IP Helper process attribution across Origins, Destinations, Errors, and Live Stream",
+        "Two-stage autonomous triage combining microsecond heuristics with local llama-server LLM verdicts (GBNF JSON-Schema) and reversible allowlist controls",
+        "Embedded localhost MCP server (Streamable HTTP, SSE, and stdio) exposing 13 tools, 8 resources, and 3 investigation prompts to external AI harnesses"
       ],
       "architecture": {
-        "title": "Fine-Grained Spatial Canvas Flow",
+        "title": "Packet Capture, Two-Stage AI Triage & Local MCP Flow",
         "steps": [
           {
-            "label": "Spatial Canvas",
-            "detail": "Groups campaign deliverables visually by review status instead of buried folders"
+            "label": "Packet & Socket Capture",
+            "detail": "Combines elevated SIO_RCVALL raw IPv4 parsing (DNS, TLS SNI, HTTP, ICMP) with always-on Windows IP Helper process attribution"
           },
           {
-            "label": "SolidJS Reactivity",
-            "detail": "Fine-grained signals update individual canvas nodes and pins without full-tree re-renders"
+            "label": "Heuristic & LLM Triage",
+            "detail": "Runs microsecond deterministic risk scoring followed by local Qwen3-4B (llama-server Vulkan) structured GBNF verdicts"
           },
           {
-            "label": "Review & Library",
-            "detail": "Links pinned comments, revision comparisons, approvals, and shared assets in one workspace"
+            "label": "Embedded MCP Server",
+            "detail": "Exposes 13 tools, 8 telemetry resources, and 3 prompts over localhost HTTP, SSE, and stdio for external AI harnesses"
+          },
+          {
+            "label": "Ratatui TUI",
+            "detail": "8-tab terminal instrument deck with reversible triage, interactive AI analyst chat, portable settings, and JSON/CSV exports"
           }
         ]
       },
-      "screenshots": [
-        {
-          "id": "cruio-canvas",
-          "title": "Project canvas",
-          "caption": "Group deliverables and see their review status.",
-          "alt": "BB Paid Social July canvas in Cruio with six deliverables in Carousel and APR groups marked In review",
-          "type": "image",
-          "src": "https://cdn.mikeangelo.art/projects-screens/canvas-v1.webp",
-          "width": 1536,
-          "height": 645
-        },
-        {
-          "id": "cruio-review",
-          "title": "Asset review",
-          "caption": "Review a deliverable and approve or request revisions.",
-          "alt": "Cruio asset review showing version v1 of a Benzel-Busch deliverable with Approve and Request revisions controls",
-          "type": "image",
-          "src": "https://cdn.mikeangelo.art/projects-screens/review-v1.webp",
-          "width": 1536,
-          "height": 645
-        },
-        {
-          "id": "cruio-projects",
-          "title": "Project overview",
-          "caption": "Organize campaigns with searchable project cards.",
-          "alt": "Cruio Projects view for Benzel-Busch with three campaign cards, statuses, asset counts, and search, grouping, and sorting controls",
-          "type": "image",
-          "src": "https://cdn.mikeangelo.art/projects-screens/projects-v1.webp",
-          "width": 1536,
-          "height": 645
-        },
-        {
-          "id": "cruio-library",
-          "title": "Asset library",
-          "caption": "Browse project assets across a shared library.",
-          "alt": "Cruio Benzel-Busch Library with 16 asset thumbnails and folders organized by project and group",
-          "type": "image",
-          "src": "https://cdn.mikeangelo.art/projects-screens/library-v1.webp",
-          "width": 1536,
-          "height": 645
-        }
-      ],
-      "visibility": "public"
-    },
-    {
-      "id": "raid",
-      "presentation": "featured",
-      "title": "RAID",
-      "category": "Game",
-      "summary": "RAID is my ongoing action RPG / stick shooter prototype. I’m developing its world, interface, and gameplay in Godot, connecting gunplay and enemy behavior with inventory, crafting, and character builds.",
-      "status": "In development",
-      "stack": [
-        "Godot",
-        "GDScript",
-        "3D / Shader Design"
-      ],
-      "highlights": [
-        "Dynamic obstructing-mesh hiding and enemy awareness state machines",
-        "Integrated twin-stick combat, inventory, crafting, and character progression systems"
-      ],
-      "screenshots": [
-        {
-          "id": "raid-mesh-hiding",
-          "title": "Mesh hiding",
-          "caption": "Hide obstructing meshes to keep the player visible.",
-          "alt": "RAID Terminal District gameplay with a building wall hidden to keep the player visible",
-          "type": "image",
-          "src": "https://cdn.mikeangelo.art/projects-screens/raid1.webp",
-          "width": 3837,
-          "height": 1972
-        },
-        {
-          "id": "raid-enemy-ai",
-          "title": "Enemy AI",
-          "caption": "Enemy awareness states and health indicators during gameplay.",
-          "alt": "RAID gameplay showing a Grunt enemy marked Unaware with a health bar in the Terminal District",
-          "type": "image",
-          "src": "https://cdn.mikeangelo.art/projects-screens/raid3.webp",
-          "width": 3530,
-          "height": 1980
-        },
-        {
-          "id": "raid-open-world",
-          "title": "Open world",
-          "caption": "Explore the Terminal District’s streets and structures.",
-          "alt": "An overhead view of RAID’s Terminal District with the player on a street among buildings and streetlights",
-          "type": "image",
-          "src": "https://cdn.mikeangelo.art/projects-screens/raid2.webp",
-          "width": 3525,
-          "height": 1980
-        }
-      ],
-      "visibility": "public"
-    },
-    {
-      "id": "solobook",
-      "title": "Solobook",
-      "category": "Markdown reader",
-      "presentation": "compact",
-      "summary": "Using AI comes with using a lot of Markdown, so I made a quick app to compose related markdown files into a navigable book.",
-      "status": "Prototype",
-      "stack": [
-        "TypeScript",
-        "Markdown"
-      ],
       "visibility": "public",
       "link": {
-        "label": "View source on GitHub",
-        "href": "https://github.com/mikeangelotho/solobook"
+        "label": "GitHub",
+        "href": "https://github.com/mikeangelotho/netwatch"
       },
       "screenshots": [
         {
-          "id": "solobook-reader",
+          "id": "netwatch-dashboard",
           "type": "image",
-          "title": "Chapter reader",
-          "caption": "Read formatted Markdown with chapter navigation and reading progress.",
-          "alt": "Solobook reader displaying a Hermes Agent reference chapter, chapter navigation, reading statistics, and a progress bar",
-          "src": "https://cdn.mikeangelo.art/projects-screens/reader-v1.webp",
-          "width": 3836,
-          "height": 1840
+          "title": "Dashboard overview",
+          "caption": "Live session traffic volume, 60-second RX/TX sparklines, protocol mix, trust posture, threat queue, and activity feed.",
+          "src": "/projects/netwatch/dashboard.webp",
+          "alt": "NetWatch terminal dashboard showing live RX and TX throughput sparklines, protocol mix chart, trust posture meter, priority threat queue, and recent AI and error activity feed",
+          "width": 1788,
+          "height": 1102
         },
         {
-          "id": "solobook-workspace",
+          "id": "netwatch-threat-queue",
           "type": "image",
-          "title": "Chapter organization",
-          "caption": "Add files, reorder chapters, and keep a reference book organized.",
-          "alt": "Solobook chapter sidebar with Add files, a selected chapter's word count, move-up and move-down controls, and a remove control",
-          "src": "https://cdn.mikeangelo.art/projects-screens/chapters-v1.webp",
-          "width": 560,
-          "height": 642
-        }
-      ]
-    },
-    {
-      "id": "r2d2",
-      "title": "R2D2",
-      "category": "JSON editor",
-      "presentation": "compact",
-      "summary": "A visual JSON editor for files stored in Cloudflare R2 or S3-compatible buckets. I built it to make structured content easier to browse and change, with tree, table, and raw views plus a diff to review edits before saving.",
-      "status": "Working prototype",
-      "stack": [
-        "TypeScript",
-        "Cloudflare R2",
-        "S3 API"
-      ],
-      "visibility": "public",
-      "link": {
-        "label": "View source on GitHub",
-        "href": "https://github.com/mikeangelotho/r2d2"
-      },
-      "screenshots": [
-        {
-          "id": "r2d2-workspace",
-          "type": "image",
-          "title": "Tree editor",
-          "caption": "Browse stored files and edit nested JSON in a typed tree.",
-          "alt": "R2D2 editing the portfolio db.json in tree view with a bucket file browser, nested objects, typed values, and save controls",
-          "src": "https://cdn.mikeangelo.art/projects-screens/tree-v1.webp",
-          "width": 3840,
-          "height": 1844
+          "title": "Threat queue & triage",
+          "caption": "Risk-ranked threat queue with live heuristic signals, Windows process path inspection, local AI verdicts, and reversible allowlist controls.",
+          "src": "/projects/netwatch/threat-queue.webp",
+          "alt": "NetWatch Threat Queue tab listing ranked suspicious and confirmed threat flows alongside the Live Triage Inspector with heuristic signals and Qwen3-4B AI assessment",
+          "width": 1788,
+          "height": 1102
         },
         {
-          "id": "r2d2-table",
+          "id": "netwatch-ai-chat",
           "type": "image",
-          "title": "Table editor",
-          "caption": "Edit values inline while keeping keys and data types in view.",
-          "alt": "R2D2 table view of portfolio JSON with key, value, type, and action columns and an Art Direction tag being edited inline",
-          "src": "https://cdn.mikeangelo.art/projects-screens/table-v1.webp",
-          "width": 3838,
-          "height": 1612
+          "title": "Local AI analyst chat",
+          "caption": "Interrogate live telemetry or attached queue items with a local llama-server model invoking built-in telemetry and IP intel tools inline.",
+          "src": "/projects/netwatch/ai-chat.webp",
+          "alt": "NetWatch AI Chat tab with an attached threat item, Qwen3-4B analysis citing telemetry tool calls, live context summary, and priority queue sidebar",
+          "width": 1788,
+          "height": 1102
+        },
+        {
+          "id": "netwatch-settings-mcp",
+          "type": "image",
+          "title": "Portable settings & MCP",
+          "caption": "Portable JSON configuration, auto-discovered llama-server models, and embedded localhost MCP server endpoints for external AI harnesses.",
+          "src": "/projects/netwatch/settings-mcp.webp",
+          "alt": "NetWatch Settings tab showing portable configuration options, embedded local MCP server status on 127.0.0.1:11436, and automatic llama-server model discovery",
+          "width": 1788,
+          "height": 1102
         }
       ]
     }

@@ -1,15 +1,20 @@
 import { Router, useLocation } from "@solidjs/router";
 import { FileRoutes } from "@solidjs/start/router";
-import { ErrorBoundary, Show, Suspense } from "solid-js";
+import { ErrorBoundary, Show, Suspense, onCleanup, onMount } from "solid-js";
 import { MetaProvider, Title } from "@solidjs/meta";
 import "./app.css";
 import Navbar from "./layout/Navbar";
 import Footer from "./layout/Footer";
-import ViewportEdgeBlur from "./components/ViewportEdgeBlur";
 import LenisProvider from "./components/LenisProvider";
 import PageError from "./components/PageError";
+import { attachEqLinkLight } from "./utils/eq-link-light";
 
 export default function App() {
+  onMount(() => {
+    const detachEqLight = attachEqLinkLight();
+    onCleanup(detachEqLight);
+  });
+
   return (
     <MetaProvider>
       <Title>Mike Angelo | Creative Technologist &amp; Art Director</Title>
@@ -34,7 +39,6 @@ export default function App() {
                     </Suspense>
                   </ErrorBoundary>
                   <Show when={location.pathname !== "/about"}>
-                    <ViewportEdgeBlur />
                     <Footer />
                   </Show>
                 </div>

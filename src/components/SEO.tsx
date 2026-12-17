@@ -46,6 +46,7 @@ export default function SEO(props: SEOProps) {
       jsonLd: props.jsonLd,
       breadcrumbs: props.breadcrumbs,
       localBusiness: props.localBusiness,
+      organization: props.organization,
     });
   });
 

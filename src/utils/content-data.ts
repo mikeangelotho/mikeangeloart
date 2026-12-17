@@ -135,7 +135,7 @@ function caseStudy(value: unknown, path: string) {
     value,
     path,
     ["id", "slug", "title", "tags", "publishedAt", "updatedAt", "visibility", "client", "cover", "objective", "intro", "contribution", "results", "featuredMediaIds", "sections", "videos"],
-    ["hero", "architecture", "liveUrl"],
+    ["hero", "architecture", "liveUrl", "videoPlacement"],
   );
   datedEntry(item, path);
   strings(item, ["title", "objective"], path);
@@ -147,6 +147,9 @@ function caseStudy(value: unknown, path: string) {
   if (item.hero !== undefined) media(item.hero, `${path}.hero`);
   if (item.architecture !== undefined) architecture(item.architecture, `${path}.architecture`);
   if (item.liveUrl !== undefined) link(item.liveUrl, `${path}.liveUrl`);
+  if (item.videoPlacement !== undefined && !["top", "end"].includes(item.videoPlacement as string)) {
+    invalid(`${path}.videoPlacement`, "must be top or end");
+  }
   const contribution = record(item.contribution, `${path}.contribution`, ["role", "summary", "responsibilities", "collaborators", "deliverables"], ["duration", "tools"]);
   strings(contribution, ["role", "summary", "duration"], `${path}.contribution`);
   for (const field of ["responsibilities", "collaborators", "deliverables", "tools"]) {

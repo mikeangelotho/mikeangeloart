@@ -3,6 +3,7 @@ import { createAsync, useSearchParams } from "@solidjs/router";
 import { createMemo, Show } from "solid-js";
 import SEO from "~/components/SEO";
 import CollectionGrid from "~/components/Collection";
+import { siteContent } from "~/content/site-content";
 import { fetchPortfolio } from "~/utils/portfolio";
 import { H1 } from "~/layout/Headings";
 
@@ -87,8 +88,16 @@ export default function ProjectPage() {
         }}
       />
       <main id="main-content" class="w-full pt-28 pb-6 text-black dark:text-white sm:pt-32 sm:pb-8">
-        <header class="hero-enter max-w-7xl mx-auto px-6 pb-4 text-center" style={{ "--enter-delay": "0ms" }}>
-          <H1>Work</H1>
+        <header class="max-w-[90rem] mx-auto px-6 pb-8 text-center sm:pb-10">
+          <div class="hero-enter" style={{ "--enter-delay": "0ms" }}>
+            <H1>{siteContent.workPage.title}</H1>
+          </div>
+          <p
+            class="type-intro hero-enter mx-auto mt-3 max-w-2xl text-balance text-black/65 dark:text-white/65"
+            style={{ "--enter-delay": "90ms" }}
+          >
+            {siteContent.workPage.intro}
+          </p>
         </header>
         <Show when={portfolioCollection()}>
           <CollectionGrid

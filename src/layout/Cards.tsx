@@ -2,7 +2,7 @@ import { A } from "@solidjs/router";
 import type { JSX } from "solid-js";
 
 const tagClass =
-  "inline-flex w-fit shrink-0 items-center whitespace-nowrap px-1.5 py-0.5 leading-tight text-xs font-medium text-black/65 dark:text-white/65 cursor-pointer transition-colors duration-150 hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black";
+  "inline-flex min-h-11 w-fit shrink-0 cursor-pointer items-center whitespace-nowrap px-1.5 text-sm text-black/65 underline decoration-transparent transition-colors duration-150 hover:text-black hover:decoration-current dark:text-white/65 dark:hover:text-white";
 
 export const Tag = ({
   children,

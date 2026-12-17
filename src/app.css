@@ -2,19 +2,19 @@
 @import "lenis/dist/lenis.css";
 
 @font-face {
-  font-family: "VT323";
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url("/fonts/VT323-Regular.woff2") format("woff2");
-}
-
-@font-face {
-  font-family: "Handjet";
+  font-family: "Geist Pixel Square";
   font-style: normal;
   font-weight: 400 700;
   font-display: swap;
-  src: url("/fonts/Handjet-VariableFont_ELGR,ELSH,wght.woff2") format("woff2");
+  src: url("/fonts/GeistPixel-Square.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Geist Mono";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/fonts/GeistMono-Variable.woff2") format("woff2");
 }
 
 /* Contain horizontal scrolling while allowing native vertical page scrolling. */
@@ -23,18 +23,30 @@
 }
 
 @theme {
-  --font-heading: "VT323", Arial, sans-serif;
-  --font-sans: "Handjet", Arial, sans-serif;
-  /* Optical compensation for Handjet's smaller x-height and narrower glyph width.
-   * Unified 1.25rem (20px) baseline shared by logo type, navlinks, buttons, and body copy. */
-  --text-xs: 1.0625rem;
+  --font-heading: "Geist Pixel Square", "Geist Mono", ui-monospace, monospace;
+  --font-sans: "Geist Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, monospace;
+  /* Concise 5-tier typographic scale calibrated for Geist Pixel Square + Geist Mono:
+   * 1. Display  — clamp(2rem, 1.35rem + 2.3vw, 3.5rem)       (.type-display)
+   * 2. Heading  — clamp(1.5rem, 1.25rem + 0.9vw, 2.25rem)    (.type-heading, .type-title)
+   * 3. Subhead  — clamp(1.25rem, 1.12rem + 0.45vw, 1.625rem) (.type-card-title)
+   * 4. Body     — 0.9375rem                                  (body, .type-body, .type-intro, text-base)
+   * 5. Meta     — 0.75rem                                    (.type-label, .type-section-label, text-xs)
+   */
+  --type-display: clamp(2rem, 1.35rem + 2.3vw, 3.5rem);
+  --type-heading: clamp(1.5rem, 1.25rem + 0.9vw, 2.25rem);
+  --type-subhead: clamp(1.25rem, 1.12rem + 0.45vw, 1.625rem);
+  --type-body: 0.9375rem;
+  --type-meta: 0.75rem;
+
+  --text-xs: 0.75rem;
   --text-xs--line-height: 1.45;
-  --text-sm: 1.25rem;
-  --text-sm--line-height: 1.5;
-  --text-base: 1.25rem;
-  --text-base--line-height: 1.5;
-  --text-lg: 1.4375rem;
-  --text-lg--line-height: 1.45;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.55;
+  --text-base: 0.9375rem;
+  --text-base--line-height: 1.65;
+  --text-lg: 1.0625rem;
+  --text-lg--line-height: 1.5;
 }
 
 /* Square corners are a site-wide rule, including lazy-loaded video controls. */
@@ -59,10 +71,9 @@
   body {
     color: #000;
     font-family: var(--font-sans);
-    font-size: 1.25rem;
+    font-size: 0.9375rem;
     font-weight: 400;
-    font-variation-settings: "ELGR" 2, "ELSH" 2;
-    line-height: 1.55;
+    line-height: 1.65;
   }
 
   .dark body {
@@ -76,35 +87,35 @@
   h5,
   h6 {
     font-family: var(--font-heading);
-    font-weight: 700;
-    line-height: 1.12;
+    font-weight: 500;
+    line-height: 1.14;
     letter-spacing: -0.02em;
   }
 }
 
-/* Editorial type scale anchored to the 1.25rem (20px) body/UI/logo baseline. */
+/* Concise 5-tier editorial type utilities mapped strictly to @theme tokens. */
 @utility type-display {
   font-family: var(--font-heading);
-  font-weight: 700;
-  font-size: clamp(2.25rem, 1.45rem + 2.5vw, 3.625rem);
-  line-height: 1.04;
+  font-weight: 500;
+  font-size: var(--type-display);
+  line-height: 1.08;
   letter-spacing: -0.02em;
   text-wrap: balance;
 }
 
 @utility type-title {
   font-family: var(--font-heading);
-  font-weight: 700;
-  font-size: clamp(2rem, 1.55rem + 1.45vw, 2.875rem);
-  line-height: 1.08;
-  letter-spacing: -0.02em;
+  font-weight: 500;
+  font-size: var(--type-heading);
+  line-height: 1.12;
+  letter-spacing: -0.015em;
   text-wrap: balance;
 }
 
 @utility type-heading {
   font-family: var(--font-heading);
-  font-weight: 700;
-  font-size: clamp(1.75rem, 1.45rem + 1.05vw, 2.375rem);
+  font-weight: 500;
+  font-size: var(--type-heading);
   line-height: 1.12;
   letter-spacing: -0.015em;
   text-wrap: balance;
@@ -112,9 +123,9 @@
 
 @utility type-card-title {
   font-family: var(--font-heading);
-  font-weight: 700;
-  font-size: clamp(1.5rem, 1.3rem + 0.65vw, 1.875rem);
-  line-height: 1.16;
+  font-weight: 500;
+  font-size: var(--type-subhead);
+  line-height: 1.18;
   letter-spacing: -0.015em;
   text-wrap: balance;
 }
@@ -122,35 +133,34 @@
 @utility type-intro {
   font-family: var(--font-sans);
   font-weight: 400;
-  font-size: 1.25rem;
-  line-height: 1.45;
-  letter-spacing: 0.01em;
+  font-size: var(--type-body);
+  line-height: 1.55;
+  letter-spacing: 0;
 }
 
 @utility type-body {
   font-family: var(--font-sans);
-  font-weight: 450;
-  font-variation-settings: "ELGR" 2, "ELSH" 2;
-  font-size: 1.25rem;
-  line-height: 1.55;
-  letter-spacing: 0.02em;
+  font-weight: 400;
+  font-size: var(--type-body);
+  line-height: 1.6;
+  letter-spacing: 0;
 }
 
 @utility type-label {
-  font-family: var(--font-sans);
-  font-weight: 500;
-  font-size: 1.125rem;
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: var(--type-meta);
   line-height: 1.35;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
 @utility type-section-label {
   font-family: var(--font-heading);
-  font-weight: 700;
-  font-size: 1.125rem;
+  font-weight: 500;
+  font-size: var(--type-meta);
   line-height: 1.35;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
@@ -207,199 +217,22 @@
   height: 100dvh;
 }
 
-/* Camera rack-focus lens blur + contour glow on the 3D fractal hologram logo
- * (synchronized dynamically with 3D particle dispersion inside SceneManager) */
-.hero-3d-lens {
-  filter: blur(0px) drop-shadow(0 0 8px rgba(255, 255, 255, 0.68)) drop-shadow(0 0 20px rgba(210, 210, 210, 0.36));
-  opacity: 0.34;
-  will-change: filter, opacity;
-}
-
-/* Subtle upward holographic projection ray anchored to the bottom of the hero,
- * widening gently and fading out into the 3D hologram.
- * Uses luminous light tones + screen blending in BOTH light and dark mode so it always
- * projects light upward rather than inverting into a shadow in light mode. */
-.hero-holo-beam {
-  --beam-outer-start: rgba(255, 255, 255, 0.34);
-  --beam-outer-mid: rgba(255, 255, 255, 0.16);
-  --beam-core-start: rgba(255, 255, 255, 0.44);
-  --beam-core-mid: rgba(255, 255, 255, 0.18);
-  --beam-grain: rgba(255, 255, 255, 0.36);
-  --beam-emitter: rgba(255, 255, 255, 0.52);
-  position: absolute;
-  left: 50%;
-  bottom: 0;
-  width: min(40rem, 90vw);
-  height: 66%;
-  transform: translateX(-50%);
-  mix-blend-mode: screen;
-  pointer-events: none;
-  z-index: 0;
-}
-
-.dark .hero-holo-beam {
-  --beam-outer-start: rgba(230, 230, 230, 0.14);
-  --beam-outer-mid: rgba(185, 185, 185, 0.065);
-  --beam-core-start: rgba(255, 255, 255, 0.145);
-  --beam-core-mid: rgba(215, 215, 215, 0.055);
-  --beam-grain: rgba(240, 240, 240, 0.15);
-  --beam-emitter: rgba(235, 235, 235, 0.22);
-}
-
-.hero-holo-beam__cone,
-.hero-holo-beam__core,
-.hero-holo-beam__grain {
-  position: absolute;
-  inset: 0;
-  display: block;
-}
-
-/* Soft outer volumetric cone widening seamlessly from the bottom emitter up to the 3D model */
-.hero-holo-beam__cone {
-  background: conic-gradient(
-    from 316deg at 50% 108%,
-    transparent 0deg,
-    var(--beam-outer-mid) 22deg,
-    var(--beam-outer-start) 44deg,
-    var(--beam-outer-mid) 66deg,
-    transparent 88deg
-  );
-  filter: blur(18px);
-  -webkit-mask-image: linear-gradient(
-    to top,
-    rgba(0, 0, 0, 0.85) 0%,
-    rgba(0, 0, 0, 0.5) 34%,
-    rgba(0, 0, 0, 0.14) 68%,
-    transparent 94%
-  );
-  mask-image: linear-gradient(
-    to top,
-    rgba(0, 0, 0, 0.85) 0%,
-    rgba(0, 0, 0, 0.5) 34%,
-    rgba(0, 0, 0, 0.14) 68%,
-    transparent 94%
-  );
-}
-
-/* Narrower luminous inner projection ray fading out right into the model center */
-.hero-holo-beam__core {
-  top: 14%;
-  background: conic-gradient(
-    from 334deg at 50% 108%,
-    transparent 0deg,
-    var(--beam-core-mid) 14deg,
-    var(--beam-core-start) 26deg,
-    var(--beam-core-mid) 38deg,
-    transparent 52deg
-  );
-  filter: blur(14px);
-  -webkit-mask-image: linear-gradient(
-    to top,
-    rgba(0, 0, 0, 0.8) 0%,
-    rgba(0, 0, 0, 0.42) 44%,
-    transparent 90%
-  );
-  mask-image: linear-gradient(
-    to top,
-    rgba(0, 0, 0, 0.8) 0%,
-    rgba(0, 0, 0, 0.42) 44%,
-    transparent 90%
-  );
-}
-
-/* Whisper-faint upward-drifting micro-dither dust inside the light cone:
- * Stationary conic/linear mask on the host + GPU-composited translate3d drift
- * on ::before (eliminates 60fps main-thread background-position repaints). */
-.hero-holo-beam__grain {
-  overflow: hidden;
-  opacity: 0.32;
-  -webkit-mask-image:
-    conic-gradient(
-      from 324deg at 50% 108%,
-      transparent 0deg,
-      rgba(0, 0, 0, 0.75) 36deg,
-      transparent 72deg
-    ),
-    linear-gradient(to top, rgba(0, 0, 0, 0.65) 0%, rgba(0, 0, 0, 0.2) 44%, transparent 82%);
-  mask-image:
-    conic-gradient(
-      from 324deg at 50% 108%,
-      transparent 0deg,
-      rgba(0, 0, 0, 0.75) 36deg,
-      transparent 72deg
-    ),
-    linear-gradient(to top, rgba(0, 0, 0, 0.65) 0%, rgba(0, 0, 0, 0.2) 44%, transparent 82%);
-  -webkit-mask-composite: source-in;
-  mask-composite: intersect;
-}
-
-.hero-holo-beam__grain::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 -24px 0;
-  background-image: repeating-conic-gradient(
-    var(--beam-grain) 0 25%,
-    transparent 0 50%
-  );
-  background-size: 4px 4px;
-  will-change: transform;
-}
-
-/* Subtle emitter focal glow resting right on the bottom edge of the hero */
-.hero-holo-beam__emitter {
-  position: absolute;
-  left: 50%;
-  bottom: -8px;
-  width: 9rem;
-  height: 1.5rem;
-  transform: translateX(-50%);
-  background: radial-gradient(ellipse at 50% 80%, var(--beam-emitter) 0%, transparent 72%);
-  filter: blur(12px);
-}
-
-@keyframes holo-beam-rise {
-  from {
-    transform: translate3d(0, 0, 0);
-  }
-  to {
-    transform: translate3d(0, -24px, 0);
-  }
-}
-
-@keyframes holo-beam-breathe {
-  0%, 100% {
-    opacity: 0.85;
-  }
-  50% {
-    opacity: 1;
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .hero-holo-beam__cone,
-  .hero-holo-beam__core {
-    animation: holo-beam-breathe 14s ease-in-out infinite;
-  }
-
-  .hero-holo-beam__grain::before {
-    animation: holo-beam-rise 9s linear infinite;
-  }
-}
-
-.home-intro-logo[data-hero-offscreen="true"] {
-  visibility: hidden;
-}
-
-.home-intro-logo[data-hero-offscreen="true"] .hero-holo-beam__cone,
-.home-intro-logo[data-hero-offscreen="true"] .hero-holo-beam__core,
-.home-intro-logo[data-hero-offscreen="true"] .hero-holo-beam__grain::before {
-  animation-play-state: paused;
-}
-
 /* Signature 2-row micro-square equalizer underline:
  * 2 stacked rows of 2x2px squares (1px gaps, ~55% smaller area than 3x3px).
  * Each row starts with 3 resting tiles (8px), expands & fills at a different cadence,
  * and both rows converge to finish at the exact same moment (300ms). */
+@property --eq-peak {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 1;
+}
+
+@property --eq-floor {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 1;
+}
+
 .eq-link {
   --eq-tile: 2px;
   --eq-gap: 1px;
@@ -415,8 +248,8 @@
 }
 
 .dark .eq-link {
-  --eq-rest: #d4d4d4;
-  --eq-fill: #4f4f4f;
+  --eq-rest: rgba(255, 255, 255, 0.42);
+  --eq-fill: #f5f5f5;
 }
 
 .dark .eq-link--hero {
@@ -467,7 +300,8 @@ html:not(.dark) .eq-link--hero {
   opacity: 0.5;
   transition:
     width 160ms steps(14, end) 0ms,
-    background-size 140ms steps(14, end) 10ms;
+    background-size 140ms steps(14, end) 10ms,
+    opacity 160ms ease-out;
 }
 
 /* Hover-only variant for card titles: clean at rest, full 2-row equalizer sweep on card hover */
@@ -476,10 +310,20 @@ html:not(.dark) .eq-link--hero {
   width: 0;
 }
 
-/* Positioned host for the interactive digital dither canvas behind homepage cards.
- * No z-index on .dither-card (and no isolate on parent grids) so its z-1 mix-blend-overlay
- * canvas blends directly with the live BgGradient while staying strictly behind every
- * sibling card's z-2 surface. */
+/* Generous invisible activation pad around inline .eq-link triggers so cursor
+ * movement near the text edges or beneath the 2-row underline stays engaged
+ * without shifting visual alignment or baseline geometry. */
+.group:has(> .eq-link):not(.flex-1) {
+  position: relative;
+}
+
+.group:has(> .eq-link):not(.flex-1)::after {
+  content: "";
+  position: absolute;
+  inset: -14px -15px -22px -15px;
+}
+
+/* Positioned host for the interactive digital dither canvas behind cards. */
 .dither-card {
   position: relative;
 }
@@ -518,18 +362,7 @@ html:not(.dark) .eq-link--hero {
     );
 }
 
-.card-slide-layer {
-  contain: layout paint;
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
-}
-
-/* Prevent the global picture transition from fighting GPU-composited slide crossfades. */
-.card-slide-layer picture {
-  transition: none;
-}
-
-/* Cross-browser frosted glass blur overlay for 4:5 homepage cards:
+/* Cross-browser frosted glass blur overlay for homepage cards:
  * combines -webkit-backdrop-filter + standard backdrop-filter with a high-contrast
  * tinted scrim + @supports fallback so text stays crisp over both bright and dark images. */
 .card-info-overlay {
@@ -578,347 +411,112 @@ html:not(.dark) .eq-link--hero {
   }
 }
 
-/* Top-only curved glass optical bend & progressive blur edge (sits at z-30 below Navbar z-100).
- * Real SVG feDisplacementMap cylindrical/bevel refraction bends content off-screen behind
- * the navbar (Chromium), layered with 5 transparent progressive blur strata across all
- * browsers — no milky white overlay tint. */
-.viewport-edge-lens {
-  --lens-depth-top: rgba(255, 255, 255, 0.84);
-  --lens-depth-mid: rgba(255, 255, 255, 0.52);
-  --lens-depth-low: rgba(255, 255, 255, 0.16);
-  --lens-l1-brightness: 1.08;
-  --lens-l2-brightness: 1.16;
-  --lens-l3-brightness: 1.26;
-  --lens-l4-brightness: 1.38;
-  --lens-l5-brightness: 1.52;
-  --lens-l1-contrast: 0.96;
-  --lens-l2-contrast: 0.91;
-  --lens-l3-contrast: 0.86;
-  --lens-l4-contrast: 0.8;
-  --lens-l5-contrast: 0.74;
-  overflow: hidden;
+/* Floating translucent glass pill header on scroll:
+ * Driven continuously by --nav-progress (0..1) using GPU-composited transforms
+ * and opacity so down-scroll and up-scroll stay locked in sync with the hero
+ * dissolve/return without triggering layout reflows during scroll. */
+.nav-pill {
+  --nav-progress: 0;
+  --nav-inset-x: 16px;
 }
 
-.dark .viewport-edge-lens {
-  --lens-depth-top: rgba(0, 0, 0, 0.58);
-  --lens-depth-mid: rgba(0, 0, 0, 0.22);
-  --lens-depth-low: rgba(0, 0, 0, 0.03);
-  --lens-l1-brightness: 0.92;
-  --lens-l2-brightness: 0.84;
-  --lens-l3-brightness: 0.74;
-  --lens-l4-brightness: 0.62;
-  --lens-l5-brightness: 0.48;
-  --lens-l1-contrast: 1.08;
-  --lens-l2-contrast: 1.16;
-  --lens-l3-contrast: 1.26;
-  --lens-l4-contrast: 1.36;
-  --lens-l5-contrast: 1.48;
-}
-
-.viewport-edge-lens--top {
-  height: 4.5rem;
-}
-
-@media (min-width: 1024px) {
-  .viewport-edge-lens--top {
-    height: 5.25rem;
+@media (min-width: 640px) {
+  .nav-pill {
+    --nav-inset-x: 20px;
   }
 }
 
-.viewport-edge-lens__refract,
-.viewport-edge-lens__layer,
-.viewport-edge-lens__bevel {
-  position: absolute;
-  inset: 0;
-  display: block;
-  opacity: var(--lens-opacity, 0);
-  transition: opacity 320ms ease-out;
-}
-
-/* Real pixel-level optical bend via SVG feDisplacementMap (Chromium; safe no-op in Safari/Firefox) */
-.viewport-edge-lens__refract {
-  -webkit-backdrop-filter: url(#viewport-edge-bend);
-  backdrop-filter: url(#viewport-edge-bend);
-  -webkit-mask-image: linear-gradient(
-    to bottom,
-    #000 0%,
-    rgba(0, 0, 0, 0.86) 34%,
-    rgba(0, 0, 0, 0.42) 66%,
-    rgba(0, 0, 0, 0.1) 86%,
-    transparent 100%
-  );
-  mask-image: linear-gradient(
-    to bottom,
-    #000 0%,
-    rgba(0, 0, 0, 0.86) 34%,
-    rgba(0, 0, 0, 0.42) 66%,
-    rgba(0, 0, 0, 0.1) 86%,
-    transparent 100%
-  );
-}
-
-/* 5 progressive Gaussian blur + smoked-glass darkening/contrast strata ramping into
- * the curved top edge so bent content gains rich optical depth instead of flattening. */
-.viewport-edge-lens__layer--l1 {
-  -webkit-backdrop-filter: blur(0.8px) brightness(var(--lens-l1-brightness)) contrast(var(--lens-l1-contrast));
-  backdrop-filter: blur(0.8px) brightness(var(--lens-l1-brightness)) contrast(var(--lens-l1-contrast));
-  -webkit-mask-image: linear-gradient(
-    to bottom,
-    #000 0%,
-    rgba(0, 0, 0, 0.72) 40%,
-    rgba(0, 0, 0, 0.2) 72%,
-    transparent 100%
-  );
-  mask-image: linear-gradient(
-    to bottom,
-    #000 0%,
-    rgba(0, 0, 0, 0.72) 40%,
-    rgba(0, 0, 0, 0.2) 72%,
-    transparent 100%
-  );
-}
-
-.viewport-edge-lens__layer--l2 {
-  -webkit-backdrop-filter: blur(2px) brightness(var(--lens-l2-brightness)) contrast(var(--lens-l2-contrast));
-  backdrop-filter: blur(2px) brightness(var(--lens-l2-brightness)) contrast(var(--lens-l2-contrast));
-  -webkit-mask-image: linear-gradient(
-    to bottom,
-    #000 0%,
-    rgba(0, 0, 0, 0.62) 30%,
-    rgba(0, 0, 0, 0.14) 56%,
-    transparent 80%
-  );
-  mask-image: linear-gradient(
-    to bottom,
-    #000 0%,
-    rgba(0, 0, 0, 0.62) 30%,
-    rgba(0, 0, 0, 0.14) 56%,
-    transparent 80%
-  );
-}
-
-.viewport-edge-lens__layer--l3 {
-  -webkit-backdrop-filter: blur(4.5px) brightness(var(--lens-l3-brightness)) contrast(var(--lens-l3-contrast));
-  backdrop-filter: blur(4.5px) brightness(var(--lens-l3-brightness)) contrast(var(--lens-l3-contrast));
-  -webkit-mask-image: linear-gradient(
-    to bottom,
-    #000 0%,
-    rgba(0, 0, 0, 0.54) 22%,
-    rgba(0, 0, 0, 0.1) 44%,
-    transparent 64%
-  );
-  mask-image: linear-gradient(
-    to bottom,
-    #000 0%,
-    rgba(0, 0, 0, 0.54) 22%,
-    rgba(0, 0, 0, 0.1) 44%,
-    transparent 64%
-  );
-}
-
-.viewport-edge-lens__layer--l4 {
-  -webkit-backdrop-filter: blur(8.5px) brightness(var(--lens-l4-brightness)) contrast(var(--lens-l4-contrast));
-  backdrop-filter: blur(8.5px) brightness(var(--lens-l4-brightness)) contrast(var(--lens-l4-contrast));
-  -webkit-mask-image: linear-gradient(
-    to bottom,
-    #000 0%,
-    rgba(0, 0, 0, 0.46) 14%,
-    rgba(0, 0, 0, 0.08) 32%,
-    transparent 48%
-  );
-  mask-image: linear-gradient(
-    to bottom,
-    #000 0%,
-    rgba(0, 0, 0, 0.46) 14%,
-    rgba(0, 0, 0, 0.08) 32%,
-    transparent 48%
-  );
-}
-
-.viewport-edge-lens__layer--l5 {
-  -webkit-backdrop-filter: blur(14px) brightness(var(--lens-l5-brightness)) contrast(var(--lens-l5-contrast));
-  backdrop-filter: blur(14px) brightness(var(--lens-l5-brightness)) contrast(var(--lens-l5-contrast));
-  -webkit-mask-image: linear-gradient(
-    to bottom,
-    #000 0%,
-    rgba(0, 0, 0, 0.4) 8%,
-    transparent 26%
-  );
-  mask-image: linear-gradient(
-    to bottom,
-    #000 0%,
-    rgba(0, 0, 0, 0.4) 8%,
-    transparent 26%
-  );
-}
-
-/* Light mode runs contrast(<1) BEFORE brightness(>1) to lift pure-black shadows upward
- * (exposure + black-point lift) while keeping white highlights clean at 100% white. */
-html:not(.dark) .viewport-edge-lens__layer--l1 {
-  -webkit-backdrop-filter: blur(0.8px) contrast(var(--lens-l1-contrast)) brightness(var(--lens-l1-brightness));
-  backdrop-filter: blur(0.8px) contrast(var(--lens-l1-contrast)) brightness(var(--lens-l1-brightness));
-}
-
-html:not(.dark) .viewport-edge-lens__layer--l2 {
-  -webkit-backdrop-filter: blur(2px) contrast(var(--lens-l2-contrast)) brightness(var(--lens-l2-brightness));
-  backdrop-filter: blur(2px) contrast(var(--lens-l2-contrast)) brightness(var(--lens-l2-brightness));
-}
-
-html:not(.dark) .viewport-edge-lens__layer--l3 {
-  -webkit-backdrop-filter: blur(4.5px) contrast(var(--lens-l3-contrast)) brightness(var(--lens-l3-brightness));
-  backdrop-filter: blur(4.5px) contrast(var(--lens-l3-contrast)) brightness(var(--lens-l3-brightness));
-}
-
-html:not(.dark) .viewport-edge-lens__layer--l4 {
-  -webkit-backdrop-filter: blur(8.5px) contrast(var(--lens-l4-contrast)) brightness(var(--lens-l4-brightness));
-  backdrop-filter: blur(8.5px) contrast(var(--lens-l4-contrast)) brightness(var(--lens-l4-brightness));
-}
-
-html:not(.dark) .viewport-edge-lens__layer--l5 {
-  -webkit-backdrop-filter: blur(14px) contrast(var(--lens-l5-contrast)) brightness(var(--lens-l5-brightness));
-  backdrop-filter: blur(14px) contrast(var(--lens-l5-contrast)) brightness(var(--lens-l5-brightness));
-}
-
-/* Theme-matched receding-tangent cylindrical falloff (luminous light / deep dark) */
-.viewport-edge-lens--top .viewport-edge-lens__bevel {
+.nav-pill-surface {
+  border-radius: 9999px !important;
+  opacity: var(--nav-progress, 0);
+  transition: opacity 110ms ease-out;
+  will-change: opacity;
+  background-color: rgba(255, 255, 255, 0.78);
   background-image: linear-gradient(
-    to bottom,
-    var(--lens-depth-top) 0%,
-    var(--lens-depth-mid) 34%,
-    var(--lens-depth-low) 68%,
-    transparent 100%
+    180deg,
+    rgba(255, 255, 255, 0.88) 0%,
+    rgba(248, 250, 252, 0.72) 100%
   );
-  background-size: 100% 100%;
-  background-repeat: no-repeat;
-  background-position: 0 0;
+  -webkit-backdrop-filter: blur(18px) saturate(165%);
+  backdrop-filter: blur(18px) saturate(165%);
+  box-shadow:
+    0 4px 12px -2px rgba(0, 0, 0, 0.1),
+    0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+.nav-pill-brand {
+  transform: translate3d(
+    calc(var(--nav-progress, 0) * var(--nav-inset-x)),
+    0,
+    0
+  );
+  transition: transform 110ms ease-out;
+  will-change: transform;
+}
+
+.nav-pill-desktop-actions {
+  transform: translate3d(
+    calc(9px - var(--nav-progress, 0) * (var(--nav-inset-x) + 9px)),
+    0,
+    0
+  );
+  transition: transform 110ms ease-out;
+  will-change: transform;
+}
+
+.nav-pill-mobile-actions {
+  transform: translate3d(
+    calc(var(--nav-progress, 0) * var(--nav-inset-x) * -1),
+    0,
+    0
+  );
+  transition: transform 110ms ease-out;
+  will-change: transform;
+}
+
+.nav-pill-mobile-btn {
+  border: 1px solid transparent;
+  border-color: color-mix(
+    in srgb,
+    currentColor calc((1 - var(--nav-progress, 0)) * 15%),
+    transparent
+  );
+}
+
+.nav-pill-mobile-btn:hover {
+  border-color: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-pill-surface,
+  .nav-pill-brand,
+  .nav-pill-desktop-actions,
+  .nav-pill-mobile-actions {
+    transition: none;
+  }
+}
+
+.dark .nav-pill-surface {
+  background-color: rgba(18, 20, 26, 0.78);
+  background-image: linear-gradient(
+    180deg,
+    rgba(24, 27, 34, 0.84) 0%,
+    rgba(12, 14, 18, 0.74) 100%
+  );
+  box-shadow:
+    0 6px 16px -2px rgba(0, 0, 0, 0.62),
+    0 2px 5px rgba(0, 0, 0, 0.42);
 }
 
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .viewport-edge-lens {
-    --lens-depth-top: rgba(255, 255, 255, 0.65);
+  .nav-pill-surface {
+    background-color: rgba(255, 255, 255, 0.96);
+    background-image: none;
   }
 
-  .dark .viewport-edge-lens {
-    --lens-depth-top: rgba(0, 0, 0, 0.68);
-  }
-}
-
-/* Containerless feathered frosted mist behind the compressed scrolled navbar.
- * Uses a single smooth elliptical Gaussian-like radial mask (no boxy intersect
- * corners) and sheer translucency so it enhances legibility cleanly without
- * muddying underlying imagery or leaving any visible outline, terminating above
- * lg:top-24 (96px) sticky project headlines. */
-.nav-feather-backdrop {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: -16px;
-  pointer-events: none;
-  background: linear-gradient(
-    to bottom,
-    rgba(255, 255, 255, 0.72) 0%,
-    rgba(255, 255, 255, 0.42) 55%,
-    rgba(255, 255, 255, 0) 100%
-  );
-  -webkit-backdrop-filter: blur(10px) contrast(0.9) brightness(1.18);
-  backdrop-filter: blur(10px) contrast(0.9) brightness(1.18);
-  -webkit-mask-image: linear-gradient(
-    to bottom,
-    #000 0%,
-    rgba(0, 0, 0, 0.92) 38%,
-    rgba(0, 0, 0, 0.62) 60%,
-    rgba(0, 0, 0, 0.28) 78%,
-    rgba(0, 0, 0, 0.06) 91%,
-    transparent 100%
-  );
-  mask-image: linear-gradient(
-    to bottom,
-    #000 0%,
-    rgba(0, 0, 0, 0.92) 38%,
-    rgba(0, 0, 0, 0.62) 60%,
-    rgba(0, 0, 0, 0.28) 78%,
-    rgba(0, 0, 0, 0.06) 91%,
-    transparent 100%
-  );
-}
-
-.dark .nav-feather-backdrop {
-  background: linear-gradient(
-    to bottom,
-    rgba(0, 0, 0, 0.46) 0%,
-    rgba(0, 0, 0, 0.22) 55%,
-    rgba(0, 0, 0, 0) 100%
-  );
-  -webkit-backdrop-filter: blur(10px) contrast(1.16);
-  backdrop-filter: blur(10px) contrast(1.16);
-}
-
-@media (min-width: 1024px) {
-  .nav-feather-backdrop {
-    top: -8px;
-    left: -7rem;
-    right: -7rem;
-    bottom: -20px;
-    background: radial-gradient(
-      ellipse 52% 96% at 50% 0%,
-      rgba(255, 255, 255, 0.72) 0%,
-      rgba(255, 255, 255, 0.48) 46%,
-      rgba(255, 255, 255, 0.18) 74%,
-      rgba(255, 255, 255, 0) 100%
-    );
-    -webkit-mask-image: radial-gradient(
-      ellipse 52% 100% at 50% 0%,
-      #000 0%,
-      #000 34%,
-      rgba(0, 0, 0, 0.86) 48%,
-      rgba(0, 0, 0, 0.58) 62%,
-      rgba(0, 0, 0, 0.28) 76%,
-      rgba(0, 0, 0, 0.08) 88%,
-      rgba(0, 0, 0, 0.015) 95%,
-      transparent 100%
-    );
-    mask-image: radial-gradient(
-      ellipse 52% 100% at 50% 0%,
-      #000 0%,
-      #000 34%,
-      rgba(0, 0, 0, 0.86) 48%,
-      rgba(0, 0, 0, 0.58) 62%,
-      rgba(0, 0, 0, 0.28) 76%,
-      rgba(0, 0, 0, 0.08) 88%,
-      rgba(0, 0, 0, 0.015) 95%,
-      transparent 100%
-    );
-  }
-
-  .dark .nav-feather-backdrop {
-    background: radial-gradient(
-      ellipse 52% 96% at 50% 0%,
-      rgba(0, 0, 0, 0.48) 0%,
-      rgba(0, 0, 0, 0.28) 46%,
-      rgba(0, 0, 0, 0.08) 74%,
-      rgba(0, 0, 0, 0) 100%
-    );
-  }
-}
-
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .nav-feather-backdrop {
-    background: radial-gradient(
-      ellipse 52% 96% at 50% 0%,
-      rgba(255, 255, 255, 0.82) 0%,
-      rgba(255, 255, 255, 0.55) 50%,
-      rgba(255, 255, 255, 0) 100%
-    );
-  }
-
-  .dark .nav-feather-backdrop {
-    background: radial-gradient(
-      ellipse 52% 96% at 50% 0%,
-      rgba(0, 0, 0, 0.78) 0%,
-      rgba(0, 0, 0, 0.5) 50%,
-      rgba(0, 0, 0, 0) 100%
-    );
+  .dark .nav-pill-surface {
+    background-color: rgba(18, 20, 26, 0.96);
+    background-image: none;
   }
 }
 
@@ -943,417 +541,154 @@ html:not(.dark) .viewport-edge-lens__layer--l5 {
   background-size: 100% 100%, 100% 100%;
   transition:
     width 160ms steps(14, end) 70ms,
-    background-size 190ms steps(14, end) 110ms;
+    background-size 190ms steps(14, end) 110ms,
+    opacity 240ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Organic, non-repetitive 3px-grid-aligned flickering across both rows using coprime
- * tile periods (87px = 29 tiles on Row 1, 93px = 31 tiles on Row 2), varying 1-3 dot
- * sparse masks, and irregular timestamps/durations (2.37s vs 3.13s). */
-@keyframes eq-row-blink-a {
-  0%, 100% {
-    -webkit-mask-image: linear-gradient(
-      to right,
-      #000 0 9px,
-      rgba(0, 0, 0, 0.22) 9px 12px,
-      #000 12px 45px,
-      rgba(0, 0, 0, 0.22) 45px 48px,
-      #000 48px 72px,
-      rgba(0, 0, 0, 0.22) 72px 75px,
-      #000 75px 87px
-    );
-    mask-image: linear-gradient(
-      to right,
-      #000 0 9px,
-      rgba(0, 0, 0, 0.22) 9px 12px,
-      #000 12px 45px,
-      rgba(0, 0, 0, 0.22) 45px 48px,
-      #000 48px 72px,
-      rgba(0, 0, 0, 0.22) 72px 75px,
-      #000 75px 87px
-    );
-    -webkit-mask-position: 0 0;
-    mask-position: 0 0;
+/* Smooth fading gradient dot-matrix lighting:
+ * Engaged immediately on mouse/pen hover via [data-eq-light="active"] so the
+ * luminous fading gradient wave sweeps smoothly from 0px directly to cursor X
+ * (never overshooting to the far edge) and then tracks horizontal movement.
+ * On mouse out, [data-eq-light="leaving"] keeps the bright gradient highlight
+ * vivid (--eq-fill + --eq-peak: 1) while sweeping it back right-to-left inside
+ * the collapsing underline, then hands resting dots smoothly into --eq-rest.
+ * Keyboard :focus-visible stays cleanly unmasked. */
+@keyframes eq-leave-rest {
+  0%,
+  70% {
+    --eq-peak: 1;
+    --eq-floor: 0.2;
   }
-  7% {
-    -webkit-mask-image: linear-gradient(
-      to right,
-      #000 0 21px,
-      rgba(0, 0, 0, 0.2) 21px 24px,
-      #000 24px 60px,
-      rgba(0, 0, 0, 0.2) 60px 63px,
-      #000 63px 87px
-    );
-    mask-image: linear-gradient(
-      to right,
-      #000 0 21px,
-      rgba(0, 0, 0, 0.2) 21px 24px,
-      #000 24px 60px,
-      rgba(0, 0, 0, 0.2) 60px 63px,
-      #000 63px 87px
-    );
-    -webkit-mask-position: 27px 0;
-    mask-position: 27px 0;
-  }
-  18% {
-    -webkit-mask-image: linear-gradient(
-      to right,
-      #000 0 33px,
-      rgba(0, 0, 0, 0.22) 33px 36px,
-      #000 36px 87px
-    );
-    mask-image: linear-gradient(
-      to right,
-      #000 0 33px,
-      rgba(0, 0, 0, 0.22) 33px 36px,
-      #000 36px 87px
-    );
-    -webkit-mask-position: -12px 0;
-    mask-position: -12px 0;
-  }
-  25% {
-    -webkit-mask-image: linear-gradient(
-      to right,
-      #000 0 6px,
-      rgba(0, 0, 0, 0.22) 6px 9px,
-      #000 9px 27px,
-      rgba(0, 0, 0, 0.22) 27px 30px,
-      #000 30px 51px,
-      rgba(0, 0, 0, 0.22) 51px 54px,
-      #000 54px 81px,
-      rgba(0, 0, 0, 0.22) 81px 84px,
-      #000 84px 87px
-    );
-    mask-image: linear-gradient(
-      to right,
-      #000 0 6px,
-      rgba(0, 0, 0, 0.22) 6px 9px,
-      #000 9px 27px,
-      rgba(0, 0, 0, 0.22) 27px 30px,
-      #000 30px 51px,
-      rgba(0, 0, 0, 0.22) 51px 54px,
-      #000 54px 81px,
-      rgba(0, 0, 0, 0.22) 81px 84px,
-      #000 84px 87px
-    );
-    -webkit-mask-position: 42px 0;
-    mask-position: 42px 0;
-  }
-  37% {
-    -webkit-mask-image: linear-gradient(to right, #000 0, #000 87px);
-    mask-image: linear-gradient(to right, #000 0, #000 87px);
-    -webkit-mask-position: 42px 0;
-    mask-position: 42px 0;
-  }
-  44% {
-    -webkit-mask-image: linear-gradient(
-      to right,
-      #000 0 15px,
-      rgba(0, 0, 0, 0.22) 15px 18px,
-      #000 18px 66px,
-      rgba(0, 0, 0, 0.22) 66px 69px,
-      #000 69px 87px
-    );
-    mask-image: linear-gradient(
-      to right,
-      #000 0 15px,
-      rgba(0, 0, 0, 0.22) 15px 18px,
-      #000 18px 66px,
-      rgba(0, 0, 0, 0.22) 66px 69px,
-      #000 69px 87px
-    );
-    -webkit-mask-position: -30px 0;
-    mask-position: -30px 0;
-  }
-  58% {
-    -webkit-mask-image: linear-gradient(
-      to right,
-      #000 0 9px,
-      rgba(0, 0, 0, 0.22) 9px 12px,
-      #000 12px 45px,
-      rgba(0, 0, 0, 0.22) 45px 48px,
-      #000 48px 72px,
-      rgba(0, 0, 0, 0.22) 72px 75px,
-      #000 75px 87px
-    );
-    mask-image: linear-gradient(
-      to right,
-      #000 0 9px,
-      rgba(0, 0, 0, 0.22) 9px 12px,
-      #000 12px 45px,
-      rgba(0, 0, 0, 0.22) 45px 48px,
-      #000 48px 72px,
-      rgba(0, 0, 0, 0.22) 72px 75px,
-      #000 75px 87px
-    );
-    -webkit-mask-position: 18px 0;
-    mask-position: 18px 0;
-  }
-  67% {
-    -webkit-mask-image: linear-gradient(
-      to right,
-      #000 0 48px,
-      rgba(0, 0, 0, 0.2) 48px 51px,
-      #000 51px 87px
-    );
-    mask-image: linear-gradient(
-      to right,
-      #000 0 48px,
-      rgba(0, 0, 0, 0.2) 48px 51px,
-      #000 51px 87px
-    );
-    -webkit-mask-position: 54px 0;
-    mask-position: 54px 0;
-  }
-  76% {
-    -webkit-mask-image: linear-gradient(
-      to right,
-      #000 0 21px,
-      rgba(0, 0, 0, 0.2) 21px 24px,
-      #000 24px 60px,
-      rgba(0, 0, 0, 0.2) 60px 63px,
-      #000 63px 87px
-    );
-    mask-image: linear-gradient(
-      to right,
-      #000 0 21px,
-      rgba(0, 0, 0, 0.2) 21px 24px,
-      #000 24px 60px,
-      rgba(0, 0, 0, 0.2) 60px 63px,
-      #000 63px 87px
-    );
-    -webkit-mask-position: -21px 0;
-    mask-position: -21px 0;
-  }
-  89% {
-    -webkit-mask-image: linear-gradient(to right, #000 0, #000 87px);
-    mask-image: linear-gradient(to right, #000 0, #000 87px);
-    -webkit-mask-position: -21px 0;
-    mask-position: -21px 0;
-  }
-}
-
-@keyframes eq-row-blink-b {
-  0%, 100% {
-    -webkit-mask-image: linear-gradient(
-      to right,
-      #000 0 3px,
-      rgba(0, 0, 0, 0.2) 3px 6px,
-      #000 6px 39px,
-      rgba(0, 0, 0, 0.2) 39px 42px,
-      #000 42px 78px,
-      rgba(0, 0, 0, 0.2) 78px 81px,
-      #000 81px 93px
-    );
-    mask-image: linear-gradient(
-      to right,
-      #000 0 3px,
-      rgba(0, 0, 0, 0.2) 3px 6px,
-      #000 6px 39px,
-      rgba(0, 0, 0, 0.2) 39px 42px,
-      #000 42px 78px,
-      rgba(0, 0, 0, 0.2) 78px 81px,
-      #000 81px 93px
-    );
-    -webkit-mask-position: 12px 0;
-    mask-position: 12px 0;
-  }
-  11% {
-    -webkit-mask-image: linear-gradient(
-      to right,
-      #000 0 24px,
-      rgba(0, 0, 0, 0.22) 24px 27px,
-      #000 27px 57px,
-      rgba(0, 0, 0, 0.22) 57px 60px,
-      #000 60px 93px
-    );
-    mask-image: linear-gradient(
-      to right,
-      #000 0 24px,
-      rgba(0, 0, 0, 0.22) 24px 27px,
-      #000 27px 57px,
-      rgba(0, 0, 0, 0.22) 57px 60px,
-      #000 60px 93px
-    );
-    -webkit-mask-position: -24px 0;
-    mask-position: -24px 0;
-  }
-  19% {
-    -webkit-mask-image: linear-gradient(to right, #000 0, #000 93px);
-    mask-image: linear-gradient(to right, #000 0, #000 93px);
-    -webkit-mask-position: -24px 0;
-    mask-position: -24px 0;
-  }
-  31% {
-    -webkit-mask-image: linear-gradient(
-      to right,
-      #000 0 12px,
-      rgba(0, 0, 0, 0.22) 12px 15px,
-      #000 15px 30px,
-      rgba(0, 0, 0, 0.22) 30px 33px,
-      #000 33px 66px,
-      rgba(0, 0, 0, 0.22) 66px 69px,
-      #000 69px 84px,
-      rgba(0, 0, 0, 0.22) 84px 87px,
-      #000 87px 93px
-    );
-    mask-image: linear-gradient(
-      to right,
-      #000 0 12px,
-      rgba(0, 0, 0, 0.22) 12px 15px,
-      #000 15px 30px,
-      rgba(0, 0, 0, 0.22) 30px 33px,
-      #000 33px 66px,
-      rgba(0, 0, 0, 0.22) 66px 69px,
-      #000 69px 84px,
-      rgba(0, 0, 0, 0.22) 84px 87px,
-      #000 87px 93px
-    );
-    -webkit-mask-position: 51px 0;
-    mask-position: 51px 0;
-  }
-  43% {
-    -webkit-mask-image: linear-gradient(
-      to right,
-      #000 0 45px,
-      rgba(0, 0, 0, 0.2) 45px 48px,
-      #000 48px 93px
-    );
-    mask-image: linear-gradient(
-      to right,
-      #000 0 45px,
-      rgba(0, 0, 0, 0.2) 45px 48px,
-      #000 48px 93px
-    );
-    -webkit-mask-position: 6px 0;
-    mask-position: 6px 0;
-  }
-  52% {
-    -webkit-mask-image: linear-gradient(
-      to right,
-      #000 0 3px,
-      rgba(0, 0, 0, 0.2) 3px 6px,
-      #000 6px 39px,
-      rgba(0, 0, 0, 0.2) 39px 42px,
-      #000 42px 78px,
-      rgba(0, 0, 0, 0.2) 78px 81px,
-      #000 81px 93px
-    );
-    mask-image: linear-gradient(
-      to right,
-      #000 0 3px,
-      rgba(0, 0, 0, 0.2) 3px 6px,
-      #000 6px 39px,
-      rgba(0, 0, 0, 0.2) 39px 42px,
-      #000 42px 78px,
-      rgba(0, 0, 0, 0.2) 78px 81px,
-      #000 81px 93px
-    );
-    -webkit-mask-position: -39px 0;
-    mask-position: -39px 0;
-  }
-  61% {
-    -webkit-mask-image: linear-gradient(
-      to right,
-      #000 0 24px,
-      rgba(0, 0, 0, 0.22) 24px 27px,
-      #000 27px 57px,
-      rgba(0, 0, 0, 0.22) 57px 60px,
-      #000 60px 93px
-    );
-    mask-image: linear-gradient(
-      to right,
-      #000 0 24px,
-      rgba(0, 0, 0, 0.22) 24px 27px,
-      #000 27px 57px,
-      rgba(0, 0, 0, 0.22) 57px 60px,
-      #000 60px 93px
-    );
-    -webkit-mask-position: 33px 0;
-    mask-position: 33px 0;
-  }
-  73% {
-    -webkit-mask-image: linear-gradient(to right, #000 0, #000 93px);
-    mask-image: linear-gradient(to right, #000 0, #000 93px);
-    -webkit-mask-position: 33px 0;
-    mask-position: 33px 0;
-  }
-  82% {
-    -webkit-mask-image: linear-gradient(
-      to right,
-      #000 0 18px,
-      rgba(0, 0, 0, 0.22) 18px 21px,
-      #000 21px 72px,
-      rgba(0, 0, 0, 0.22) 72px 75px,
-      #000 75px 93px
-    );
-    mask-image: linear-gradient(
-      to right,
-      #000 0 18px,
-      rgba(0, 0, 0, 0.22) 18px 21px,
-      #000 21px 72px,
-      rgba(0, 0, 0, 0.22) 72px 75px,
-      #000 75px 93px
-    );
-    -webkit-mask-position: -15px 0;
-    mask-position: -15px 0;
-  }
-  91% {
-    -webkit-mask-image: linear-gradient(
-      to right,
-      #000 0 45px,
-      rgba(0, 0, 0, 0.2) 45px 48px,
-      #000 48px 93px
-    );
-    mask-image: linear-gradient(
-      to right,
-      #000 0 45px,
-      rgba(0, 0, 0, 0.2) 45px 48px,
-      #000 48px 93px
-    );
-    -webkit-mask-position: 63px 0;
-    mask-position: 63px 0;
+  100% {
+    --eq-peak: 0.42;
+    --eq-floor: 0.42;
   }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .eq-link:hover::before,
-  .eq-link:focus-visible::before,
-  .group:hover .eq-link::before,
-  .group:focus-visible .eq-link::before {
-    -webkit-mask-size: 87px 100%;
-    mask-size: 87px 100%;
-    -webkit-mask-repeat: repeat-x;
-    mask-repeat: repeat-x;
-    animation: eq-row-blink-a 2.37s steps(1, end) 0ms infinite;
+  .eq-link[data-eq-light="active"]::before,
+  .eq-link[data-eq-light="active"]::after {
+    --eq-peak: 1;
+    --eq-floor: 0.2;
   }
 
-  .eq-link:hover::after,
-  .eq-link:focus-visible::after,
-  .group:hover .eq-link::after,
-  .group:focus-visible .eq-link::after {
-    -webkit-mask-size: 93px 100%;
-    mask-size: 93px 100%;
-    -webkit-mask-repeat: repeat-x;
-    mask-repeat: repeat-x;
-    animation: eq-row-blink-b 3.13s steps(1, end) 0ms infinite;
+  .eq-link:hover[data-eq-light="active"]::before,
+  .group:hover .eq-link[data-eq-light="active"]::before {
+    transition: width 210ms steps(14, end) 0ms;
   }
 
-  a:hover .eq-active:not(.eq-active--lg)::before,
-  a:focus-visible .eq-active:not(.eq-active--lg)::before {
-    -webkit-mask-size: 87px 100%;
-    mask-size: 87px 100%;
-    -webkit-mask-repeat: repeat-x;
-    mask-repeat: repeat-x;
-    animation: eq-row-blink-a 2.37s steps(1, end) 0ms infinite;
+  .eq-link:hover[data-eq-light="active"]::after,
+  .group:hover .eq-link[data-eq-light="active"]::after {
+    opacity: 0.8;
+    transition:
+      width 160ms steps(14, end) 70ms,
+      opacity 240ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
-  a:hover .eq-active:not(.eq-active--lg)::after,
-  a:focus-visible .eq-active:not(.eq-active--lg)::after {
-    -webkit-mask-size: 93px 100%;
-    mask-size: 93px 100%;
-    -webkit-mask-repeat: repeat-x;
-    mask-repeat: repeat-x;
-    animation: eq-row-blink-b 3.13s steps(1, end) 0ms infinite;
+  .eq-active:not(.eq-active--lg)[data-eq-light="active"]::before,
+  .eq-active:not(.eq-active--lg)[data-eq-light="active"]::after {
+    --eq-peak: 1;
+    --eq-floor: 0.2;
+  }
+
+  .eq-active:not(.eq-active--lg)[data-eq-light="active"]::after {
+    opacity: 0.8;
+  }
+
+  /* Mouse-out collapse: keep vivid --eq-fill & bright gradient highlight riding
+   * smoothly back to 0px while width retracts */
+  .eq-link[data-eq-light="leaving"]::before {
+    --eq-peak: 1;
+    --eq-floor: 0.2;
+    background-size: 100% 100%, 100% 100%;
+    transition: width 190ms steps(14, end) 20ms;
+  }
+
+  .eq-link[data-eq-light="leaving"]::after {
+    --eq-peak: 1;
+    --eq-floor: 0.2;
+    opacity: 0.78;
+    background-size: 100% 100%, 100% 100%;
+    transition:
+      width 160ms steps(14, end) 0ms,
+      opacity 220ms ease-out;
+  }
+
+  .eq-link:not(.eq-link--hover-only)[data-eq-light="leaving"]::before,
+  .eq-link:not(.eq-link--hover-only)[data-eq-light="leaving"]::after {
+    animation: eq-leave-rest 290ms ease-out both;
+  }
+
+  .eq-link[data-eq-light="done"]::before,
+  .eq-link[data-eq-light="done"]::after {
+    background-size: 0% 100%, 100% 100%;
+    transition: none;
+  }
+
+  .eq-active:not(.eq-active--lg)[data-eq-light="leaving"]::before,
+  .eq-active:not(.eq-active--lg)[data-eq-light="leaving"]::after {
+    --eq-peak: 1;
+    --eq-floor: 1;
+  }
+
+  .eq-link[data-eq-light="active"]::before,
+  .eq-link[data-eq-light="leaving"]::before,
+  .eq-active:not(.eq-active--lg)[data-eq-light="active"]::before,
+  .eq-active:not(.eq-active--lg)[data-eq-light="leaving"]::before {
+    -webkit-mask-image: linear-gradient(
+      to right,
+      rgb(0 0 0 / var(--eq-floor)) calc(var(--eq-lx, 50%) - var(--eq-u, 8px) * 4.8),
+      rgb(0 0 0 / calc(var(--eq-floor) + (var(--eq-peak) - var(--eq-floor)) * 0.25)) calc(var(--eq-lx, 50%) - var(--eq-u, 8px) * 3),
+      rgb(0 0 0 / calc(var(--eq-floor) + (var(--eq-peak) - var(--eq-floor)) * 0.65)) calc(var(--eq-lx, 50%) - var(--eq-u, 8px) * 1.7),
+      rgb(0 0 0 / var(--eq-peak)) calc(var(--eq-lx, 50%) - var(--eq-u, 8px) * 0.75),
+      rgb(0 0 0 / var(--eq-peak)) calc(var(--eq-lx, 50%) + var(--eq-u, 8px) * 0.75),
+      rgb(0 0 0 / calc(var(--eq-floor) + (var(--eq-peak) - var(--eq-floor)) * 0.65)) calc(var(--eq-lx, 50%) + var(--eq-u, 8px) * 1.7),
+      rgb(0 0 0 / calc(var(--eq-floor) + (var(--eq-peak) - var(--eq-floor)) * 0.25)) calc(var(--eq-lx, 50%) + var(--eq-u, 8px) * 3),
+      rgb(0 0 0 / var(--eq-floor)) calc(var(--eq-lx, 50%) + var(--eq-u, 8px) * 4.8)
+    );
+    mask-image: linear-gradient(
+      to right,
+      rgb(0 0 0 / var(--eq-floor)) calc(var(--eq-lx, 50%) - var(--eq-u, 8px) * 4.8),
+      rgb(0 0 0 / calc(var(--eq-floor) + (var(--eq-peak) - var(--eq-floor)) * 0.25)) calc(var(--eq-lx, 50%) - var(--eq-u, 8px) * 3),
+      rgb(0 0 0 / calc(var(--eq-floor) + (var(--eq-peak) - var(--eq-floor)) * 0.65)) calc(var(--eq-lx, 50%) - var(--eq-u, 8px) * 1.7),
+      rgb(0 0 0 / var(--eq-peak)) calc(var(--eq-lx, 50%) - var(--eq-u, 8px) * 0.75),
+      rgb(0 0 0 / var(--eq-peak)) calc(var(--eq-lx, 50%) + var(--eq-u, 8px) * 0.75),
+      rgb(0 0 0 / calc(var(--eq-floor) + (var(--eq-peak) - var(--eq-floor)) * 0.65)) calc(var(--eq-lx, 50%) + var(--eq-u, 8px) * 1.7),
+      rgb(0 0 0 / calc(var(--eq-floor) + (var(--eq-peak) - var(--eq-floor)) * 0.25)) calc(var(--eq-lx, 50%) + var(--eq-u, 8px) * 3),
+      rgb(0 0 0 / var(--eq-floor)) calc(var(--eq-lx, 50%) + var(--eq-u, 8px) * 4.8)
+    );
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+  }
+
+  .eq-link[data-eq-light="active"]::after,
+  .eq-link[data-eq-light="leaving"]::after,
+  .eq-active:not(.eq-active--lg)[data-eq-light="active"]::after,
+  .eq-active:not(.eq-active--lg)[data-eq-light="leaving"]::after {
+    -webkit-mask-image: linear-gradient(
+      to right,
+      rgb(0 0 0 / var(--eq-floor)) calc(var(--eq-lx2, 50%) - var(--eq-u, 8px) * 4),
+      rgb(0 0 0 / calc(var(--eq-floor) + (var(--eq-peak) - var(--eq-floor)) * 0.22)) calc(var(--eq-lx2, 50%) - var(--eq-u, 8px) * 2.5),
+      rgb(0 0 0 / calc(var(--eq-floor) + (var(--eq-peak) - var(--eq-floor)) * 0.6)) calc(var(--eq-lx2, 50%) - var(--eq-u, 8px) * 1.35),
+      rgb(0 0 0 / var(--eq-peak)) calc(var(--eq-lx2, 50%) - var(--eq-u, 8px) * 0.55),
+      rgb(0 0 0 / var(--eq-peak)) calc(var(--eq-lx2, 50%) + var(--eq-u, 8px) * 0.55),
+      rgb(0 0 0 / calc(var(--eq-floor) + (var(--eq-peak) - var(--eq-floor)) * 0.6)) calc(var(--eq-lx2, 50%) + var(--eq-u, 8px) * 1.35),
+      rgb(0 0 0 / calc(var(--eq-floor) + (var(--eq-peak) - var(--eq-floor)) * 0.22)) calc(var(--eq-lx2, 50%) + var(--eq-u, 8px) * 2.5),
+      rgb(0 0 0 / var(--eq-floor)) calc(var(--eq-lx2, 50%) + var(--eq-u, 8px) * 4)
+    );
+    mask-image: linear-gradient(
+      to right,
+      rgb(0 0 0 / var(--eq-floor)) calc(var(--eq-lx2, 50%) - var(--eq-u, 8px) * 4),
+      rgb(0 0 0 / calc(var(--eq-floor) + (var(--eq-peak) - var(--eq-floor)) * 0.22)) calc(var(--eq-lx2, 50%) - var(--eq-u, 8px) * 2.5),
+      rgb(0 0 0 / calc(var(--eq-floor) + (var(--eq-peak) - var(--eq-floor)) * 0.6)) calc(var(--eq-lx2, 50%) - var(--eq-u, 8px) * 1.35),
+      rgb(0 0 0 / var(--eq-peak)) calc(var(--eq-lx2, 50%) - var(--eq-u, 8px) * 0.55),
+      rgb(0 0 0 / var(--eq-peak)) calc(var(--eq-lx2, 50%) + var(--eq-u, 8px) * 0.55),
+      rgb(0 0 0 / calc(var(--eq-floor) + (var(--eq-peak) - var(--eq-floor)) * 0.6)) calc(var(--eq-lx2, 50%) + var(--eq-u, 8px) * 1.35),
+      rgb(0 0 0 / calc(var(--eq-floor) + (var(--eq-peak) - var(--eq-floor)) * 0.22)) calc(var(--eq-lx2, 50%) + var(--eq-u, 8px) * 2.5),
+      rgb(0 0 0 / var(--eq-floor)) calc(var(--eq-lx2, 50%) + var(--eq-u, 8px) * 4)
+    );
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
   }
 }
 
@@ -1382,11 +717,15 @@ html:not(.dark) .viewport-edge-lens__layer--l5 {
 
 .eq-active::before {
   bottom: 1px;
+  transition: --eq-floor 220ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .eq-active::after {
   bottom: -2px;
   opacity: 0.5;
+  transition:
+    opacity 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    --eq-floor 220ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .eq-active--lg {
@@ -1451,6 +790,21 @@ html:not(.dark) .eq-link--lg {
 
 .mobile-menu-dialog::backdrop {
   background: transparent;
+}
+
+.mobile-menu-dither-seam {
+  background-image: repeating-conic-gradient(
+    rgba(0, 0, 0, 0.14) 0 25%,
+    transparent 0 50%
+  );
+  background-size: 4px 4px;
+}
+
+.dark .mobile-menu-dither-seam {
+  background-image: repeating-conic-gradient(
+    rgba(255, 255, 255, 0.16) 0 25%,
+    transparent 0 50%
+  );
 }
 
 .mobile-menu-surface {
@@ -1522,24 +876,74 @@ html:not(.dark) .eq-link--lg {
   }
 }
 
-.home-intro-copy {
-  transform: translateZ(calc(var(--scroll-y, 0px) * -0.5));
-  opacity: calc(1 - var(--intro-progress, 0));
-  filter: blur(calc(var(--intro-progress, 0) * 24px));
-  transition: opacity 120ms ease-out, filter 120ms ease-out, transform 120ms ease-out;
-  will-change: opacity, filter, transform;
-}
-
-.home-intro-logo {
-  opacity: calc(1 - var(--intro-progress, 0));
-  filter: blur(calc(var(--intro-progress, 0) * 24px));
-  transform: scale(calc(1 - var(--intro-progress, 0) * 0.06));
-  transition: opacity 120ms ease-out, filter 120ms ease-out, transform 120ms ease-out;
-  will-change: opacity, filter, transform;
-}
-
-.home-intro-copy a:focus-visible {
+.home-intro-copy--dither a:focus-visible {
   outline-color: currentColor;
+}
+
+/* Crisp directional fade-dither scroll exit for homepage hero (zero Gaussian blur):
+ * - Desktop (lg >= 1024px): intro copy dithers & moves purely left (X-axis), buttons dither & move
+ *   purely right (X-axis), 3D logo dithers & recedes purely along the Z-axis.
+ * - Mobile/tablet (< 1024px): all hero elements stay vertically pinned and dither back along Z. */
+.home-intro-stage {
+  perspective: 900px;
+  perspective-origin: 50% 50%;
+}
+
+.home-intro-copy--dither {
+  -webkit-mask-repeat: repeat;
+  mask-repeat: repeat;
+  -webkit-mask-size: 16px 16px;
+  mask-size: 16px 16px;
+  transform-origin: center center;
+  transform: translate3d(0, 0, calc(var(--intro-progress, 0) * -220px));
+  transition: opacity 90ms ease-out, transform 110ms ease-out;
+  will-change: opacity, transform;
+}
+
+@media (min-width: 1024px) {
+  .home-intro-copy--left {
+    transform-origin: left center;
+    transform: translate3d(calc(var(--intro-progress, 0) * -96px), 0, 0);
+  }
+
+  .home-intro-copy--right {
+    transform-origin: right center;
+    transform: translate3d(calc(var(--intro-progress, 0) * 96px), 0, 0);
+  }
+}
+
+.home-intro-logo--dither {
+  transform-origin: center center;
+  transform: translate3d(0, 0, calc(var(--intro-progress, 0) * -240px));
+  transition: transform 120ms ease-out;
+  will-change: transform;
+}
+
+.home-intro-logo--dither[data-hero-offscreen="true"] {
+  visibility: hidden;
+}
+
+/* Smooth eased top feather above the below-fold content stack (zero Mach banding) */
+.content-top-feather {
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.14) 28%,
+    rgba(255, 255, 255, 0.48) 58%,
+    rgba(255, 255, 255, 0.84) 82%,
+    rgb(255, 255, 255) 100%
+  );
+}
+
+.dark .content-top-feather {
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0) 0%,
+    rgba(0, 0, 0, 0.14) 28%,
+    rgba(0, 0, 0, 0.48) 58%,
+    rgba(0, 0, 0, 0.84) 82%,
+    rgb(0, 0, 0) 100%
+  );
 }
 
 @custom-variant dark (&:where(.dark, .dark *));
@@ -1590,75 +994,22 @@ html:not(.dark) .eq-link--lg {
   color: var(--workspace-accent);
 }
 
-.about-window-body p {
-  font-weight: 450;
-  font-variation-settings: "ELGR" 2, "ELSH" 2;
-  font-size: 1.2rem;
-  line-height: 1.58;
-  letter-spacing: 0.02em;
+.about-window-body {
+  scrollbar-width: thin;
 }
 
-.about-panel {
-  bottom: 0;
+.about-pfp {
+  border-radius: 9999px !important;
 }
 
 .about-panel-bar {
-  border-top: 1px solid var(--workspace-border);
-  background: var(--workspace-surface);
-  color: var(--workspace-text);
-  padding-bottom: calc(0.375rem + env(safe-area-inset-bottom));
-}
-
-@media (min-width: 1024px) {
-  .about-panel {
-    bottom: calc(1rem + env(safe-area-inset-bottom));
-  }
-
-  .about-panel-bar {
-    border: 1px solid var(--workspace-border);
-    padding-bottom: 0.375rem;
-  }
-}
-
-.about-tool-launcher {
   border: 1px solid var(--workspace-border);
-  background: var(--workspace-surface);
+  background: rgba(255, 255, 255, 0.9);
   color: var(--workspace-text);
 }
 
-.about-tool-launcher {
-  max-height: calc(100dvh - 9rem);
-}
-
-.about-tool-button img {
-  filter: brightness(0) opacity(0.65);
-}
-
-.dark .about-tool-button img {
-  filter: brightness(0) invert(1) opacity(0.75);
-}
-
-.about-workspace-tab {
-  border: 1px solid transparent;
-  font-size: 1.0625rem;
-}
-
-.about-workspace-tab.is-open {
-  border-bottom-color: var(--workspace-border);
-}
-
-.about-workspace-tab.is-active {
-  border-color: var(--workspace-active);
-  background: var(--workspace-selected);
-  color: var(--workspace-accent);
-}
-
-.about-window-close:hover,
-.about-workspace-tab:hover,
-.about-tool-button:hover,
-.about-tool-button.is-open {
-  background: var(--workspace-selected);
-  color: var(--workspace-accent);
+.dark .about-panel-bar {
+  background: rgba(0, 0, 0, 0.9);
 }
 
 ::-webkit-scrollbar {
@@ -1682,38 +1033,6 @@ html:not(.dark) .eq-link--lg {
   background-color: black;
 }
 
-.def__animate {
-  transition:
-    opacity 500ms ease-out,
-    transform 500ms ease-out,
-    filter 500ms ease-out;
-  will-change: opacity, transform, filter;
-}
-
-.fade__animate {
-  transition:
-    opacity 1000ms ease-out,
-    transform 1000ms ease-out,
-    filter 1000ms ease-out;
-  will-change: auto;
-}
-
-/* Keep the hero artwork in view on short phones and landscape layouts. */
-@media (max-width: 1023px) and (max-height: 540px) {
-  .hero-animation {
-    scale: 1.6;
-    translate: none;
-  }
-}
-
-.nav__animate {
-  transition:
-    opacity 1s ease-out,
-    transform 1s ease-out,
-    filter 1s ease-out;
-  will-change: opacity, transform, filter;
-}
-
 figure,
 picture {
   transition:
@@ -1728,18 +1047,21 @@ picture {
   }
 }
 
-.scrolled {
-  filter: blur(10px);
-  opacity: 0;
+/* Slow scroll-linked optical fade-in for the homepage "Selected Client Work" heading */
+.selected-work-heading-reveal {
+  opacity: var(--selected-work-opacity, 1);
+  transform: translate3d(0, var(--selected-work-y, 0px), 0);
+  transition: opacity 160ms ease-out, transform 180ms ease-out;
+  will-change: opacity, transform;
 }
 
-.scrolled:focus-within {
+.selected-work-heading-reveal[data-reveal-settled="true"] {
   opacity: 1;
-  filter: none;
   transform: none;
+  will-change: auto;
 }
 
-/* Choreographed smooth load-in and scroll reveals:
+/* Choreographed smooth load-in and observer-based scroll fade-ups:
  * GPU-composited opacity + gentle upward optical glide with automatic compositor
  * release once settled (preserves CardDitherGlow blend contexts & zero layout shift). */
 @keyframes hero-enter {
@@ -1755,20 +1077,24 @@ picture {
 
 @media (prefers-reduced-motion: no-preference) {
   .hero-enter {
-    animation: hero-enter 760ms cubic-bezier(0.22, 1, 0.36, 1) var(--enter-delay, 0ms) both;
+    animation: hero-enter 720ms cubic-bezier(0.22, 1, 0.36, 1) var(--enter-delay, 0ms) both;
   }
 }
 
 [data-scroll-reveal] {
   transition:
-    opacity 720ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
-    transform 780ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
+    opacity 680ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+    transform 760ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
 }
 
 [data-scroll-reveal="pending"] {
   opacity: 0;
-  transform: translate3d(0, 18px, 0);
+  transform: translate3d(0, 22px, 0);
   will-change: opacity, transform;
+}
+
+[data-scroll-reveal="pending"][data-reveal-variant="subtle"] {
+  transform: translate3d(0, 12px, 0);
 }
 
 [data-scroll-reveal="pending"][data-reveal-variant="fade"] {
@@ -1792,103 +1118,6 @@ picture {
   opacity: 1;
   transform: none;
   transition: none;
-}
-
-/* Scoped Swiss editorial monograph typography & registration ticks for /home-v2.
- * Leaves global VT323/Handjet routes untouched while testing a sharper grotesque +
- * technical mono + pixel-accent hierarchy. */
-.monograph-page {
-  --mono-sans: "Instrument Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --mono-code: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  /* True grotesque optical scale (overrides Handjet's inflated @theme compensation) */
-  --text-xs: 0.8125rem;
-  --text-xs--line-height: 1.45;
-  --text-sm: 0.9375rem;
-  --text-sm--line-height: 1.55;
-  --text-base: 1.03125rem;
-  --text-base--line-height: 1.6;
-  --text-lg: 1.1875rem;
-  --text-lg--line-height: 1.45;
-  font-family: var(--mono-sans);
-  font-size: 0.96875rem;
-  line-height: 1.62;
-  font-variation-settings: normal;
-  -webkit-font-smoothing: antialiased;
-}
-
-.monograph-page h1,
-.monograph-page h2,
-.monograph-page h3,
-.monograph-page h4 {
-  font-family: var(--mono-sans);
-  font-weight: 500;
-  letter-spacing: -0.03em;
-}
-
-.monograph-display {
-  font-family: var(--mono-sans);
-  font-weight: 500;
-  font-size: clamp(2.25rem, 1.4rem + 2.8vw, 3.85rem);
-  line-height: 1.03;
-  letter-spacing: -0.038em;
-  text-wrap: balance;
-}
-
-.monograph-section-title {
-  font-family: var(--mono-sans);
-  font-weight: 500;
-  font-size: clamp(1.65rem, 1.25rem + 1.2vw, 2.35rem);
-  line-height: 1.08;
-  letter-spacing: -0.03em;
-  text-wrap: balance;
-}
-
-.monograph-card-title {
-  font-family: var(--mono-sans);
-  font-weight: 500;
-  font-size: clamp(1.25rem, 1.05rem + 0.55vw, 1.65rem);
-  line-height: 1.16;
-  letter-spacing: -0.025em;
-  text-wrap: balance;
-}
-
-.monograph-mono {
-  font-family: var(--mono-code);
-  font-size: 0.75rem;
-  line-height: 1.4;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  font-variant-numeric: tabular-nums;
-}
-
-.monograph-pixel {
-  font-family: var(--font-heading);
-  letter-spacing: 0.04em;
-}
-
-.monograph-page input,
-.monograph-page textarea {
-  font-family: var(--mono-sans);
-  font-size: 0.96875rem;
-}
-
-.monograph-page form button,
-.monograph-page form a {
-  font-family: var(--mono-sans);
-  font-size: 0.875rem;
-}
-
-/* Mobile touch optimizations */
-.touch-resize {
-  resize: both;
-  overflow: auto;
-}
-
-@media (max-width: 767px) {
-  .touch-resize {
-    resize: vertical;
-    min-height: 120px;
-  }
 }
 
 /* Improved focus styles for accessibility */
@@ -1916,12 +1145,17 @@ select:focus-visible {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  [data-scroll-reveal] {
+  [data-scroll-reveal],
+  .selected-work-heading-reveal {
     opacity: 1;
+    transform: none;
+    will-change: auto;
     transition: none;
   }
-  .home-intro-copy,
-  .home-intro-logo {
+  .home-intro-copy--dither,
+  .home-intro-copy--left,
+  .home-intro-copy--right,
+  .home-intro-logo--dither {
     transform: none;
     filter: none;
     will-change: auto;
@@ -1934,14 +1168,6 @@ select:focus-visible {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
-  .scrolled {
-    opacity: 1 !important;
-    filter: none !important;
-    transform: none !important;
-  }
-  .def__animate,
-  .fade__animate,
-  .nav__animate,
   figure,
   picture {
     will-change: auto;

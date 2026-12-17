@@ -6,7 +6,7 @@ export default function ThemeToggle(props: {
   showLabel?: boolean;
   class?: string;
 }) {
-  const [darkMode, setDarkMode] = createSignal(false);
+  const [darkMode, setDarkMode] = createSignal(true);
 
   onMount(() => {
     const root = document.documentElement;
@@ -42,7 +42,7 @@ export default function ThemeToggle(props: {
   return (
     <button
       type="button"
-      class={`cursor-pointer select-none bg-transparent min-h-11 min-w-11 inline-flex items-center justify-center gap-2.5 text-black dark:text-white ${
+      class={`cursor-pointer select-none bg-transparent min-h-11 min-w-11 inline-flex items-center justify-center gap-2.5 text-black transition-colors duration-200 hover:bg-black hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 dark:text-white dark:hover:bg-white dark:hover:text-black ${
         props.class ? props.class : "border-none"
       }`}
       onClick={clickHandler}

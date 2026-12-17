@@ -15,7 +15,7 @@ export default function Icon(props: {
           target="_blank"
           rel="noopener noreferrer"
           aria-label="View Mike Angelo's GitHub profile (opens in a new tab)"
-          class={`hover:-translate-y-0.5 transition-transform duration-300 ease-out inline-flex min-h-11 min-w-11 items-center justify-center ${props.class ?? ""}`}
+          class={`inline-flex min-h-11 min-w-11 items-center justify-center transition-colors duration-200 hover:bg-black hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 dark:hover:bg-white dark:hover:text-black ${props.class ?? ""}`}
         >
           <svg
             aria-hidden="true"
@@ -35,7 +35,7 @@ export default function Icon(props: {
           target="_blank"
           rel="noopener noreferrer"
           aria-label="View Mike Angelo's LinkedIn profile (opens in a new tab)"
-          class={`hover:-translate-y-0.5 transition-transform duration-300 ease-out inline-flex min-h-11 min-w-11 items-center justify-center ${props.class ?? ""}`}
+          class={`inline-flex min-h-11 min-w-11 items-center justify-center transition-colors duration-200 hover:bg-black hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 dark:hover:bg-white dark:hover:text-black ${props.class ?? ""}`}
         >
           <svg
             aria-hidden="true"

@@ -1,6 +1,7 @@
-import { createMemo, createSignal, For, Show } from "solid-js";
+import { createEffect, createMemo, createSignal, For, onCleanup, onMount, Show } from "solid-js";
 import type { Media } from "~/types";
 import { getVideoPoster } from "~/utils/media";
+import { observeScrollReveals } from "~/utils/scroll-reveal";
 import VideoPlayer from "./VideoPlayer";
 
 interface VideoLibProps {
@@ -22,10 +23,26 @@ export default function VideoLib(props: VideoLibProps) {
   const video = createMemo(() => videoArray().find((item) => item.url === selectedUrl()) || videoArray()[0]);
   const setVideo = (item: Media) => setSelectedUrl(item.url);
   const [isGridView, setIsGridView] = createSignal(true);
+  const [sectionEl, setSectionEl] = createSignal<HTMLElement>();
+
+  onMount(() => {
+    createEffect(() => {
+      const section = sectionEl();
+      void isGridView();
+      if (videoArray().length > 0 && section) {
+        onCleanup(
+          observeScrollReveals(
+            section.querySelectorAll<HTMLElement>("[data-reveal='video-item']"),
+            { staggerMs: 65, animateInView: true },
+          ),
+        );
+      }
+    });
+  });
 
   return (
     <Show when={videoArray().length > 0}>
-      <section class="w-full py-8 md:py-12 max-w-6xl mx-auto">
+      <section ref={setSectionEl} data-reveal="section" class="w-full py-8 md:py-12 max-w-[90rem] mx-auto">
         <Show when={video()} keyed>
           {(currentVideo) => (
             <div class="mb-6">
@@ -100,6 +117,7 @@ export default function VideoLib(props: VideoLibProps) {
                 return (
                   <button
                     type="button"
+                    data-reveal="video-item"
                     aria-label={`Select ${currentVideo.title || "project video"}`}
                     aria-pressed={isSelected()}
                     class={`group relative overflow-hidden text-left transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-black dark:focus-visible:ring-white ${isSelected()
@@ -156,6 +174,7 @@ export default function VideoLib(props: VideoLibProps) {
                 return (
                   <button
                     type="button"
+                    data-reveal="video-item"
                     aria-label={`Select ${currentVideo.title || "project video"}`}
                     aria-pressed={isSelected()}
                     class={`group flex items-center gap-3 p-3 transition-all duration-200 w-full text-left focus-visible:outline-2 focus-visible:outline-offset-2 ${isSelected()

@@ -1,14 +1,16 @@
-import { For, Match, Show, Switch, createEffect, createMemo, createSignal, onCleanup, onMount } from "solid-js";
+import { For, Show, createEffect, createMemo, createSignal, onCleanup, onMount } from "solid-js";
 import type {
   PersonalProject,
   ProjectDemoVideo,
   ProjectScreenshot,
-  SystemArchitecture as SystemArchitectureData,
 } from "~/content/content-model";
 import { Lightbox, type LightboxItem } from "~/components/Lightbox";
 import { Picture } from "~/components/Picture";
 import ActionIcon from "~/components/ActionIcon";
+import ArchitectureFlowCanvas from "~/components/ArchitectureFlowCanvas";
 import StackIcons from "~/components/StackIcons";
+
+const SLIDE_INTERVAL_MS = 4500;
 
 type StageMediaItem =
   | { kind: "video"; video: ProjectDemoVideo; label: string }
@@ -20,154 +22,67 @@ function shouldCoverScreenshot(screenshot: ProjectScreenshot): boolean {
   return ratio >= 1.25 && ratio <= 1.98;
 }
 
-function ArchitectureStepGlyph(props: { label: string }) {
-  const key = () => props.label.trim().toLowerCase();
-
-  return (
-    <svg
-      aria-hidden="true"
-      {...{ focusable: "false" }}
-      width="15"
-      height="15"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      stroke-width="1.65"
-      stroke-linecap="square"
-      stroke-linejoin="miter"
-      class="inline-block shrink-0 text-black/70 dark:text-white/70"
-    >
-      <Switch fallback={<rect x="4" y="4" width="16" height="16" />}>
-        <Match when={key().includes("rbac") || key().includes("boundary") || key().includes("auth")}>
-          {/* Shield boundary */}
-          <path d="M12 3 4 6.5v5.5c0 4.6 3.4 7.7 8 9 4.6-1.3 8-4.4 8-9V6.5L12 3Z" />
-          <path d="M9.5 12h5M12 9.5v5" />
-        </Match>
-        <Match when={key().includes("d1") || key().includes("database") || key().includes("sql")}>
-          {/* Database cylinder */}
-          <ellipse cx="12" cy="6" rx="7" ry="2.5" />
-          <path d="M5 6v12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5V6M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5" />
-        </Match>
-        <Match when={key().includes("durable") || key().includes("lock")}>
-          {/* Atomic lock / coordinator */}
-          <rect x="3.5" y="3.5" width="7" height="7" />
-          <rect x="13.5" y="13.5" width="7" height="7" />
-          <path d="M10.5 7H17v6.5M13.5 17H7v-6.5" />
-        </Match>
-        <Match when={key().includes("r2") || key().includes("publish") || key().includes("storage")}>
-          {/* Object storage cube */}
-          <path d="M4 7.5 12 3l8 4.5v9L12 21l-8-4.5v-9Z" />
-          <path d="M4 7.5 12 12l8-4.5M12 12v9" />
-        </Match>
-        <Match when={key().includes("workspace") || key().includes("ui")}>
-          {/* App window */}
-          <rect x="3" y="4" width="18" height="16" />
-          <path d="M3 9h18M8 9v11" />
-        </Match>
-        <Match when={key().includes("rust") || key().includes("coordinator")}>
-          {/* Engine / coordinator hub */}
-          <circle cx="12" cy="12" r="5" />
-          <path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1" />
-        </Match>
-        <Match when={key().includes("gpu") || key().includes("worker") || key().includes("llm")}>
-          {/* Compute chip / GPU node */}
-          <rect x="7" y="7" width="10" height="10" />
-          <path d="M9 3v4M15 3v4M9 17v4M15 17v4M3 9h4M3 15h4M17 9h4M17 15h4" />
-        </Match>
-        <Match when={key().includes("spatial") || key().includes("canvas")}>
-          {/* Spatial canvas frames */}
-          <rect x="3" y="3" width="18" height="18" />
-          <rect x="6.5" y="6.5" width="5" height="4.5" />
-          <rect x="12.5" y="12" width="5" height="5.5" />
-        </Match>
-        <Match when={key().includes("reactivity") || key().includes("signal")}>
-          {/* Fine-grained signal pulse */}
-          <path d="M3 12h4l2.5-6 4 12 2.5-6H21" />
-        </Match>
-        <Match when={key().includes("review") || key().includes("library") || key().includes("asset")}>
-          {/* Review & asset library grid */}
-          <rect x="3" y="3" width="7.5" height="7.5" />
-          <rect x="13.5" y="3" width="7.5" height="7.5" />
-          <rect x="3" y="13.5" width="7.5" height="7.5" />
-          <path d="m14 17 2.2 2.2 4.3-4.7" />
-        </Match>
-      </Switch>
-    </svg>
-  );
-}
-
-function ArchitectureIconList(props: { architecture: SystemArchitectureData }) {
-  return (
-    <div class="mt-3.5 border-t border-black/10 pt-3 dark:border-white/10">
-      <p class="type-label mb-2 text-black/55 dark:text-white/55">
-        System architecture
-      </p>
-      <ol
-        aria-label={props.architecture.title}
-        class="flex flex-wrap items-center gap-x-2 gap-y-2"
-      >
-        <For each={props.architecture.steps}>
-          {(step, index) => (
-            <li class="inline-flex items-center gap-2">
-              <span
-                title={step.detail}
-                class="inline-flex items-center gap-1.5 text-xs font-medium text-black/80 dark:text-white/85"
-              >
-                <ArchitectureStepGlyph label={step.label} />
-                <span>{step.label}</span>
-              </span>
-              <Show when={index() < props.architecture.steps.length - 1}>
-                <ActionIcon
-                  name="arrow-right"
-                  size={12}
-                  class="text-black/35 dark:text-white/35"
-                />
-              </Show>
-            </li>
-          )}
-        </For>
-      </ol>
-    </div>
-  );
-}
-
 function DemoVideoStage(props: {
   video: ProjectDemoVideo;
+  active: boolean;
+  loop: boolean;
+  onEnded?: () => void;
   open: () => void;
 }) {
   let videoEl!: HTMLVideoElement;
+  let isVisible = false;
+  let userPaused = false;
+
+  const syncPlayback = (reducedMotion: boolean) => {
+    if (!videoEl) return;
+    if (props.active && isVisible && !reducedMotion && !userPaused) {
+      videoEl.play().catch(() => {});
+    } else if (!videoEl.paused) {
+      videoEl.pause();
+    }
+  };
 
   onMount(() => {
     videoEl.muted = true;
     const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-    let isVisible = false;
-    let userPaused = false;
-
     const onPause = () => {
-      if (isVisible && !motionQuery.matches) userPaused = true;
+      if (props.active && isVisible && !motionQuery.matches && !videoEl.ended) {
+        userPaused = true;
+      }
     };
     const onPlay = () => {
       userPaused = false;
     };
-    const handleMotionChange = () => {
-      if (motionQuery.matches) {
-        videoEl.pause();
-      } else if (isVisible && !userPaused) {
-        videoEl.play().catch(() => {});
+    const onEnded = () => {
+      if (!props.loop && props.active && !userPaused) {
+        props.onEnded?.();
       }
     };
+    const handleMotionChange = () => syncPlayback(motionQuery.matches);
 
     videoEl.addEventListener("pause", onPause);
     videoEl.addEventListener("play", onPlay);
+    videoEl.addEventListener("ended", onEnded);
     motionQuery.addEventListener("change", handleMotionChange);
+
+    createEffect(() => {
+      if (props.active) {
+        userPaused = false;
+        if (videoEl.ended) {
+          videoEl.currentTime = 0;
+        }
+      }
+      syncPlayback(motionQuery.matches);
+    });
 
     if (!("IntersectionObserver" in window)) {
       isVisible = true;
-      if (!motionQuery.matches) videoEl.play().catch(() => {});
+      syncPlayback(motionQuery.matches);
       onCleanup(() => {
         videoEl.removeEventListener("pause", onPause);
         videoEl.removeEventListener("play", onPlay);
+        videoEl.removeEventListener("ended", onEnded);
         motionQuery.removeEventListener("change", handleMotionChange);
       });
       return;
@@ -175,13 +90,8 @@ function DemoVideoStage(props: {
 
     const observer = new IntersectionObserver(
       (entries) => {
-        const intersecting = entries.some((entry) => entry.isIntersecting);
-        isVisible = intersecting;
-        if (intersecting && !motionQuery.matches && !userPaused) {
-          videoEl.play().catch(() => {});
-        } else if (!intersecting && !videoEl.paused) {
-          videoEl.pause();
-        }
+        isVisible = entries.some((entry) => entry.isIntersecting);
+        syncPlayback(motionQuery.matches);
       },
       { threshold: 0.25 },
     );
@@ -192,12 +102,13 @@ function DemoVideoStage(props: {
       observer.disconnect();
       videoEl.removeEventListener("pause", onPause);
       videoEl.removeEventListener("play", onPlay);
+      videoEl.removeEventListener("ended", onEnded);
       motionQuery.removeEventListener("change", handleMotionChange);
     });
   });
 
   return (
-    <div class="relative h-full w-full overflow-hidden border border-black/15 bg-black dark:border-white/15">
+    <div class="relative h-full w-full overflow-hidden bg-black">
       <video
         ref={videoEl}
         src={props.video.src}
@@ -207,7 +118,7 @@ function DemoVideoStage(props: {
         controls
         muted
         playsinline
-        loop
+        loop={props.loop}
         preload="metadata"
         aria-label={props.video.alt}
         class="block h-full w-full object-contain"
@@ -218,12 +129,11 @@ function DemoVideoStage(props: {
         type="button"
         aria-haspopup="dialog"
         aria-label="Open walkthrough video in lightbox"
-        title="Open in lightbox"
+        title="Expand in lightbox"
         onClick={props.open}
-        class="absolute top-2.5 right-2.5 z-10 inline-flex min-h-8 cursor-pointer items-center gap-1.5 border border-white/25 bg-black/70 px-2 py-1 font-mono text-[0.6875rem] leading-none tracking-[0.06em] uppercase text-white/90 backdrop-blur-xs transition-[background-color,border-color,color] duration-150 hover:border-white/75 hover:bg-black/90 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+        class="absolute top-2.5 right-2.5 z-10 inline-flex h-7 w-7 cursor-pointer items-center justify-center border border-white/25 bg-black/70 text-white/90 backdrop-blur-xs transition-[background-color,border-color,color] duration-150 hover:border-white/75 hover:bg-black/90 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
       >
-        <ActionIcon name="expand" size={12} strokeWidth={1.8} />
-        <span>Expand</span>
+        <ActionIcon name="expand" size={13} strokeWidth={1.8} />
       </button>
     </div>
   );
@@ -231,6 +141,8 @@ function DemoVideoStage(props: {
 
 function ScreenshotStage(props: {
   screenshot: ProjectScreenshot;
+  eager?: boolean;
+  priority?: boolean;
   open: (src: string, alt: string) => void;
 }) {
   let button!: HTMLButtonElement;
@@ -270,7 +182,7 @@ function ScreenshotStage(props: {
       }
       aria-haspopup={canEnlarge() ? "dialog" : undefined}
       onClick={() => props.open(displayedUrl, props.screenshot.alt)}
-      class="group/media relative grid h-full w-full cursor-zoom-in place-items-center overflow-hidden border border-black/15 bg-neutral-100 transition-colors enabled:hover:border-black/55 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-default dark:border-white/15 dark:bg-neutral-950 dark:enabled:hover:border-white/55 [&>picture]:absolute [&>picture]:inset-0 [&>picture]:block [&>picture]:h-full [&>picture]:w-full"
+      class="group/media relative grid h-full w-full cursor-zoom-in place-items-center overflow-hidden bg-neutral-100 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-default dark:bg-neutral-950 [&>picture]:absolute [&>picture]:inset-0 [&>picture]:block [&>picture]:h-full [&>picture]:w-full"
     >
       <Show
         when={canEnlarge()}
@@ -285,7 +197,8 @@ function ScreenshotStage(props: {
           alt={props.screenshot.alt}
           width={props.screenshot.width}
           height={props.screenshot.height}
-          loading="lazy"
+          loading={props.eager ? "eager" : "lazy"}
+          fetchPriority={props.priority ? "high" : undefined}
           class={`block h-full w-full ${fitClass()}`}
           onDisplayUrlChange={(url) => {
             displayedUrl = url;
@@ -294,25 +207,45 @@ function ScreenshotStage(props: {
         />
         <span
           aria-hidden="true"
-          class="pointer-events-none absolute right-2.5 bottom-2.5 z-10 inline-flex items-center gap-1.5 border border-white/25 bg-black/70 px-2 py-1 font-mono text-[0.6875rem] leading-none tracking-[0.06em] uppercase text-white/90 opacity-75 backdrop-blur-xs transition-[background-color,border-color,color,opacity] duration-150 group-hover/media:border-white/75 group-hover/media:bg-black/90 group-hover/media:text-white group-hover/media:opacity-100 group-focus-visible/media:border-white/75 group-focus-visible/media:opacity-100"
+          class="pointer-events-none absolute top-2.5 right-2.5 z-10 inline-flex h-7 w-7 items-center justify-center border border-white/25 bg-black/70 text-white/90 opacity-80 backdrop-blur-xs transition-[background-color,border-color,color,opacity] duration-150 group-hover/media:border-white/75 group-hover/media:bg-black/90 group-hover/media:text-white group-hover/media:opacity-100 group-focus-visible/media:border-white/75 group-focus-visible/media:opacity-100"
         >
-          <ActionIcon name="expand" size={12} strokeWidth={1.8} />
-          <span>Expand</span>
+          <ActionIcon name="expand" size={13} strokeWidth={1.8} />
         </span>
       </Show>
     </button>
   );
 }
 
-export function PersonalProjectCard(props: { project: PersonalProject }) {
+export function PersonalProjectCard(props: {
+  project: PersonalProject;
+  eager?: boolean;
+  priority?: boolean;
+}) {
+  let stageRef!: HTMLDivElement;
   const [activeIndex, setActiveIndex] = createSignal(0);
+  const [stageVisible, setStageVisible] = createSignal(false);
+  const [stagePaused, setStagePaused] = createSignal(false);
   const [lightboxSrc, setLightboxSrc] = createSignal<string>();
   const [lightboxAlt, setLightboxAlt] = createSignal<string>();
   const [lightboxType, setLightboxType] = createSignal<"image" | "video">();
   const [lightboxIndex, setLightboxIndex] = createSignal(0);
+  const [detailsOpen, setDetailsOpen] = createSignal(false);
 
   const headingId = () => `personal-project-${props.project.id}`;
+  const detailsId = () => `personal-project-details-${props.project.id}`;
   const compact = () => props.project.presentation === "compact";
+  const isGitHubLink = (href: string) => {
+    try {
+      return new URL(href).hostname.endsWith("github.com");
+    } catch {
+      return false;
+    }
+  };
+
+  const hasCollapsibleDetails = () =>
+    !!props.project.architecture ||
+    (props.project.stack && props.project.stack.length > 0) ||
+    (props.project.highlights && props.project.highlights.length > 0);
 
   const screenshots = createMemo(() =>
     props.project.screenshots
@@ -339,7 +272,119 @@ export function PersonalProjectCard(props: { project: PersonalProject }) {
     return items;
   });
 
-  const activeItem = createMemo(() => stageItems()[activeIndex()] ?? stageItems()[0]);
+  const goPrev = () => {
+    const total = stageItems().length;
+    if (total <= 1) return;
+    setActiveIndex((current) => (current - 1 + total) % total);
+  };
+
+  const goNext = () => {
+    const total = stageItems().length;
+    if (total <= 1) return;
+    setActiveIndex((current) => (current + 1) % total);
+  };
+
+  onMount(() => {
+    const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const [reducedMotion, setReducedMotion] = createSignal(motionQuery.matches);
+    const [docHidden, setDocHidden] = createSignal(document.hidden);
+
+    const onMotionChange = () => setReducedMotion(motionQuery.matches);
+    const onVisibilityChange = () => setDocHidden(document.hidden);
+
+    motionQuery.addEventListener("change", onMotionChange);
+    document.addEventListener("visibilitychange", onVisibilityChange);
+
+    let touchStartX = 0;
+    let touchStartY = 0;
+    let touchTracking = false;
+    let lastWheelNavTime = 0;
+
+    const onWheel = (event: WheelEvent) => {
+      if (stageItems().length <= 1) return;
+      const absX = Math.abs(event.deltaX);
+      const absY = Math.abs(event.deltaY);
+      if (absX < 20 || absX <= absY * 1.15) return;
+      event.preventDefault();
+      const now = performance.now();
+      if (now - lastWheelNavTime < 450) return;
+      lastWheelNavTime = now;
+      if (event.deltaX > 0) goNext();
+      else goPrev();
+    };
+
+    const onTouchStart = (event: TouchEvent) => {
+      if (stageItems().length <= 1 || event.touches.length !== 1) return;
+      touchStartX = event.touches[0].clientX;
+      touchStartY = event.touches[0].clientY;
+      touchTracking = true;
+    };
+
+    const onTouchEnd = (event: TouchEvent) => {
+      if (!touchTracking || stageItems().length <= 1) return;
+      touchTracking = false;
+      const touch = event.changedTouches[0];
+      if (!touch) return;
+      const dx = touch.clientX - touchStartX;
+      const dy = touch.clientY - touchStartY;
+      if (Math.abs(dx) > 36 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+        if (dx < 0) goNext();
+        else goPrev();
+      }
+    };
+
+    const onTouchCancel = () => {
+      touchTracking = false;
+    };
+
+    stageRef?.addEventListener("wheel", onWheel, { passive: false });
+    stageRef?.addEventListener("touchstart", onTouchStart, { passive: true });
+    stageRef?.addEventListener("touchend", onTouchEnd, { passive: true });
+    stageRef?.addEventListener("touchcancel", onTouchCancel, { passive: true });
+
+    let observer: IntersectionObserver | undefined;
+    if ("IntersectionObserver" in window && stageRef) {
+      observer = new IntersectionObserver(
+        (entries) => {
+          setStageVisible(entries.some((entry) => entry.isIntersecting));
+        },
+        { threshold: 0.25 },
+      );
+      observer.observe(stageRef);
+    } else {
+      setStageVisible(true);
+    }
+
+    createEffect(() => {
+      const items = stageItems();
+      const current = items[activeIndex()];
+      if (
+        items.length <= 1 ||
+        !current ||
+        current.kind === "video" ||
+        !stageVisible() ||
+        stagePaused() ||
+        !!lightboxSrc() ||
+        reducedMotion() ||
+        docHidden()
+      ) {
+        return;
+      }
+
+      const timer = window.setTimeout(goNext, SLIDE_INTERVAL_MS);
+      onCleanup(() => window.clearTimeout(timer));
+    });
+
+    onCleanup(() => {
+      observer?.disconnect();
+      motionQuery.removeEventListener("change", onMotionChange);
+      document.removeEventListener("visibilitychange", onVisibilityChange);
+      stageRef?.removeEventListener("wheel", onWheel);
+      stageRef?.removeEventListener("touchstart", onTouchStart);
+      stageRef?.removeEventListener("touchend", onTouchEnd);
+      stageRef?.removeEventListener("touchcancel", onTouchCancel);
+    });
+  });
 
   const galleryItems = createMemo<LightboxItem[]>(() => {
     const items: LightboxItem[] = [];
@@ -411,34 +456,78 @@ export function PersonalProjectCard(props: { project: PersonalProject }) {
       aria-labelledby={headingId()}
       class="build-card flex min-w-0 scroll-mt-28 flex-col"
     >
-      {/* 16:10 hero media stage with crisp lightbox expand affordance */}
-      <div class="relative aspect-16/10 w-full">
+      {/* 16:10 slideshow stage matching Work cards so widescreen captures aren't clipped */}
+      <div
+        ref={stageRef}
+        data-lenis-prevent-horizontal
+        role={stageItems().length > 1 ? "region" : undefined}
+        aria-roledescription={stageItems().length > 1 ? "carousel" : undefined}
+        aria-label={stageItems().length > 1 ? `${props.project.title} slideshow` : undefined}
+        onMouseEnter={() => setStagePaused(true)}
+        onMouseLeave={() => setStagePaused(false)}
+        onFocusIn={() => setStagePaused(true)}
+        onFocusOut={(e) => {
+          if (!stageRef.contains(e.relatedTarget as Node | null)) {
+            setStagePaused(false);
+          }
+        }}
+        class="group/stage relative aspect-16/10 w-full overflow-hidden border border-black/15 bg-neutral-100 touch-pan-y transition-colors hover:border-black/55 dark:border-white/15 dark:bg-neutral-950 dark:hover:border-white/55"
+      >
         <Show
-          when={activeItem()}
-          keyed
+          when={stageItems().length > 0}
           fallback={
-            <div class="flex h-full w-full items-center justify-center border border-black/15 bg-neutral-100 p-4 text-xs text-black/60 dark:border-white/15 dark:bg-neutral-950 dark:text-white/60">
+            <div class="flex h-full w-full items-center justify-center p-4 text-xs text-black/60 dark:text-white/60">
               Screenshots coming soon.
             </div>
           }
         >
-          {(item) =>
-            item.kind === "video" ? (
-              <DemoVideoStage video={item.video} open={openDemoVideo} />
-            ) : (
-              <ScreenshotStage
-                screenshot={item.screenshot}
-                open={(src, alt) => openScreenshot(item.screenshot, src, alt)}
-              />
-            )
-          }
+          <div
+            class="flex h-full w-full will-change-transform transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
+            style={{ transform: `translate3d(-${activeIndex() * 100}%, 0, 0)` }}
+          >
+            <For each={stageItems()}>
+              {(item, index) => {
+                const isActive = () => activeIndex() === index();
+                return (
+                  <div
+                    aria-hidden={!isActive()}
+                    inert={!isActive() ? true : undefined}
+                    class="relative h-full w-full shrink-0"
+                  >
+                    {item.kind === "video" ? (
+                      <DemoVideoStage
+                        video={item.video}
+                        active={isActive()}
+                        loop={stageItems().length <= 1}
+                        onEnded={goNext}
+                        open={openDemoVideo}
+                      />
+                    ) : (
+                      <ScreenshotStage
+                        screenshot={item.screenshot}
+                        eager={props.eager && index() === 0}
+                        priority={props.priority && index() === 0}
+                        open={(src, alt) => openScreenshot(item.screenshot, src, alt)}
+                      />
+                    )}
+                  </div>
+                );
+              }}
+            </For>
+          </div>
         </Show>
-      </div>
 
-      {/* Compact thumbnail switcher strip when multiple previews are available */}
-      <Show when={stageItems().length > 1}>
-        <div class="mt-2.5 flex flex-wrap items-center gap-2">
-          <div class="flex items-center gap-1.5" role="tablist" aria-label={`${props.project.title} media previews`}>
+        {/* Minimal slideshow controls: prev/next arrows + compact bottom-right slide indicators */}
+        <Show when={stageItems().length > 1}>
+          <div
+            class={`absolute right-2.5 z-20 inline-flex items-center gap-0.5 border border-white/20 bg-black/65 px-1.5 py-1 backdrop-blur-xs transition-[bottom] duration-200 ${
+              stageItems()[activeIndex()]?.kind === "video"
+                ? "bottom-12"
+                : "bottom-2.5"
+            }`}
+            role="tablist"
+            aria-label={`${props.project.title} slides`}
+          >
             <For each={stageItems()}>
               {(item, index) => {
                 const isSelected = () => activeIndex() === index();
@@ -447,120 +536,214 @@ export function PersonalProjectCard(props: { project: PersonalProject }) {
                     type="button"
                     role="tab"
                     aria-selected={isSelected()}
-                    aria-label={`Show ${item.label}`}
+                    aria-label={`Slide ${index() + 1}: ${item.label}`}
                     title={item.label}
                     onClick={() => setActiveIndex(index())}
-                    class={`relative h-9 w-14 shrink-0 cursor-pointer overflow-hidden border bg-neutral-100 transition-[border-color,opacity] focus-visible:outline-2 focus-visible:outline-offset-2 dark:bg-neutral-950 [&>picture]:absolute [&>picture]:inset-0 [&>picture]:block [&>picture]:h-full [&>picture]:w-full ${
-                      isSelected()
-                        ? "border-black/75 opacity-100 dark:border-white/80"
-                        : "border-black/15 opacity-55 hover:border-black/45 hover:opacity-100 dark:border-white/15 dark:hover:border-white/45"
-                    }`}
+                    class="group/tab relative inline-flex h-2.5 cursor-pointer items-center justify-center px-0.5 before:absolute before:-inset-y-2 before:-inset-x-0.5 before:content-[''] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                   >
-                    {item.kind === "video" ? (
-                      <>
-                        <Show when={item.video.poster}>
-                          {(poster) => (
-                            <img
-                              src={poster()}
-                              alt=""
-                              loading="lazy"
-                              class="block h-full w-full object-cover opacity-80"
-                            />
-                          )}
-                        </Show>
-                        <span class="absolute inset-0 flex items-center justify-center bg-black/35 text-white">
-                          <ActionIcon name="play" size={13} strokeWidth={2} />
-                        </span>
-                      </>
-                    ) : (
-                      <Show when={item.screenshot.src}>
-                        {(src) => (
-                          <Picture
-                            src={src()}
-                            alt=""
-                            loading="lazy"
-                            width={item.screenshot.width}
-                            height={item.screenshot.height}
-                            class="block h-full w-full object-cover"
-                          />
-                        )}
-                      </Show>
-                    )}
+                    <span
+                      aria-hidden="true"
+                      class={`h-[3px] transition-[width,background-color] duration-200 ${
+                        isSelected()
+                          ? "w-3 bg-white"
+                          : "w-1 bg-white/45 group-hover/tab:bg-white/80"
+                      }`}
+                    />
                   </button>
                 );
               }}
             </For>
           </div>
-          <Show when={activeItem()?.label}>
-            {(label) => (
-              <p class="min-w-0 truncate text-xs text-black/55 dark:text-white/55">
-                {label()}
-              </p>
-            )}
-          </Show>
-        </div>
-      </Show>
 
-      {/* Clean unboxed editorial metadata */}
-      <header class="mt-4 flex flex-col gap-1">
-        <p class="type-label text-black/65 dark:text-white/65">
-          {props.project.category}
-          <Show when={props.project.status}>
-            <span aria-hidden="true"> · </span>
-            {props.project.status}
-          </Show>
-        </p>
+          <button
+            type="button"
+            aria-label={`Previous ${props.project.title} slide`}
+            onClick={goPrev}
+            class="absolute top-1/2 left-2.5 z-20 inline-flex h-9 w-9 -translate-y-1/2 cursor-pointer items-center justify-center border border-white/25 bg-black/65 text-white/90 opacity-0 [@media(hover:none)]:opacity-90 backdrop-blur-xs transition-[opacity,background-color,border-color] duration-150 group-hover/stage:opacity-100 group-focus-within/stage:opacity-100 hover:border-white/75 hover:bg-black/90 hover:text-white focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+          >
+            <ActionIcon name="chevron-left" size={16} strokeWidth={1.8} />
+          </button>
+
+          <button
+            type="button"
+            aria-label={`Next ${props.project.title} slide`}
+            onClick={goNext}
+            class="absolute top-1/2 right-2.5 z-20 inline-flex h-9 w-9 -translate-y-1/2 cursor-pointer items-center justify-center border border-white/25 bg-black/65 text-white/90 opacity-0 [@media(hover:none)]:opacity-90 backdrop-blur-xs transition-[opacity,background-color,border-color] duration-150 group-hover/stage:opacity-100 group-focus-within/stage:opacity-100 hover:border-white/75 hover:bg-black/90 hover:text-white focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+          >
+            <ActionIcon name="chevron-right" size={16} strokeWidth={1.8} />
+          </button>
+        </Show>
+      </div>
+
+      {/* Editorial header: title + category chip underneath (matches Work cards) */}
+      <header class="mt-5 flex flex-col gap-2.5">
         <h3 id={headingId()} class="type-card-title text-black dark:text-white">
           {props.project.title}
         </h3>
-        <Show when={props.project.stack && props.project.stack.length > 0}>
-          <div class="mt-1.5">
-            <StackIcons
-              items={props.project.stack!}
-              label={`${props.project.title} tech stack`}
-            />
-          </div>
-        </Show>
+        <p class="inline-flex w-fit items-center gap-2 border border-black/15 bg-black/[0.03] px-2.5 py-1 text-xs leading-snug font-medium text-black/75 dark:border-white/15 dark:bg-white/[0.04] dark:text-white/80">
+          <span
+            aria-hidden="true"
+            class="h-1.5 w-1.5 shrink-0 bg-current opacity-70"
+          />
+          <span>{props.project.category}</span>
+        </p>
       </header>
 
-      <div class="mt-2.5 flex flex-1 flex-col">
-        <p class="text-sm leading-relaxed text-black/75 dark:text-white/80">
+      <div class="mt-4 flex flex-1 flex-col">
+        <p class="text-base leading-relaxed text-black/75 dark:text-white/80">
           {props.project.summary}
         </p>
 
-        <Show when={props.project.highlights && props.project.highlights.length > 0}>
-          <ul class="mt-3.5 space-y-1.5 border-t border-black/10 pt-3 text-sm leading-relaxed text-black/75 dark:border-white/10 dark:text-white/75">
-            <For each={props.project.highlights}>
-              {(highlight) => (
-                <li class="flex items-start gap-2">
-                  <span
-                    aria-hidden="true"
-                    class="mt-2 h-1.5 w-1.5 shrink-0 bg-black/55 dark:bg-white/55"
+        {/* Visible primary action bar: architecture toggle + external link / internal status */}
+        <Show
+          when={
+            hasCollapsibleDetails() ||
+            props.project.link ||
+            props.project.status === "Internal only" ||
+            props.project.status === "Live demo coming soon"
+          }
+        >
+          <div class="mt-4">
+            <div class="flex flex-wrap items-center justify-between gap-x-5 gap-y-2">
+              <Show when={hasCollapsibleDetails()}>
+                <button
+                  type="button"
+                  aria-expanded={detailsOpen()}
+                  aria-controls={detailsId()}
+                  onClick={() => setDetailsOpen((open) => !open)}
+                  class="group inline-flex min-h-11 cursor-pointer items-center gap-2 text-left text-base font-medium text-black/80 transition-colors duration-150 hover:text-black focus-visible:outline-2 focus-visible:outline-offset-4 dark:text-white/80 dark:hover:text-white"
+                >
+                  <span class="eq-link">
+                    {detailsOpen() ? "Hide details" : "Architecture & details"}
+                  </span>
+                  <ActionIcon
+                    name="chevron-down"
+                    size={15}
+                    strokeWidth={1.8}
+                    class={`opacity-65 transition-transform duration-200 motion-reduce:transition-none group-hover:opacity-100 ${
+                      detailsOpen() ? "rotate-180 opacity-100" : ""
+                    }`}
                   />
-                  <span>{highlight}</span>
-                </li>
-              )}
-            </For>
-          </ul>
-        </Show>
+                </button>
+              </Show>
 
-        <Show when={props.project.architecture} keyed>
-          {(arch) => <ArchitectureIconList architecture={arch} />}
-        </Show>
-
-        <Show when={props.project.link}>
-          {(link) => (
-            <div class="mt-3">
-              <a
-                href={link().href}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="group inline-flex min-h-11 items-center text-sm font-medium text-black dark:text-white focus-visible:outline-2 focus-visible:outline-offset-4"
+              <Show
+                when={props.project.link}
+                fallback={
+                  <Show
+                    when={
+                      props.project.status === "Internal only" ||
+                      props.project.status === "Live demo coming soon"
+                    }
+                  >
+                    <span class="inline-flex min-h-11 items-center text-sm font-medium text-black/55 dark:text-white/55">
+                      {props.project.status === "Live demo coming soon"
+                        ? "Live demo soon"
+                        : "Internal only"}
+                    </span>
+                  </Show>
+                }
               >
-                <span class="eq-link">{link().label}</span>
-              </a>
+                {(link) => {
+                  const external = () => /^https?:\/\//i.test(link().href);
+                  return (
+                    <div class="inline-flex flex-wrap items-center gap-x-3 gap-y-1">
+                      <Show when={props.project.status === "Live demo coming soon"}>
+                        <span class="text-xs font-medium text-black/55 dark:text-white/55">
+                          Live demo soon
+                        </span>
+                      </Show>
+                      <a
+                        href={link().href}
+                        target={external() ? "_blank" : undefined}
+                        rel={external() ? "noopener noreferrer" : undefined}
+                        class="group inline-flex min-h-11 items-center gap-2 text-base font-medium text-black transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 dark:text-white"
+                      >
+                        <Show when={isGitHubLink(link().href)}>
+                          <svg
+                            aria-hidden="true"
+                            width="16"
+                            height="16"
+                            viewBox="0 0 24 24"
+                            fill="currentColor"
+                            class="shrink-0 opacity-80 transition-opacity group-hover:opacity-100"
+                          >
+                            <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12Z" />
+                          </svg>
+                        </Show>
+                        <span class="eq-link">{link().label}</span>
+                      </a>
+                    </div>
+                  );
+                }}
+              </Show>
             </div>
-          )}
+
+            <Show when={hasCollapsibleDetails()}>
+              <div
+                id={detailsId()}
+                aria-hidden={!detailsOpen()}
+                inert={!detailsOpen() ? true : undefined}
+                class={`grid transition-[grid-template-rows,opacity] duration-300 ease-out motion-reduce:transition-none ${
+                  detailsOpen()
+                    ? "grid-rows-[1fr] opacity-100"
+                    : "grid-rows-[0fr] opacity-0"
+                }`}
+              >
+                <div class="overflow-hidden">
+                  <div class="flex flex-col pt-4">
+                    <Show when={props.project.highlights && props.project.highlights.length > 0}>
+                      <ul class="space-y-2 px-3 text-sm leading-relaxed text-black/75 dark:text-white/75 sm:px-4">
+                        <For each={props.project.highlights}>
+                          {(highlight) => (
+                            <li class="flex items-start gap-2.5">
+                              <span
+                                aria-hidden="true"
+                                class="mt-2 h-1.5 w-1.5 shrink-0 bg-black/55 dark:bg-white/55"
+                              />
+                              <span>{highlight}</span>
+                            </li>
+                          )}
+                        </For>
+                      </ul>
+                    </Show>
+
+                    <Show
+                      when={
+                        props.project.architecture ||
+                        (props.project.stack && props.project.stack.length > 0)
+                      }
+                    >
+                      <div
+                        class={`flex flex-col gap-3.5 ${
+                          props.project.highlights && props.project.highlights.length > 0
+                            ? "mt-4 border-t border-black/10 pt-4 dark:border-white/10"
+                            : ""
+                        }`}
+                      >
+                        <Show when={props.project.architecture} keyed>
+                          {(arch) => (
+                            <ArchitectureFlowCanvas
+                              architecture={arch}
+                              active={detailsOpen()}
+                            />
+                          )}
+                        </Show>
+                        <Show when={props.project.stack && props.project.stack.length > 0}>
+                          <div class="px-3 sm:px-4">
+                            <StackIcons
+                              items={props.project.stack!}
+                              label={`${props.project.title} tech stack`}
+                            />
+                          </div>
+                        </Show>
+                      </div>
+                    </Show>
+                  </div>
+                </div>
+              </div>
+            </Show>
+          </div>
         </Show>
       </div>
 

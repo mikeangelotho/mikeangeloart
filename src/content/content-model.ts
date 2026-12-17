@@ -1,4 +1,5 @@
 export type Visibility = "public" | "hidden";
+export type VideoPlacement = "top" | "end";
 
 export interface ContentMedia {
   id: string;
@@ -71,6 +72,7 @@ export interface CaseStudy {
   hero?: ContentMedia;
   architecture?: SystemArchitecture;
   liveUrl?: { label: string; href: string };
+  videoPlacement?: VideoPlacement;
   featuredMediaIds: string[];
   sections: { id: string; title: string; paragraphs: string[]; media: KeypointMedia[] }[];
   videos: ContentMedia[];

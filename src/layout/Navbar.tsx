@@ -7,10 +7,9 @@ import {
   onMount,
   Show,
 } from "solid-js";
-import BgGradient from "~/components/BgGradient";
-import Icon from "~/components/Icon";
-import ThemeToggle from "~/components/ThemeToggle";
+import ActionIcon from "~/components/ActionIcon";
 import { siteContent } from "~/content/site-content";
+import { getHeroIntroScrollProgress } from "~/utils/scroll-navigation";
 
 const links = [
   {
@@ -95,10 +94,10 @@ function MenuGlyph(props: { open?: boolean }) {
 }
 
 export default function Navbar() {
+  let navPillEl!: HTMLDivElement;
   let menuButton!: HTMLButtonElement;
   let menuDialog: HTMLDialogElement | undefined;
   const location = useLocation();
-  const [scrolled, setScrolled] = createSignal(false);
   const [showMobileMenu, setShowMobileMenu] = createSignal(false);
 
   const isLinkActive = (slug: string) =>
@@ -107,9 +106,25 @@ export default function Navbar() {
 
   onMount(() => {
     let scrollFrame = 0;
+    let routeFrame = 0;
+    let lastProgress = -1;
+
     const updateNav = () => {
       scrollFrame = 0;
-      setScrolled(window.scrollY > 200);
+      const isHome = location.pathname === "/";
+      const raw = isHome
+        ? getHeroIntroScrollProgress(window.scrollY, window.innerHeight || 844)
+        : Math.max(0, Math.min(1, (window.scrollY - 12) / 128));
+      // Symmetric smoothstep easing so down-scroll and up-scroll timing match
+      const eased = raw * raw * (3 - 2 * raw);
+      if (
+        Math.abs(eased - lastProgress) >= 0.002 ||
+        (eased === 0 && lastProgress !== 0) ||
+        (eased === 1 && lastProgress !== 1)
+      ) {
+        lastProgress = eased;
+        navPillEl?.style.setProperty("--nav-progress", eased.toFixed(3));
+      }
     };
     const handleScroll = () => {
       if (!scrollFrame) scrollFrame = requestAnimationFrame(updateNav);
@@ -117,15 +132,21 @@ export default function Navbar() {
     const desktop = window.matchMedia("(min-width: 1024px)");
     const handleResize = () => {
       if (desktop.matches) setShowMobileMenu(false);
+      handleScroll();
     };
     updateNav();
+    const restoreFrame = requestAnimationFrame(updateNav);
     window.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener("pageshow", handleScroll, { passive: true });
     desktop.addEventListener("change", handleResize);
     window.addEventListener("resize", handleResize);
 
     createEffect(() => {
       location.pathname;
       setShowMobileMenu(false);
+      updateNav();
+      cancelAnimationFrame(routeFrame);
+      routeFrame = requestAnimationFrame(updateNav);
     });
 
     createEffect(() => {
@@ -146,7 +167,10 @@ export default function Navbar() {
 
     onCleanup(() => {
       cancelAnimationFrame(scrollFrame);
+      cancelAnimationFrame(routeFrame);
+      cancelAnimationFrame(restoreFrame);
       window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("pageshow", handleScroll);
       desktop.removeEventListener("change", handleResize);
       window.removeEventListener("resize", handleResize);
     });
@@ -156,55 +180,44 @@ export default function Navbar() {
     <>
       <nav
         aria-label="Main navigation"
-        class={`z-100 top-0 inset-x-0 mx-auto fixed bg-transparent text-black dark:text-white transition-all duration-1000 ease-out ${
-          scrolled()
-            ? "lg:mt-2 lg:max-w-3xl"
-            : "max-w-7xl"
-        }`}
+        class="pointer-events-none fixed inset-x-0 top-0 z-100 mx-auto w-full max-w-[100rem] px-6 pt-3 text-black dark:text-white"
       >
         <div
-          aria-hidden="true"
-          class={`nav-feather-backdrop transition-opacity duration-1000 ease-out ${
-            scrolled() ? "opacity-100" : "opacity-0"
-          }`}
-        />
-        <div
-          class={`relative z-10 flex justify-between items-center py-2 w-full transition-all duration-1000 ease-out ${
-            scrolled() ? "px-4" : "my-4 not-xl:px-4"
-          }`}
+          ref={navPillEl}
+          class="nav-pill pointer-events-auto relative flex w-full items-center justify-between py-1"
         >
+          <div
+            aria-hidden="true"
+            class="nav-pill-surface pointer-events-none absolute inset-0"
+          />
           <A
             href="/"
             aria-label="Mike Angelo home"
-            class="group font-sans flex items-center min-h-11 gap-3"
+            class="nav-pill-brand group relative z-10 font-sans flex items-center min-h-11 gap-2.5 sm:gap-3"
           >
             <img
               src="https://cdn.mikeangelo.art/MA_Logo_SharpMA_White.svg"
               loading="eager"
-              width="36"
-              height="36"
-              class="w-9 h-9 shrink-0 not-dark:invert transition-all duration-500 ease-out"
+              width="28"
+              height="28"
+              class="h-7 w-7 shrink-0 not-dark:invert"
               alt=""
             />
             <span
               aria-hidden="true"
-              class={`font-sans text-base tracking-[0.14em] uppercase transition-opacity duration-500 ease-out ${
-                scrolled()
-                  ? "opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100"
-                  : "opacity-100"
-              }`}
+              class="font-sans text-base uppercase whitespace-nowrap"
             >
               {siteContent.name}
             </span>
           </A>
 
-          <div class="hidden lg:flex items-center gap-4">
+          <div class="nav-pill-desktop-actions relative z-10 hidden lg:flex items-center gap-2.5">
             <ul class="flex items-center gap-2.5">
               <For each={links}>
                 {(link) => (
                   <li>
                     <A
-                      class="inline-flex items-center px-1.5 py-0.5 leading-tight text-base tracking-wide transition-colors duration-200 hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black"
+                      class="inline-flex items-center px-1.5 py-0.5 leading-tight text-base uppercase tracking-wide transition-colors duration-200 hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black"
                       aria-current={
                         location.pathname === link.slug ? "page" : undefined
                       }
@@ -222,37 +235,41 @@ export default function Navbar() {
                 )}
               </For>
             </ul>
-
-            <div class="flex items-center gap-2">
-              <span
-                aria-hidden="true"
-                class={`w-px bg-current/20 transition-[height] duration-700 ease-in-out ${
-                  scrolled() ? "h-4" : "h-9"
-                }`}
-              />
-              <div class="flex items-center">
-                <Icon name="linkedin" width={18} height={18} />
-                <Icon name="github" width={18} height={18} />
-                <ThemeToggle />
-              </div>
-            </div>
+            <span
+              aria-hidden="true"
+              class="h-4 w-px bg-black/15 dark:bg-white/15"
+            />
+            <a
+              href="/#contact"
+              aria-label="Contact"
+              title="Contact"
+              class="inline-flex h-9 w-9 items-center justify-center text-current transition-colors duration-200 hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black focus-visible:outline-2 focus-visible:outline-offset-2"
+            >
+              <ActionIcon name="mail" size={18} strokeWidth={1.6} />
+            </a>
           </div>
 
-          <button
-            ref={menuButton}
-            type="button"
-            class={`nav-menu-trigger group relative cursor-pointer border text-current h-9 w-9 after:absolute after:-inset-1 after:content-[''] transition-colors duration-200 lg:hidden flex items-center justify-center hover:bg-black hover:text-white hover:border-black dark:hover:bg-white dark:hover:text-black dark:hover:border-white ${
-              scrolled()
-                ? "border-black/15 dark:border-white/15 bg-transparent"
-                : "border-black/20 dark:border-white/20 bg-white/40 dark:bg-black/30 backdrop-blur-md"
-            }`}
-            onClick={() => setShowMobileMenu((open) => !open)}
-            aria-label="Open navigation menu"
-            aria-expanded={showMobileMenu()}
-            aria-controls="mobile-navigation"
-          >
-            <MenuGlyph />
-          </button>
+          <div class="nav-pill-mobile-actions relative z-10 flex items-center gap-2 lg:hidden">
+            <a
+              href="/#contact"
+              aria-label="Contact"
+              title="Contact"
+              class="nav-pill-mobile-btn relative flex h-9 w-9 items-center justify-center bg-transparent text-current after:absolute after:-inset-1 after:content-[''] transition-colors duration-200 hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black"
+            >
+              <ActionIcon name="mail" size={17} strokeWidth={1.6} />
+            </a>
+            <button
+              ref={menuButton}
+              type="button"
+              class="nav-pill-mobile-btn nav-menu-trigger group relative cursor-pointer bg-transparent text-current h-9 w-9 after:absolute after:-inset-1 after:content-[''] transition-colors duration-200 flex items-center justify-center hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black"
+              onClick={() => setShowMobileMenu((open) => !open)}
+              aria-label="Open navigation menu"
+              aria-expanded={showMobileMenu()}
+              aria-controls="mobile-navigation"
+            >
+              <MenuGlyph />
+            </button>
+          </div>
         </div>
       </nav>
 
@@ -270,13 +287,7 @@ export default function Navbar() {
         >
           <div class="mobile-menu-surface flex h-full w-full flex-col">
             {/* Top header bar aligned subpixel-for-subpixel with <Navbar /> */}
-            <header
-              class={`flex w-full shrink-0 items-center justify-between border-x border-transparent border-b border-b-black/15 px-4 dark:border-b-white/15 ${
-                scrolled()
-                  ? "pt-[calc(0.5rem+1px)] pb-2"
-                  : "pt-[calc(1.5rem+1px)] pb-6"
-              }`}
-            >
+            <header class="flex w-full shrink-0 items-center justify-between border-b border-b-black/15 px-6 py-3 dark:border-b-white/15">
               <A
                 href="/"
                 aria-label="Mike Angelo home"
@@ -286,14 +297,14 @@ export default function Navbar() {
                 <img
                   src="https://cdn.mikeangelo.art/MA_Logo_SharpMA_White.svg"
                   loading="eager"
-                  width="36"
-                  height="36"
-                  class="w-9 h-9 shrink-0 not-dark:invert"
+                  width="28"
+                  height="28"
+                  class="h-7 w-7 shrink-0 not-dark:invert"
                   alt=""
                 />
                 <span
                   aria-hidden="true"
-                  class="font-sans text-base tracking-[0.14em] uppercase"
+                  class="font-sans text-base uppercase"
                 >
                   {siteContent.name}
                 </span>
@@ -309,16 +320,14 @@ export default function Navbar() {
               </button>
             </header>
 
-            {/* Full-width slim living dither horizon seam echoing the hero & contact composer */}
+            {/* Full-width slim pixel-dither horizon seam */}
             <div
               aria-hidden="true"
-              class="relative h-2 w-full shrink-0 overflow-hidden border-b border-black/15 dark:border-white/15"
-            >
-              <BgGradient variant="compact" />
-            </div>
+              class="mobile-menu-dither-seam h-2 w-full shrink-0 border-b border-black/15 dark:border-white/15"
+            />
 
             {/* Main navigation column aligned cleanly to the header grid */}
-            <div class="flex min-h-0 flex-1 flex-col justify-between overflow-y-auto">
+            <div class="flex min-h-0 flex-1 flex-col justify-between overflow-y-auto pb-[env(safe-area-inset-bottom)]">
               <nav
                 aria-label="Mobile pages"
                 class="flex flex-1 flex-col justify-center px-4 py-4 sm:px-6"
@@ -347,7 +356,7 @@ export default function Navbar() {
                             }`}
                           >
                             <div class="flex min-w-0 flex-col">
-                              <span class="type-title leading-none text-black dark:text-white">
+                              <span class="type-title leading-none uppercase text-black dark:text-white">
                                 <span
                                   class={
                                     active()
@@ -376,28 +385,6 @@ export default function Navbar() {
                   </For>
                 </ul>
               </nav>
-
-              {/* Bottom utility bar: borderless icon controls matching desktop navbar */}
-              <div class="flex shrink-0 items-center justify-between gap-4 border-t border-black/15 px-4 pt-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))] dark:border-white/15 sm:px-6">
-                <div class="-ml-3 inline-flex items-center">
-                  <Icon
-                    name="linkedin"
-                    width={18}
-                    height={18}
-                    class="hover:translate-y-0 hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-colors duration-150"
-                  />
-                  <Icon
-                    name="github"
-                    width={18}
-                    height={18}
-                    class="hover:translate-y-0 hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-colors duration-150"
-                  />
-                </div>
-
-                <ThemeToggle
-                  class="-mr-3 border-none hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-colors duration-150"
-                />
-              </div>
             </div>
           </div>
         </dialog>

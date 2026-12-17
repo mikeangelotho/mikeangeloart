@@ -10,6 +10,7 @@ export default function ProjectFilters(props: {
   allTags: string[];
   allClients: string[];
   resultCount: number;
+  totalCount?: number;
   onTagsChange: (values: string[]) => void;
   onClientsChange: (values: string[]) => void;
   onReset: () => void;
@@ -19,13 +20,16 @@ export default function ProjectFilters(props: {
   const id = createUniqueId();
   const [open, setOpen] = createSignal<Group | null>(null);
   const activeCount = () => props.tags.length + props.clients.length;
-  const toggle = (values: string[], value: string) => values.includes(value)
-    ? values.filter((item) => item !== value) : [...values, value];
+  const totalCount = () => props.totalCount ?? props.resultCount;
+  const toggle = (values: string[], value: string) =>
+    values.includes(value)
+      ? values.filter((item) => item !== value)
+      : [...values, value];
   const groups = [
     {
       key: "discipline" as const,
-      label: "Tags",
-      ariaLabel: "Filter by discipline tags",
+      label: "Discipline",
+      ariaLabel: "Filter by discipline",
       icon: "tag" as const,
       options: () => props.allTags,
       selected: () => props.tags,
@@ -33,16 +37,16 @@ export default function ProjectFilters(props: {
     },
     {
       key: "client" as const,
-      label: "Clients",
-      ariaLabel: "Filter by clients",
+      label: "Client",
+      ariaLabel: "Filter by client",
       icon: "user" as const,
       options: () => props.allClients,
       selected: () => props.clients,
       change: (values: string[]) => props.onClientsChange(values),
     },
   ];
-  const controlClass =
-    "group inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center gap-1.5 px-2 text-xs font-medium cursor-pointer text-black/65 transition-colors hover:text-black dark:text-white/65 dark:hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2";
+  const triggerClass =
+    "group inline-flex min-h-11 min-w-11 shrink-0 cursor-pointer items-center justify-center gap-1.5 px-2 text-xs leading-none font-medium text-black/65 transition-colors duration-150 hover:text-black focus-visible:outline-2 focus-visible:outline-offset-2 dark:text-white/65 dark:hover:text-white";
   const remove = (group: Group, value: string) => {
     setOpen(null);
     if (group === "discipline") props.onTagsChange(props.tags.filter((tag) => tag !== value));
@@ -77,10 +81,22 @@ export default function ProjectFilters(props: {
   });
 
   return (
-    <div class="mx-auto max-w-7xl px-6">
-      <div ref={container} class="relative flex flex-col items-center gap-2" aria-label="Project filters">
-        {/* Containerless icon filter bar sitting directly on the page background */}
-        <div class="flex flex-wrap items-center justify-center gap-x-2 gap-y-1">
+    <div class="hero-enter mx-auto max-w-[90rem] px-6" style={{ "--enter-delay": "140ms" }}>
+      <div
+        ref={container}
+        role="region"
+        aria-label="Filter projects"
+        class="relative flex flex-col items-center gap-3"
+      >
+        <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-2.5">
+          <span
+            aria-hidden="true"
+            class="inline-flex items-center gap-2 pr-1 text-xs leading-none font-medium tracking-[0.08em] uppercase text-black/55 dark:text-white/55"
+          >
+            <span class="h-1.5 w-1.5 shrink-0 bg-current opacity-75" />
+            <span>Filter</span>
+          </span>
+
           <div class="flex shrink-0 items-center gap-1">
             <For each={groups}>{(group) => {
               const isOpen = () => open() === group.key;
@@ -95,7 +111,7 @@ export default function ProjectFilters(props: {
                       ? `${group.ariaLabel} (${selectedCount()} selected)`
                       : group.ariaLabel
                   }
-                  class={controlClass}
+                  class={triggerClass}
                   classList={{
                     "text-black dark:text-white": isOpen() || selectedCount() > 0,
                   }}
@@ -123,16 +139,19 @@ export default function ProjectFilters(props: {
             {props.resultCount} {props.resultCount === 1 ? "project" : "projects"}
           </p>
 
-          <Show when={activeCount()}>
-            <span aria-hidden="true" class="h-3.5 w-px bg-black/15 dark:bg-white/15" />
+          <Show when={activeCount() > 0}>
+            <span aria-hidden="true" class="h-4 w-px bg-black/15 dark:bg-white/15" />
+            <span class="text-xs text-black/60 tabular-nums dark:text-white/60">
+              {props.resultCount} of {totalCount()}
+            </span>
             <button
               type="button"
-              title="Reset filters"
               aria-label="Reset all filters"
-              class={controlClass}
+              class="inline-flex min-h-11 shrink-0 cursor-pointer items-center gap-1.5 px-2 text-xs font-medium text-black/65 transition-colors hover:text-black focus-visible:outline-2 focus-visible:outline-offset-2 dark:text-white/65 dark:hover:text-white"
               onClick={reset}
             >
-              <ActionIcon name="close" size={15} />
+              <ActionIcon name="close" size={13} />
+              <span>Clear</span>
             </button>
           </Show>
         </div>

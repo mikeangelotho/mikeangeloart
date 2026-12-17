@@ -4,13 +4,24 @@ import { H1 } from "~/layout/Headings";
 import SEO from "./SEO";
 import { fetchPortfolio, fetchProject } from "~/utils/portfolio";
 import { fetchPersonalContent } from "~/utils/content-database";
-import { createEffect } from "solid-js";
+import { createEffect, onCleanup, onMount } from "solid-js";
+import { observeScrollReveals } from "~/utils/scroll-reveal";
 
 export default function PageError(props: { reset: () => void }) {
+  let contentRef!: HTMLDivElement;
   const location = useLocation();
   const initialPath = location.pathname;
   createEffect(() => {
     if (location.pathname !== initialPath) props.reset();
+  });
+  onMount(() => {
+    if (!contentRef) return;
+    onCleanup(
+      observeScrollReveals(
+        contentRef.querySelectorAll<HTMLElement>("[data-reveal='section']"),
+        { staggerMs: 75, animateInView: true },
+      ),
+    );
   });
   const retry = () => {
     query.delete(fetchPortfolio.keyFor());
@@ -23,11 +34,13 @@ export default function PageError(props: { reset: () => void }) {
     <>
       <HttpStatusCode code={503} />
       <SEO title="Temporarily unavailable | Mike Angelo" noindex />
-      <main class="min-h-[75vh] px-6 pt-36 pb-18 flex items-center justify-center text-black dark:text-white">
-        <div class="max-w-2xl flex flex-col gap-6" role="alert">
-          <H1>This page couldn’t load.</H1>
-          <p>Please try again in a moment. You can also return to the homepage.</p>
-          <div class="flex flex-wrap gap-4">
+      <main id="main-content" class="min-h-[75vh] px-6 pt-36 pb-18 flex items-center justify-center text-black dark:text-white">
+        <div ref={contentRef} class="max-w-2xl flex flex-col gap-6" role="alert">
+          <div data-reveal="section">
+            <H1>This page couldn’t load.</H1>
+          </div>
+          <p data-reveal="section">Please try again in a moment. You can also return to the homepage.</p>
+          <div data-reveal="section" class="flex flex-wrap gap-4">
             <button type="button" onClick={retry} class="px-6 py-3 font-semibold bg-black text-white dark:bg-white dark:text-black">Try again</button>
             <A href="/" onClick={retry} class="px-6 py-3 font-semibold border border-black/20 dark:border-white/20">Go home</A>
           </div>

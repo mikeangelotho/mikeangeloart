@@ -52,6 +52,11 @@ export interface SiteContent {
     readonly projectsIntro: string;
     readonly contactIntro: string;
   };
+  readonly workPage: {
+    readonly title: string;
+    readonly description: string;
+    readonly intro: string;
+  };
   readonly aboutPage: {
     readonly description: string;
     readonly intro: string;
@@ -92,6 +97,13 @@ export const siteContent: SiteContent = {
       "Production web platforms, creative tools, and local AI builds—designed and coded from the ground up.",
     contactIntro:
       "Open to joining a dedicated full-time Creative Technologist, Art Director, or Interactive Design team across NYC, NJ, and Remote—as well as select client web projects.",
+  },
+  workPage: {
+    title: "Work",
+    description:
+      "Explore client case studies by Mike Angelo across brand direction, integrated campaigns, web design & development, motion, and interactive media.",
+    intro:
+      "Selected client case studies spanning brand identity, multi-channel campaigns, motion, and production web development—from agency accounts to independent builds.",
   },
   aboutPage: {
     description:
@@ -245,7 +257,7 @@ export const siteContent: SiteContent = {
   personalPage: {
     title: "Builds & Tools",
     description:
-      "Edgar Dashboard, Cruio, Indigo, and RAID: custom web platforms, creative tools, local AI software, and interactive experiments by Mike Angelo.",
+      "Cruio, GenJam, Solobook, Edgar Dashboard, Indigo, and NetWatch: MCP spatial workspaces, neural audio DSP, multi-tenant Markdown book compilers, studio ops platforms, local AI, and network telemetry by Mike Angelo.",
     intro:
       "Production tools, spatial workspaces, local AI experiments, and interactive prototypes—designed and engineered end to end.",
     projectsHeading: "Software & Creative Tech",

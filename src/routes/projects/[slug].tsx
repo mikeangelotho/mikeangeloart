@@ -28,9 +28,26 @@ import type { PortfolioKeypoint } from "~/types";
 
 export default function ProjectPage() {
   const params = useParams();
+  const [mainEl, setMainEl] = createSignal<HTMLElement>();
 
   const projectContent = createAsync(() => fetchProject(params.slug ?? ""), { deferStream: true });
   const project = () => projectContent()?.project;
+
+  onMount(() => {
+    createEffect(() => {
+      const main = mainEl();
+      const current = project();
+      void videos().length;
+      if (current && main) {
+        onCleanup(
+          observeScrollReveals(
+            main.querySelectorAll<HTMLElement>("[data-reveal='section']"),
+            { staggerMs: 80, animateInView: true },
+          ),
+        );
+      }
+    });
+  });
 
   const [lightboxImg, setLightboxImg] = createSignal<string>();
   const [lightboxAlt, setLightboxAlt] = createSignal<string>();
@@ -63,6 +80,7 @@ export default function ProjectPage() {
   };
 
   const videos = createMemo(() => project() ? getProjectVideos(project()!) : []);
+  const videosAtEnd = () => project()?.videoPlacement === "end";
 
   const galleryItems = createMemo<LightboxItem[]>(() => {
     const current = project();
@@ -169,6 +187,7 @@ export default function ProjectPage() {
       <div class="w-full">
         <Show
           when={project()}
+          keyed
           fallback={
             <Show
               when={projectContent()}
@@ -182,7 +201,8 @@ export default function ProjectPage() {
             </Show>
           }
         >
-          <main id="main-content" class="w-full">
+          {(_currentProject) => (
+          <main ref={setMainEl} id="main-content" class="w-full">
             <Show when={lightboxImg()}>
               <Lightbox
                 src={{ get: lightboxImg, set: setLightboxImg }}
@@ -194,9 +214,9 @@ export default function ProjectPage() {
               />
             </Show>
             <section class="bg-white dark:bg-black px-6 pt-28 pb-8 md:pb-12">
-              <article class="grid items-center gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-10 w-full max-w-7xl mx-auto">
+              <article class="grid items-center gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-10 w-full max-w-[96rem] mx-auto">
                 <header class="flex flex-col items-start gap-5 max-w-lg">
-                  <div class="def__animate w-fit">
+                  <div class="hero-enter w-fit" style={{ "--enter-delay": "0ms" }}>
                     <img
                       src={project()?.clientLogo}
                       class={
@@ -210,24 +230,27 @@ export default function ProjectPage() {
                       alt={`${project()?.clientName} logo`}
                     />
                   </div>
-                  <H1>{project()?.title as string}</H1>
+                  <div class="hero-enter" style={{ "--enter-delay": "70ms" }}>
+                    <H1>{project()?.title as string}</H1>
+                  </div>
                   <Show when={project()?.liveUrl}>
                     {(liveUrl) => (
                       <a
                         href={liveUrl().href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        class="inline-flex min-h-11 items-center gap-2 bg-black px-5 py-2.5 text-sm font-semibold text-white transition-opacity hover:opacity-85 focus-visible:outline-2 focus-visible:outline-offset-4 dark:bg-white dark:text-black"
+                        class="hero-enter inline-flex min-h-11 items-center bg-black px-5 py-2.5 text-sm font-semibold text-white transition-opacity hover:opacity-85 focus-visible:outline-2 focus-visible:outline-offset-4 dark:bg-white dark:text-black"
+                        style={{ "--enter-delay": "140ms" }}
                       >
                         <span>{liveUrl().label}</span>
-                        <ActionIcon name="arrow-up-right" size={16} />
                       </a>
                     )}
                   </Show>
                 </header>
                 <button
                   type="button"
-                  class="block w-full overflow-hidden bg-black/3 dark:bg-white/3 cursor-zoom-in"
+                  class="hero-enter block w-full overflow-hidden bg-black/3 dark:bg-white/3 cursor-zoom-in"
+                  style={{ "--enter-delay": "110ms" }}
                   aria-label={`Enlarge: ${project()?.coverAlt || project()?.title}`}
                   onClick={() => openGalleryAt(0)}
                 >
@@ -253,7 +276,7 @@ export default function ProjectPage() {
                   }
                 }}
               >
-                <div class="flex items-center justify-between gap-3 px-6 py-2.5 max-w-7xl mx-auto">
+                <div class="flex items-center justify-between gap-3 px-6 py-2.5 max-w-[96rem] mx-auto">
                   <button
                     type="button"
                     aria-label="Project breadcrumbs"
@@ -315,24 +338,29 @@ export default function ProjectPage() {
                     id="mobile-project-tags"
                     class="border-t border-black/10 bg-black/3 px-6 py-3 dark:border-white/10 dark:bg-white/3"
                   >
-                    <div class="flex flex-wrap justify-start gap-2">
-                      <TagPills tags={project()?.tags} />
-                    </div>
+                    <TagPills tags={project()?.tags} class="justify-start" />
                   </div>
                 </Show>
               </div>
 
               {/* Desktop inline breadcrumbs and tags */}
-              <div class="hidden lg:flex lg:flex-row gap-3 justify-between items-center px-6 py-5 max-w-7xl mx-auto border-b border-black/10 dark:border-white/10">
-                <div class="w-fit">
-                  <Breadcrumbs items={breadcrumbItems()} />
-                </div>
-                <div class="flex flex-wrap justify-end gap-2 w-full max-w-3xl">
-                  <TagPills tags={project()?.tags} />
+              <div class="hidden lg:block border-b border-black/10 dark:border-white/10">
+                <div
+                  data-reveal="section"
+                  data-reveal-variant="subtle"
+                  class="flex flex-row gap-3 justify-between items-center px-6 py-5 max-w-[96rem] mx-auto"
+                >
+                  <div class="w-fit">
+                    <Breadcrumbs items={breadcrumbItems()} />
+                  </div>
+                  <div class="w-full max-w-3xl">
+                    <TagPills tags={project()?.tags} class="justify-end" />
+                  </div>
                 </div>
               </div>
 
-              <div class="w-full max-w-5xl mx-auto px-6 sm:px-10 lg:px-12 py-12 md:py-16 flex flex-col gap-10 md:gap-12">
+              <div class="builds-section-surface w-full">
+                <div class="w-full max-w-7xl mx-auto px-6 sm:px-10 lg:px-12 py-12 md:py-16 flex flex-col gap-10 md:gap-12">
                 <div
                   class={`grid grid-cols-1 gap-10 items-start ${
                     project()?.results.length
@@ -340,7 +368,10 @@ export default function ProjectPage() {
                       : ""
                   }`}
                 >
-                  <p class="max-w-[54ch] text-xl md:text-2xl font-normal leading-relaxed text-black dark:text-white">
+                  <p
+                    data-reveal="section"
+                    class="max-w-[54ch] text-xl md:text-2xl font-normal leading-relaxed text-black dark:text-white"
+                  >
                     {project()?.projectObjective}
                   </p>
 
@@ -355,7 +386,10 @@ export default function ProjectPage() {
                       <ul class="flex flex-col divide-y divide-black/10 dark:divide-white/10">
                         <For each={project()?.results}>
                           {(result) => (
-                            <li class="py-4 first:pt-0 last:pb-0 text-black dark:text-white">
+                            <li
+                              data-reveal="section"
+                              class="py-4 first:pt-0 last:pb-0 text-black dark:text-white"
+                            >
                               <span class="type-card-title block">{result.value}</span>
                               <Show when={result.label}>
                                 <p class="mt-1 text-xs text-black/60 dark:text-white/60">
@@ -381,20 +415,25 @@ export default function ProjectPage() {
                 </div>
 
                 <Show when={project()?.caseStudy} keyed>
-                  {(profile) => <ProjectResponsibilities profile={profile} />}
+                  {(profile) => (
+                    <div data-reveal="section">
+                      <ProjectResponsibilities profile={profile} />
+                    </div>
+                  )}
                 </Show>
+                </div>
               </div>
 
-              <Show when={videos().length > 0}>
-                <section class="bg-black/3 dark:bg-white/3 w-full">
+              <Show when={videos().length > 0 && !videosAtEnd()}>
+                <section data-reveal="section" data-reveal-variant="subtle" class="w-full">
                   <SectionHeading>Featured Films</SectionHeading>
                 </section>
                 <section class="px-6">
                   <VideoLib videos={videos()} />
                 </section>
               </Show>
-              <section class="bg-black/3 dark:bg-white/3 w-full">
-                <SectionHeading>Design & Delivery</SectionHeading>
+              <section data-reveal="section" data-reveal-variant="subtle" class="w-full">
+                <SectionHeading>Design &amp; Delivery</SectionHeading>
               </section>
               <section class="px-6">
                 <KeypointSection
@@ -402,7 +441,17 @@ export default function ProjectPage() {
                   onOpenMedia={openGalleryByMedia}
                 />
               </section>
-              <section class="bg-black/3 dark:bg-white/3 w-full">
+              <Show when={videos().length > 0 && videosAtEnd()}>
+                <div class="builds-section-surface w-full">
+                  <section data-reveal="section" data-reveal-variant="subtle" class="w-full">
+                    <SectionHeading>Featured Films</SectionHeading>
+                  </section>
+                  <section class="px-6">
+                    <VideoLib videos={videos()} />
+                  </section>
+                </div>
+              </Show>
+              <section data-reveal="section" data-reveal-variant="subtle" class="w-full">
                 <SectionHeading>Related Projects</SectionHeading>
               </section>
               <RelatedProjects
@@ -412,6 +461,7 @@ export default function ProjectPage() {
               />
             </section>
           </main>
+          )}
         </Show>
       </div>
     </>
@@ -428,17 +478,133 @@ function KeypointSection(props: {
     if (!containerRef) return;
     createEffect(() => {
       if (props.projectKeypoints?.length) {
-        onCleanup(observeScrollReveals(containerRef!.querySelectorAll<HTMLElement>(".keypoint-box, .keypoint-media")));
+        const stopReveals = observeScrollReveals(
+          containerRef!.querySelectorAll<HTMLElement>(".keypoint-box, .keypoint-media"),
+          { staggerMs: 85, animateInView: true },
+        );
+
+        const stickyCols = Array.from(
+          containerRef!.querySelectorAll<HTMLElement>("[data-sticky-center]"),
+        );
+        const desktopQuery = window.matchMedia("(min-width: 1024px)");
+        const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+        const stickyTopMap = new Map<HTMLElement, number>();
+        const lastOpacityMap = new Map<HTMLElement, number>();
+        let resizeRaf = 0;
+        let scrollRaf = 0;
+
+        const syncStickyFade = () => {
+          scrollRaf = 0;
+          const isDesktop = desktopQuery.matches;
+          const reducedMotion = motionQuery.matches;
+
+          // Read all bounding rects first to avoid forced synchronous layouts
+          const tops = stickyCols.map((col) => col.getBoundingClientRect().top);
+
+          for (let i = 0; i < stickyCols.length; i++) {
+            const col = stickyCols[i];
+            if (!isDesktop || reducedMotion || col.contains(document.activeElement)) {
+              if (lastOpacityMap.get(col) !== 1) {
+                lastOpacityMap.set(col, 1);
+                col.style.removeProperty("opacity");
+              }
+              continue;
+            }
+
+            const stickTop = stickyTopMap.get(col) ?? 96;
+            const currentTop = tops[i];
+            // Only fade out once the end of the row pushes the sticky box upward past stickTop
+            const pushedUp = stickTop - currentTop;
+            let nextOpacity = 1;
+            if (pushedUp > 1) {
+              const fadeDist = Math.max(120, Math.min(240, stickTop - 48));
+              const t = Math.max(0, Math.min(1, pushedUp / fadeDist));
+              // Smoothstep ease out
+              nextOpacity = 1 - t * t * (3 - 2 * t);
+            }
+
+            const prevOpacity = lastOpacityMap.get(col) ?? 1;
+            if (
+              Math.abs(nextOpacity - prevOpacity) >= 0.004 ||
+              (nextOpacity === 1 && prevOpacity !== 1) ||
+              (nextOpacity === 0 && prevOpacity !== 0)
+            ) {
+              lastOpacityMap.set(col, nextOpacity);
+              if (nextOpacity >= 0.999) {
+                col.style.removeProperty("opacity");
+              } else {
+                col.style.opacity = nextOpacity.toFixed(3);
+              }
+            }
+          }
+        };
+
+        const syncStickyCenter = () => {
+          resizeRaf = 0;
+          const isDesktop = desktopQuery.matches;
+          const vh = window.innerHeight || 900;
+          const minTop = 96; // Clear the fixed navbar (6rem)
+          for (const col of stickyCols) {
+            if (!isDesktop) {
+              stickyTopMap.delete(col);
+              col.style.removeProperty("top");
+              continue;
+            }
+            const h = col.offsetHeight;
+            const centeredTop = Math.max(minTop, Math.round((vh - h) / 2));
+            stickyTopMap.set(col, centeredTop);
+            col.style.top = `${centeredTop}px`;
+          }
+          syncStickyFade();
+        };
+
+        const scheduleResize = () => {
+          if (!resizeRaf) resizeRaf = requestAnimationFrame(syncStickyCenter);
+        };
+
+        const scheduleScroll = () => {
+          if (!scrollRaf) scrollRaf = requestAnimationFrame(syncStickyFade);
+        };
+
+        syncStickyCenter();
+        window.addEventListener("scroll", scheduleScroll, { passive: true });
+        window.addEventListener("resize", scheduleResize, { passive: true });
+        desktopQuery.addEventListener("change", scheduleResize);
+        motionQuery.addEventListener("change", scheduleScroll);
+
+        let resizeObserver: ResizeObserver | undefined;
+        if (typeof ResizeObserver !== "undefined" && stickyCols.length > 0) {
+          resizeObserver = new ResizeObserver(scheduleResize);
+          for (const col of stickyCols) resizeObserver.observe(col);
+        }
+
+        onCleanup(() => {
+          stopReveals();
+          if (resizeRaf) cancelAnimationFrame(resizeRaf);
+          if (scrollRaf) cancelAnimationFrame(scrollRaf);
+          window.removeEventListener("scroll", scheduleScroll);
+          window.removeEventListener("resize", scheduleResize);
+          desktopQuery.removeEventListener("change", scheduleResize);
+          motionQuery.removeEventListener("change", scheduleScroll);
+          resizeObserver?.disconnect();
+          for (const col of stickyCols) {
+            col.style.removeProperty("top");
+            col.style.removeProperty("opacity");
+          }
+        });
       }
     });
   });
 
   return (
-    <section ref={containerRef} class="flex flex-col gap-12 lg:gap-16 py-8 md:py-12 max-w-7xl mx-auto">
+    <section ref={containerRef} class="flex flex-col gap-12 lg:gap-16 py-8 md:py-12 max-w-[96rem] mx-auto">
       <For each={props.projectKeypoints}>
         {(keypoint) => (
           <div class={`w-full grid gap-5 lg:gap-10 items-start ${keypoint.media.length ? "lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]" : "max-w-prose"}`}>
-            <div class="w-full min-w-0 h-fit lg:sticky lg:top-24">
+            <div
+              data-sticky-center
+              class="w-full min-w-0 h-fit lg:sticky lg:top-[clamp(6rem,34dvh,20rem)]"
+            >
               <div class="keypoint-box flex flex-col gap-3 max-w-prose">
                 <H2 compact>{keypoint.title}</H2>
                 <For each={keypoint.paragraphs}>{(paragraph) => <p class="type-body text-black/80 dark:text-white/80">{paragraph}</p>}</For>

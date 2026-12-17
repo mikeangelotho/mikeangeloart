@@ -42,7 +42,7 @@ export function RelatedProjects(props: RelatedProjectsProps) {
         onCleanup(
           observeScrollReveals(
             grid.querySelectorAll<HTMLElement>("article"),
-            { staggerMs: 95 },
+            { staggerMs: 95, animateInView: true },
           ),
         );
       }
@@ -51,7 +51,7 @@ export function RelatedProjects(props: RelatedProjectsProps) {
 
   return (
     <section class="w-full bg-white dark:bg-black">
-      <div class="max-w-7xl mx-auto px-6 py-10 md:py-14">
+      <div class="max-w-[96rem] mx-auto px-6 py-10 md:py-14">
         <Show
           when={relatedProjects().length > 0}
           fallback={

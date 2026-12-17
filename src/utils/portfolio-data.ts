@@ -55,6 +55,7 @@ export function toPortfolio(db: ContentDatabase): PortfolioCollection[] {
       projectVideos: project.videos.map((asset) => film(asset, project.client.name)),
       architecture: project.architecture,
       liveUrl: project.liveUrl,
+      videoPlacement: project.videoPlacement,
     };
   });
 }

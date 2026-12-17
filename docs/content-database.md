@@ -123,8 +123,8 @@ has a title, optional caption, descriptive alt text and `type: "image"`. Omit
 grid; a card with no images shows one screenshot notice. Once `src` is present, the
 real image opens in the existing lightbox.
 
-Set `presentation` to `"featured"` for the main projects (Cruio, RAID, Indigo)
-or `"compact"` for supporting tools (Solobook, R2D2). Omission defaults to
+Set `presentation` to `"featured"` for the main projects (Cruio, Edgar Dashboard, NetWatch, GenJam, Indigo, Solobook)
+or `"compact"` for smaller supporting tools. Omission defaults to
 featured. Array order is preserved within each group. Featured cards display
 up to four actual images; compact cards display up to two. With three or four
 images, the first screenshot is the large overview. See

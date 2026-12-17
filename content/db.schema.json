@@ -171,6 +171,10 @@
         "hero": { "$ref": "#/$defs/media" },
         "architecture": { "$ref": "#/$defs/architecture" },
         "liveUrl": { "$ref": "#/$defs/link" },
+        "videoPlacement": {
+          "enum": ["top", "end"],
+          "description": "Where the Featured Films section renders relative to Design & Delivery. Defaults to top."
+        },
         "featuredMediaIds": {
           "type": "array",
           "uniqueItems": true,

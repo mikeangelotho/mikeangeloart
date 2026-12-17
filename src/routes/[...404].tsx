@@ -1,1 +1,5 @@
-export { default } from "~/components/PageNotFound";
+import PageNotFound from "~/components/PageNotFound";
+
+export default function NotFound() {
+  return <PageNotFound />;
+}

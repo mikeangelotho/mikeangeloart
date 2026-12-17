@@ -79,7 +79,7 @@ export function generateOrganization(): SchemaNode {
     "@id": `${baseUrl}/#organization`,
     name: `${siteContent.name} — ${siteContent.role}`,
     url: siteContent.url,
-    logo: "https://cdn.mikeangelo.art/favicon.svg",
+    logo: `${baseUrl}/favicon.svg`,
     description: siteContent.description,
     founder: { "@id": PERSON_ID },
     sameAs: [siteContent.linkedin, siteContent.github],
@@ -91,6 +91,7 @@ export interface SchemaGraphOptions {
   jsonLd?: SchemaNode;
   breadcrumbs?: Array<{ name: string; url: string }>;
   localBusiness?: boolean;
+  organization?: boolean;
 }
 
 export function buildSchemaGraph(options: SchemaGraphOptions): SchemaNode {
@@ -100,6 +101,10 @@ export function buildSchemaGraph(options: SchemaGraphOptions): SchemaNode {
 
   if (options.localBusiness) {
     extraNodes.push(stripContext(generateLocalBusiness()));
+  }
+
+  if (options.organization) {
+    extraNodes.push(stripContext(generateOrganization()));
   }
 
   if (options.breadcrumbs?.length) {

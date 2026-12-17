@@ -146,7 +146,7 @@ test("validates optional system architecture on case studies and personal projec
   const indigo = parsed.personalProjects.find((project) => project.id === "indigo");
   assert.ok(stbc?.architecture && stbc.architecture.steps.length === 5 && stbc.architecture.decisions?.length === 3);
   assert.ok(edgar?.architecture && edgar.architecture.steps.length === 4 && edgar.architecture.decisions?.length === 2);
-  assert.ok(cruio?.architecture && cruio.architecture.steps.length === 3 && cruio.architecture.decisions === undefined);
+  assert.ok(cruio?.architecture && cruio.architecture.steps.length === 4 && cruio.architecture.decisions === undefined);
   assert.ok(indigo?.architecture && indigo.architecture.steps.length === 3 && indigo.architecture.decisions === undefined);
 
   const withoutArch = freshDatabase();
@@ -194,10 +194,24 @@ test("validates optional liveUrl on case studies", async () => {
 test("validates optional demoVideo on personal projects", async () => {
   const parsed = parseContentDatabase(freshDatabase());
   const edgar = parsed.personalProjects.find((project) => project.id === "edgar-dashboard");
-  assert.equal(edgar?.demoVideo?.src, "/projects/edgar-dashboard/walkthrough.webm");
-  assert.equal(edgar?.demoVideo?.poster, "/projects/edgar-dashboard/walkthrough-poster.webp");
-  assert.equal(edgar?.demoVideo?.width, 1280);
-  assert.equal(edgar?.demoVideo?.height, 720);
+  assert.ok(edgar);
+  assert.equal(edgar?.demoVideo, undefined);
+  assert.equal(edgar?.screenshots.length, 4);
+
+  const withFullVideo = freshDatabase();
+  withFullVideo.personalProjects[0].demoVideo = {
+    src: "/projects/edgar-dashboard/walkthrough.webm",
+    poster: "/projects/edgar-dashboard/walkthrough-poster.webp",
+    width: 1280,
+    height: 720,
+    alt: "Edgar Dashboard walkthrough",
+    caption: "Walkthrough capture",
+  };
+  const parsedFull = parseContentDatabase(withFullVideo);
+  assert.equal(parsedFull.personalProjects[0].demoVideo?.src, "/projects/edgar-dashboard/walkthrough.webm");
+  assert.equal(parsedFull.personalProjects[0].demoVideo?.poster, "/projects/edgar-dashboard/walkthrough-poster.webp");
+  assert.equal(parsedFull.personalProjects[0].demoVideo?.width, 1280);
+  assert.equal(parsedFull.personalProjects[0].demoVideo?.height, 720);
 
   const minimal = freshDatabase();
   minimal.personalProjects[0].demoVideo = { src: "/projects/edgar-dashboard/walkthrough.webm", alt: "Edgar Dashboard walkthrough" };
@@ -229,7 +243,8 @@ test("validates project emphasis and mixed mosaic sizes while keeping both optio
   }));
   const parsed = parseContentDatabase(source);
   assert.equal(parsed.personalProjects.find((project) => project.id === "indigo").presentation, "featured");
-  assert.equal(parsed.personalProjects.find((project) => project.id === "solobook").presentation, "compact");
+  source.personalProjects[source.personalProjects.length - 1].presentation = "compact";
+  assert.equal(parseContentDatabase(source).personalProjects.at(-1).presentation, "compact");
   assert.deepEqual(parsed.creativePieces.map((piece) => piece.size), ["small", "wide", "tall", "large"]);
   delete source.personalProjects[0].presentation;
   delete source.creativePieces[0].size;
