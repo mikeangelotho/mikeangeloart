@@ -1,12 +1,6 @@
 import { NoHydration } from "solid-js";
 import { HydrationScript, type JSX } from "@solidjs/web";
 
-const THEME_INIT_SCRIPT = `(function () {
-  var saved;
-  try { saved = localStorage.getItem('portfolio-theme'); } catch (_) {}
-  document.documentElement.classList.toggle('dark', saved === 'dark');
-})();`;
-
 const GTAG_INIT_SCRIPT = `window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
@@ -22,10 +16,12 @@ const GTM_NOSCRIPT_HTML = `<iframe src="https://www.googletagmanager.com/ns.html
 
 export default function Document(props: { children?: JSX.Element }) {
   return (
-    <html lang="en">
+    <html lang="en" class="dark">
       <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="color-scheme" content="dark" />
+        <meta name="theme-color" content="#000000" />
         <title>Mike Angelo | Creative Technologist &amp; Art Director</title>
         <link rel="describedby" href="/llms.txt" type="text/plain" />
         <link
@@ -58,7 +54,6 @@ export default function Document(props: { children?: JSX.Element }) {
         <link rel="icon" href="/favicon.ico" sizes="any" />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
         <NoHydration>
-          <script innerHTML={THEME_INIT_SCRIPT} />
           <script
             async
             src="https://www.googletagmanager.com/gtag/js?id=G-WH1W29P097"

@@ -103,6 +103,8 @@ export default function Navbar() {
   let routeFrame = 0;
   let lastProgress = -1;
   let lastCutoff = -1;
+  let stableWidth = 0;
+  let stableVh = 844;
   let mounted = false;
 
   const updateNav = () => {
@@ -110,7 +112,7 @@ export default function Navbar() {
     if (!mounted) return;
     const isHome = currentPathname === "/";
     const raw = isHome
-      ? getHeroIntroScrollProgress(window.scrollY, window.innerHeight || 844)
+      ? getHeroIntroScrollProgress(window.scrollY, stableVh)
       : Math.max(0, Math.min(1, (window.scrollY - 12) / 128));
     // Symmetric smoothstep easing so down-scroll and up-scroll timing match
     const eased = raw * raw * (3 - 2 * raw);
@@ -138,12 +140,18 @@ export default function Navbar() {
   onSettled(() => {
     mounted = true;
     currentPathname = location.pathname;
+    stableWidth = window.innerWidth;
+    stableVh = window.innerHeight || 844;
     const handleScroll = () => {
       if (!scrollFrame) scrollFrame = requestAnimationFrame(updateNav);
     };
     const desktop = window.matchMedia("(min-width: 1024px)");
     const handleResize = () => {
       if (desktop.matches) setShowMobileMenu(false);
+      if (desktop.matches || Math.abs(window.innerWidth - stableWidth) >= 2) {
+        stableWidth = window.innerWidth;
+        stableVh = window.innerHeight || 844;
+      }
       handleScroll();
     };
     updateNav();

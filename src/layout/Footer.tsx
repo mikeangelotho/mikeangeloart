@@ -2,7 +2,6 @@ import { useLocation } from "@solidjs/router";
 import { createEffect, createSignal, onSettled } from "solid-js";
 import BackToTop from "~/components/BackToTop";
 import Icon from "~/components/Icon";
-import ThemeToggle from "~/components/ThemeToggle";
 import { siteContent } from "~/content/site-content";
 
 export default function Footer() {
@@ -83,7 +82,6 @@ export default function Footer() {
           <div class="flex items-center gap-1 text-black dark:text-white">
             <Icon name="linkedin" width={18} height={18} />
             <Icon name="github" width={18} height={18} />
-            <ThemeToggle />
           </div>
           <span
             aria-hidden="true"

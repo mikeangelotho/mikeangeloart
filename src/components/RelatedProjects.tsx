@@ -81,7 +81,7 @@ export function RelatedProjects(props: RelatedProjectsProps) {
                   data-dither-trigger
                   class="group relative flex flex-col has-[a[data-card-link]:focus-visible]:outline-2 has-[a[data-card-link]:focus-visible]:outline-offset-4"
                 >
-                  <div class="dither-card relative z-20 aspect-16/10 w-full">
+                  <div class="dither-card relative z-0 aspect-16/10 w-full">
                     <CardDitherGlow blend="normal" />
                     <div class="absolute inset-0 z-2 overflow-hidden border border-black/15 bg-black/3 transition-colors group-hover:border-black/55 dark:border-white/15 dark:bg-white/3 dark:group-hover:border-white/55">
                       <img
@@ -106,7 +106,7 @@ export function RelatedProjects(props: RelatedProjectsProps) {
                       <a
                         href={`/projects/${project.slug}`}
                         data-card-link
-                        class="after:absolute after:inset-0 after:z-10 after:content-[''] focus-visible:outline-none"
+                        class="after:absolute after:inset-0 after:z-20 after:content-[''] focus-visible:outline-none"
                       >
                         <span class="eq-link eq-link--hover-only">
                           {project.title}

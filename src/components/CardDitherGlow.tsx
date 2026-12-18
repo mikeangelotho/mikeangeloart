@@ -38,7 +38,7 @@ const packRgba = (tone: number, alpha: number) =>
 // Single shared dark-mode observer across all mounted dither cards (1 MutationObserver vs N)
 const darkThemeStore = (() => {
   const listeners = new Set<() => void>();
-  let isDark = false;
+  let isDark = true;
   let observer: MutationObserver | undefined;
 
   const sync = () => {

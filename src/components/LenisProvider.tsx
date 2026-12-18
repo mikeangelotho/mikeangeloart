@@ -199,7 +199,11 @@ export default function LenisProvider(props: { children: JSX.Element }) {
       },
     );
 
-    const handleNativeScrollWake = () => wakeRaf(160);
+    const handleNativeScrollWake = () => {
+      if (lenis.isScrolling === "smooth" || callbacks.size > 0) {
+        wakeRaf(160);
+      }
+    };
 
     const handleMotionChange = () => {
       reducedMotion = motion.matches;

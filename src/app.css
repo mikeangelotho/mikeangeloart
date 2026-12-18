@@ -214,9 +214,17 @@
 }
 
 .home-intro-height {
-  /* Keep the artwork, copy, and flow spacer aligned with the visible viewport. */
+  /* Lock hero spacer & pinned intro copy to small viewport height (svh) so
+   * mobile browser URL-bar collapse/expand never causes mid-scroll layout jumps. */
   height: 100vh;
-  height: 100dvh;
+  height: 100svh;
+}
+
+.home-intro-backdrop-height {
+  /* Fixed hero backdrop spans large viewport height (lvh) so the WebGL canvas
+   * fills the screen even after mobile toolbars retract without ever resizing. */
+  height: 100vh;
+  height: 100lvh;
 }
 
 /* Signature 2-row micro-square equalizer underline:
@@ -426,7 +434,6 @@ html:not(.dark) .eq-link--hero {
     color-mix(in srgb, var(--surface-page) 80%, transparent) 84%,
     transparent 100%
   );
-  transition: opacity 110ms ease-out;
   will-change: opacity;
 }
 
@@ -454,7 +461,6 @@ html:not(.dark) .eq-link--hero {
 .nav-pill-surface {
   border-radius: 9999px !important;
   opacity: var(--nav-progress, 0);
-  transition: opacity 110ms ease-out;
   will-change: opacity;
   background-color: rgba(255, 255, 255, 0.78);
   background-image: linear-gradient(
@@ -475,7 +481,6 @@ html:not(.dark) .eq-link--hero {
     0,
     0
   );
-  transition: transform 110ms ease-out;
   will-change: transform;
 }
 
@@ -485,7 +490,6 @@ html:not(.dark) .eq-link--hero {
     0,
     0
   );
-  transition: transform 110ms ease-out;
   will-change: transform;
 }
 
@@ -495,7 +499,6 @@ html:not(.dark) .eq-link--hero {
     0,
     0
   );
-  transition: transform 110ms ease-out;
   will-change: transform;
 }
 
@@ -1002,27 +1005,31 @@ html:not(.dark) .eq-link--lg {
   outline-color: currentColor;
 }
 
-/* Crisp directional fade-dither scroll exit for homepage hero (zero Gaussian blur):
- * - Desktop (lg >= 1024px): intro copy dithers & moves purely left (X-axis), buttons dither & move
- *   purely right (X-axis), 3D logo dithers & recedes purely along the Z-axis.
- * - Mobile/tablet (< 1024px): all hero elements stay vertically pinned and dither back along Z. */
-.home-intro-stage {
-  perspective: 900px;
-  perspective-origin: 50% 50%;
-}
-
+/* Crisp scroll-linked hero exit (zero CSS transition lag on scroll-driven vars):
+ * - Desktop (lg >= 1024px): intro copy dithers & glides left/right on X-axis,
+ *   3D logo recedes cleanly along Z-axis.
+ * - Mobile/tablet (< 1024px): pure GPU 2D lift + fade on copy and shader-only
+ *   dissolve on the 3D logo (avoids 3D-perspective canvas recompositing & SVG
+ *   mask decode flickers during touch scrolling). */
 .home-intro-copy--dither {
   -webkit-mask-repeat: repeat;
   mask-repeat: repeat;
   -webkit-mask-size: 16px 16px;
   mask-size: 16px 16px;
-  transform-origin: center center;
-  transform: translate3d(0, 0, calc(var(--intro-progress, 0) * -220px));
-  transition: opacity 90ms ease-out, transform 110ms ease-out;
+  transform: translate3d(0, calc(var(--intro-progress, 0) * -20px), 0);
   will-change: opacity, transform;
 }
 
+.home-intro-logo--dither {
+  will-change: transform;
+}
+
 @media (min-width: 1024px) {
+  .home-intro-stage {
+    perspective: 900px;
+    perspective-origin: 50% 50%;
+  }
+
   .home-intro-copy--left {
     transform-origin: left center;
     transform: translate3d(calc(var(--intro-progress, 0) * -96px), 0, 0);
@@ -1032,13 +1039,11 @@ html:not(.dark) .eq-link--lg {
     transform-origin: right center;
     transform: translate3d(calc(var(--intro-progress, 0) * 96px), 0, 0);
   }
-}
 
-.home-intro-logo--dither {
-  transform-origin: center center;
-  transform: translate3d(0, 0, calc(var(--intro-progress, 0) * -240px));
-  transition: transform 120ms ease-out;
-  will-change: transform;
+  .home-intro-logo--dither {
+    transform-origin: center center;
+    transform: translate3d(0, 0, calc(var(--intro-progress, 0) * -240px));
+  }
 }
 
 .home-intro-logo--dither[data-hero-offscreen="true"] {
@@ -1201,6 +1206,7 @@ html:not(.dark) .eq-link--lg {
 }
 
 .dark {
+  color-scheme: dark;
   --surface-page: #000000;
   --surface-elevated: #000000;
   --ink-primary: #ffffff;
@@ -1227,7 +1233,6 @@ picture {
 .selected-work-heading-reveal {
   opacity: var(--selected-work-opacity, 1);
   transform: translate3d(0, var(--selected-work-y, 0px), 0);
-  transition: opacity 160ms ease-out, transform 180ms ease-out;
   will-change: opacity, transform;
 }
 

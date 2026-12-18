@@ -46,10 +46,12 @@ export default function DitheredLogo3d(props: DitheredLogo3dProps) {
 
     const updatePlayback = () => {
       if (!scene || disposed) return;
+      const dissolved = (props.dissolveState?.value ?? 0) >= 0.999;
       const maxActiveScroll = Math.max(960, window.innerHeight * 1.35);
       const allowMotion =
         !motion.matches &&
         !document.hidden &&
+        !dissolved &&
         inView &&
         window.scrollY < maxActiveScroll;
       if (allowMotion === lastAllowMotion) return;
@@ -88,10 +90,14 @@ export default function DitheredLogo3d(props: DitheredLogo3dProps) {
         scene.init(wrapper, props.model);
         if (props.dissolveState) {
           const state = props.dissolveState;
-          const syncDissolve = () => scene?.setDissolve(state.value);
+          const syncDissolve = () => {
+            scene?.setDissolve(state.value);
+            updatePlayback();
+          };
           state._sync = syncDissolve;
           syncDissolve();
         }
+        scene.setDarkMode(document.documentElement.classList.contains("dark"));
         updatePlayback();
       } catch {
         failed = true;
@@ -120,6 +126,14 @@ export default function DitheredLogo3d(props: DitheredLogo3dProps) {
       window.addEventListener("resize", handleResize, { passive: true });
     }
 
+    const themeObserver = new MutationObserver(() => {
+      scene?.setDarkMode(document.documentElement.classList.contains("dark"));
+    });
+    themeObserver.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["class"],
+    });
+
     window.addEventListener("scroll", scheduleScrollPlayback, { passive: true });
     document.addEventListener("visibilitychange", updatePlayback);
     motion.addEventListener("change", updatePlayback);
@@ -129,6 +143,7 @@ export default function DitheredLogo3d(props: DitheredLogo3dProps) {
       if (props.dissolveState) props.dissolveState._sync = undefined;
       cancelAnimationFrame(scrollRaf);
       observer.disconnect();
+      themeObserver.disconnect();
       resizeObserver?.disconnect();
       if (!resizeObserver) window.removeEventListener("resize", handleResize);
       window.removeEventListener("scroll", scheduleScrollPlayback);
@@ -141,7 +156,7 @@ export default function DitheredLogo3d(props: DitheredLogo3dProps) {
   return (
     <div
       aria-hidden="true"
-      class={`pointer-events-none absolute inset-0 z-0 h-full w-full not-dark:invert transition-opacity duration-500 ease-out ${
+      class={`pointer-events-none absolute inset-0 z-0 h-full w-full transition-opacity duration-500 ease-out ${
         ready() ? "opacity-[0.28] dark:opacity-[0.17]" : "opacity-0"
       } ${props.class ?? ""}`}
     >

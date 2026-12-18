@@ -104,6 +104,9 @@ export default function Home() {
     const motionPreference = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
     );
+    const simpleDissolveQuery = window.matchMedia(
+      "(hover: none), (pointer: coarse), (max-width: 1023px)",
+    );
     const syncMotionPreference = () =>
       setMotionPlaying(!motionPreference.matches);
     syncMotionPreference();
@@ -113,18 +116,41 @@ export default function Home() {
     let lastWorkHeadingProgress = -1;
     let lastCopyMaskStep = 0;
     let lastReducedMotion = motionPreference.matches;
+    let lastSimpleDissolve = simpleDissolveQuery.matches;
     let scrollFrame = 0;
 
+    // Cache viewport height & heading offset so mobile URL-bar collapse/expand
+    // never shifts scroll math or triggers forced layout reads mid-scroll.
+    let stableWidth = window.innerWidth;
+    let stableVh = window.innerHeight || 844;
+    let selectedWorkAbsTop = 0;
+
+    const measureLayout = () => {
+      stableWidth = window.innerWidth;
+      stableVh = window.innerHeight || 844;
+      if (selectedWorkHeaderRef) {
+        let top = 0;
+        let node: HTMLElement | null = selectedWorkHeaderRef;
+        while (node) {
+          top += node.offsetTop;
+          node = node.offsetParent as HTMLElement | null;
+        }
+        selectedWorkAbsTop = top;
+      }
+    };
+    measureLayout();
+
     const updateIntro = () => {
-      // Read layout geometry before writing styles to avoid forced reflows.
+      // Pure math during scroll — zero layout reads or forced reflows.
       const currentScroll = Math.max(0, window.scrollY);
-      const vh = window.innerHeight || 844;
+      const vh = stableVh;
       const reducedMotion = motionPreference.matches;
+      const simpleDissolve = reducedMotion || simpleDissolveQuery.matches;
       const keyboardFocused = !!introPanel.querySelector(
         "a:focus-visible, button:focus-visible",
       );
       const selectedWorkTop = selectedWorkHeaderRef
-        ? selectedWorkHeaderRef.getBoundingClientRect().top
+        ? selectedWorkAbsTop - currentScroll
         : 0;
 
       const progress = keyboardFocused
@@ -156,9 +182,14 @@ export default function Home() {
         workHeadingProgress = raw * raw * (3 - 2 * raw);
       }
 
-      if (progress !== lastProgress || reducedMotion !== lastReducedMotion) {
+      if (
+        progress !== lastProgress ||
+        reducedMotion !== lastReducedMotion ||
+        simpleDissolve !== lastSimpleDissolve
+      ) {
         lastProgress = progress;
         lastReducedMotion = reducedMotion;
+        lastSimpleDissolve = simpleDissolve;
         const progressStr = progress.toFixed(3);
         const targets = [introHeadlineRef, introSubcopyRef, introButtonsRef];
         let nextMaskStep = lastCopyMaskStep;
@@ -168,7 +199,7 @@ export default function Home() {
             el,
             progress,
             lastCopyMaskStep,
-            reducedMotion,
+            simpleDissolve,
           );
         }
         lastCopyMaskStep = nextMaskStep;
@@ -231,15 +262,28 @@ export default function Home() {
       if (!scrollFrame) scrollFrame = requestAnimationFrame(updateScroll);
     };
 
+    const handleResize = () => {
+      // Ignore mobile browser toolbar height jitters while width is unchanged.
+      if (
+        simpleDissolveQuery.matches &&
+        Math.abs(window.innerWidth - stableWidth) < 2
+      ) {
+        return;
+      }
+      measureLayout();
+      scheduleScroll();
+    };
+
     const handleMotionChange = () => {
       syncMotionPreference();
       updateIntro();
     };
     window.addEventListener("scroll", scheduleScroll, { passive: true });
-    window.addEventListener("resize", scheduleScroll, { passive: true });
+    window.addEventListener("resize", handleResize, { passive: true });
     introPanel.addEventListener("focusin", updateIntro);
     introPanel.addEventListener("focusout", updateIntro);
     motionPreference.addEventListener("change", handleMotionChange);
+    simpleDissolveQuery.addEventListener("change", updateIntro);
     updateIntro();
 
     const stopStaticReveals = observeScrollReveals(
@@ -250,10 +294,11 @@ export default function Home() {
     return () => {
       cancelAnimationFrame(scrollFrame);
       window.removeEventListener("scroll", scheduleScroll);
-      window.removeEventListener("resize", scheduleScroll);
+      window.removeEventListener("resize", handleResize);
       introPanel.removeEventListener("focusin", updateIntro);
       introPanel.removeEventListener("focusout", updateIntro);
       motionPreference.removeEventListener("change", handleMotionChange);
+      simpleDissolveQuery.removeEventListener("change", updateIntro);
       stopStaticReveals();
     };
   });
@@ -332,11 +377,11 @@ export default function Home() {
         <section
           ref={heroBackdropRef}
           aria-hidden="true"
-          class="home-intro-stage pointer-events-none w-full home-intro-height fixed top-0 left-0 -z-10"
+          class="home-intro-stage pointer-events-none w-full home-intro-backdrop-height fixed top-0 left-0 -z-10"
         >
           <div
             ref={introLogoRef}
-            class="home-intro-logo--dither home-intro-height w-full flex justify-center items-center relative z-10 overflow-hidden"
+            class="home-intro-logo--dither home-intro-backdrop-height w-full flex justify-center items-center relative z-10 overflow-hidden"
             style={{ "--intro-progress": "0" }}
           >
             <div class="relative h-full w-full">

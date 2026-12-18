@@ -120,6 +120,7 @@ const POST_HALFTONE_FRAGMENT_SHADER = `
   uniform vec2 uResolution;
   uniform float uCellSize;
   uniform float uDissolve;
+  uniform float uInk;
 
   float bayer2(vec2 a) {
     return 2.0 * a.x + 3.0 * a.y - 4.0 * a.x * a.y;
@@ -184,7 +185,7 @@ const POST_HALFTONE_FRAGMENT_SHADER = `
 
     // Modulate square brightness alongside size so highlights gleam while deep shadows recede
     float toneAlpha = clamp(0.26 + intensity * 0.62 + specRim * 0.24, 0.26, 1.0) * dissolveSurvival;
-    gl_FragColor = vec4(vec3(1.0), squareCoverage * toneAlpha);
+    gl_FragColor = vec4(vec3(uInk), squareCoverage * toneAlpha);
   }
 `;
 
@@ -213,11 +214,14 @@ export default class DitherLogoScene {
   private motionEnabled = true;
   private lastFrameTime = 0;
   private lastScrollY = 0;
+  private lastWidth = 0;
+  private lastHeight = 0;
   private elapsedSeconds = 0.8;
 
   private uResolution = { value: new Vector2(1, 1) };
   private uCellSize = { value: 5.0 };
   private uDissolve = { value: 0.0 };
+  private uInk = { value: 1.0 };
   private uSceneTex = { value: null as Texture | null };
   private uKeyLightPos = { value: new Vector3(2.6, 2.2, 4.2) };
   private uRimLightPos = { value: new Vector3(-3.0, -1.4, -2.2) };
@@ -273,6 +277,13 @@ export default class DitherLogoScene {
       -1.2 + Math.cos(t * 0.25) * 1.1,
       -2.2 + Math.cos(t * 0.21) * 0.9,
     );
+  }
+
+  setDarkMode(dark: boolean) {
+    const nextInk = dark ? 1.0 : 0.067;
+    if (Math.abs(nextInk - this.uInk.value) < 0.001) return;
+    this.uInk.value = nextInk;
+    if (this.animationId === null) this.render();
   }
 
   setDissolve(progress: number) {
@@ -393,6 +404,11 @@ export default class DitherLogoScene {
 
     const { isMobile, width, height, fov, pixelRatio, cellSize } =
       this.computeMetrics(element);
+    this.lastWidth = width;
+    this.lastHeight = height;
+    this.uInk.value = document.documentElement.classList.contains("dark")
+      ? 1.0
+      : 0.067;
 
     this.modelScene = new Scene();
     this.camera = new PerspectiveCamera(
@@ -444,6 +460,7 @@ export default class DitherLogoScene {
         uResolution: this.uResolution,
         uCellSize: this.uCellSize,
         uDissolve: this.uDissolve,
+        uInk: this.uInk,
       },
       vertexShader: POST_VERTEX_SHADER,
       fragmentShader: POST_HALFTONE_FRAGMENT_SHADER,
@@ -530,8 +547,22 @@ export default class DitherLogoScene {
       return;
     }
 
-    const { width, height, fov, pixelRatio, cellSize } =
+    const { isMobile, width, height, fov, pixelRatio, cellSize } =
       this.computeMetrics(element);
+
+    // Ignore mobile browser URL-bar height shifts while scrolling (width unchanged)
+    // so WebGL never reallocates framebuffers or flickers mid-swipe.
+    if (
+      isMobile &&
+      this.lastWidth > 0 &&
+      Math.abs(width - this.lastWidth) < 2 &&
+      Math.abs(height - this.lastHeight) < 180
+    ) {
+      return;
+    }
+
+    this.lastWidth = width;
+    this.lastHeight = height;
 
     this.camera.aspect = width / height;
     this.camera.fov = fov;
