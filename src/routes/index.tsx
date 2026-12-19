@@ -7,15 +7,13 @@ import {
   Show,
 } from "solid-js";
 import ActionIcon from "~/components/ActionIcon";
-import CardDitherGlow from "~/components/CardDitherGlow";
-import CardImageSlideshow, {
-  buildProjectCardSlides,
-} from "~/components/CardImageSlideshow";
+import CardImageSlideshow from "~/components/CardImageSlideshow";
 import DitheredLogo3d, {
   setDitherLogoDissolve,
   type DitherLogoDissolveState,
 } from "~/components/DitheredLogo3d";
 import PortfolioMosaic from "~/components/PortfolioMosaic";
+import ProjectViewportShowcase from "~/components/ProjectViewportShowcase";
 import SEO from "~/components/SEO";
 import StackIcons from "~/components/StackIcons";
 import { Web3Form } from "~/components/Web3Form";
@@ -33,15 +31,6 @@ import {
 } from "~/utils/scroll-navigation";
 import { observeScrollReveals } from "~/utils/scroll-reveal";
 
-const TOP_ANCHORED_SLUGS = new Set([
-  "samantha-the-teaching-bcba",
-  "edgar-studio",
-  "louka",
-  "andrewjay",
-  "in-good-company",
-  "woahkat",
-]);
-
 const isGitHubLink = (href: string) => {
   try {
     return new URL(href).hostname.endsWith("github.com");
@@ -51,20 +40,22 @@ const isGitHubLink = (href: string) => {
 };
 
 const FEATURED_CARD_DESCRIPTIONS: Record<string, string> = {
-  "edgar-studio":
-    "Flagship studio site uniting custom typography, responsive interactive motion, scrubbable client walkthroughs, and illustrated process diagrams.",
   "loopwell-the-space-for-well-being":
-    "Founding brand identity, custom-extended booking and membership website, and multi-camera A/V production supporting 10+ weekly community events.",
-  andrewjay:
-    "Calm, gallery-grade tattoo portfolio, studio film archive, and print viewing room with horizontal desktop pacing, 3D artwork previews, and Stripe checkout.",
-  "benzel-busch-mercedes-benz-marketing":
-    "Multi-year campaign direction spanning commercials, motion graphics, paid social, print, and landing pages for Mercedes-Benz and Genesis dealerships.",
+    "Founding brand creative, booking calendar and dynamic events website, and multi-camera A/V and film production for Montclair's 15,000-sq-ft well-being space.",
   "bahlsen-drone-drop-pop-up":
     "Montclair drone-delivery pop-up extended into event films, interactive HTML5 banners, paid social motion, and campaign landing pages for Bahlsen.",
+  "benzel-busch-mercedes-benz-marketing":
+    "Multi-year creative direction for Mercedes-Benz and Genesis dealerships across print, OOH billboards, comedic commercials, paid social, and campaign landing pages.",
+  "chubb-risk-engineering-center":
+    "Brand film editing, kinetic motion graphics, and enterprise email and print collateral introducing Chubb's 14,000-square-foot Risk Engineering Center.",
+  "edgar-studio":
+    "Flagship web studio site featuring an interactive multi-scene hero, sticky-stacked client walkthroughs, a 12-tool integration carousel, and a live Edgar Dashboard preview.",
+  andrewjay:
+    "Calm, gallery-grade tattoo portfolio, studio film archive, and print viewing room with horizontal desktop pacing, 3D artwork previews, and Stripe checkout.",
   louka:
-    "Elemental artist website for Louka's album Something More—pairing custom rune navigation, inline Spotify previews, live events, and accessible motion controls.",
+    "Elemental artist website for Louka's album Something More, pairing custom rune navigation, inline Spotify previews, live events, and accessible motion controls.",
   "samantha-the-teaching-bcba":
-    "Tactile study-note brand identity and interactive exam-prep platform organizing 64+ study guides, live workshops, tutoring booking, and self-serve updates.",
+    "Tactile study-note visual direction and interactive exam-prep platform organizing 64+ study guides, live workshops, tutoring booking, and self-serve updates.",
 };
 
 export default function Home() {
@@ -156,7 +147,7 @@ export default function Home() {
       const progress = keyboardFocused
         ? 0
         : getHeroIntroScrollProgress(currentScroll, vh);
-      const logoFadeEnd = Math.max(700, Math.round(vh * 0.92));
+      const logoFadeEnd = Math.max(920, Math.round(vh * 1.2));
       const logoProgress = keyboardFocused
         ? 0
         : Math.max(
@@ -309,7 +300,7 @@ export default function Home() {
       if (count > 0 && grid) {
         return observeScrollReveals(
           grid.querySelectorAll<HTMLElement>("[data-reveal='work-card']"),
-          { staggerMs: 110, animateInView: true },
+          { staggerMs: 65, animateInView: true },
         );
       }
     },
@@ -353,7 +344,7 @@ export default function Home() {
           knowsAbout: [
             "Creative Technology",
             "Art Direction",
-            "Brand Design",
+            "Brand Creative",
             "Campaign Design",
             "Web Design",
             "Web Development",
@@ -428,9 +419,10 @@ export default function Home() {
                   class="hero-enter max-w-2xl font-sans text-lg leading-[1.45] font-normal text-left text-black/85 dark:text-white/85"
                   style={{ "--enter-delay": "110ms" }}
                 >
-                  I direct brand systems, web experiences, and motion campaigns —
-                  and build custom websites, creative tools, and AI workflows
-                  from concept to launch.
+                  I use design and technology to solve hard problems creatively,
+                  building brand creative, engaging web experiences, and
+                  memorable social content. Outside of client work, I like
+                  tinkering with AI systems and software.
                 </p>
               </div>
               <div
@@ -462,21 +454,21 @@ export default function Home() {
 
         <div
           ref={contentStackRef}
-          class="relative z-20 mt-32 w-full bg-canvas text-black dark:text-white sm:mt-40"
+          class="relative z-20 mt-56 w-full bg-canvas text-black dark:text-white sm:mt-72 lg:mt-80"
         >
           <div
             aria-hidden="true"
-            class="content-top-feather pointer-events-none absolute inset-x-0 bottom-full h-32 w-full sm:h-40"
+            class="content-top-feather pointer-events-none absolute inset-x-0 bottom-full h-64 w-full sm:h-80 lg:h-96"
           />
           <section
             id="selected-work"
             aria-labelledby="selected-work-heading"
             class="relative scroll-mt-24 w-full"
           >
-            <div class="mx-auto w-full max-w-[90rem] px-6 pt-16 sm:pt-20">
+            <div class="mx-auto w-full max-w-[96rem] px-6 pt-16 sm:pt-20">
               <header
                 ref={selectedWorkHeaderRef}
-                class="selected-work-heading-reveal mb-14 flex flex-col items-center text-center sm:mb-16"
+                class="selected-work-heading-reveal mb-8 flex flex-col items-center text-center sm:mb-10"
               >
                 <h2
                   id="selected-work-heading"
@@ -487,74 +479,18 @@ export default function Home() {
               </header>
 
               <Show when={featuredCaseStudies().length > 0}>
-                <div ref={setWorkGridEl} class="flex flex-col gap-14 sm:gap-16">
+                <div ref={setWorkGridEl} class="flex flex-col gap-y-12 lg:gap-y-24">
                   <For each={featuredCaseStudies()}>
                     {(project, index) => (
-                      <article
-                        data-reveal="work-card"
-                        class="dither-card flex flex-col"
-                      >
-                        <CardDitherGlow blend="normal" />
-                        <div class="group/card relative z-2 grid w-full grid-cols-1 overflow-hidden border border-black/15 bg-black/5 transition-colors hover:border-black/45 dark:border-white/15 dark:bg-white/5 dark:hover:border-white/45 md:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)] lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
-                          <div class="relative z-20 aspect-16/10 w-full overflow-hidden bg-black/5 dark:bg-white/5 md:h-full md:min-h-[19rem] lg:aspect-16/9 lg:min-h-[22rem]">
-                            <CardImageSlideshow
-                              slides={buildProjectCardSlides(project, {
-                                topAnchored: TOP_ANCHORED_SLUGS.has(project.slug),
-                                maxSlides: 4,
-                              })}
-                              label={project.title}
-                              staggerIndex={index()}
-                              eagerFirst={index() === 0}
-                            />
-                          </div>
-                          <div class="card-info-overlay flex flex-col justify-between gap-7 border-t border-black/15 p-6 dark:border-white/15 sm:p-7 md:border-t-0 md:border-l lg:p-9">
-                            <div class="flex flex-col gap-5">
-                              <h3 class="type-heading text-black dark:text-white">
-                                <a
-                                  href={`/projects/${project.slug}`}
-                                  class="group inline-block focus-visible:outline-2 focus-visible:outline-offset-4"
-                                >
-                                  <span class="eq-link eq-link--hover-only">
-                                    {project.title}
-                                  </span>
-                                </a>
-                              </h3>
-                              <div class="flex flex-col gap-2.5">
-                                <p class="max-w-[44ch] text-base leading-relaxed text-black/80 dark:text-white/80">
-                                  {FEATURED_CARD_DESCRIPTIONS[project.slug] ??
-                                    project.projectObjective}
-                                </p>
-                                <Show when={project.caseStudy?.role}>
-                                  <p class="mt-1.5 inline-flex w-fit items-center gap-2 border border-black/15 bg-black/[0.03] px-2.5 py-1 text-xs leading-snug font-medium text-black/75 dark:border-white/15 dark:bg-white/[0.04] dark:text-white/80">
-                                    <span
-                                      aria-hidden="true"
-                                      class="h-1.5 w-1.5 shrink-0 bg-current opacity-70"
-                                    />
-                                    <span>{project.caseStudy?.role}</span>
-                                  </p>
-                                </Show>
-                              </div>
-                            </div>
-
-                            <div class="flex items-center">
-                              <a
-                                href={`/projects/${project.slug}`}
-                                aria-label={`View Project: ${project.title}`}
-                                class="group inline-flex min-h-11 items-center gap-2 text-base font-medium uppercase tracking-[0.08em] text-black/75 transition-colors hover:text-black focus-visible:outline-2 focus-visible:outline-offset-4 dark:text-white/75 dark:hover:text-white"
-                              >
-                                <span class="eq-link eq-link--hover-only">
-                                  View Project
-                                </span>
-                                <ActionIcon
-                                  name="arrow-right"
-                                  size={16}
-                                  class="mb-1.5 motion-safe:transition-transform motion-safe:duration-200 motion-safe:group-hover:translate-x-1"
-                                />
-                              </a>
-                            </div>
-                          </div>
-                        </div>
-                      </article>
+                      <ProjectViewportShowcase
+                        project={project}
+                        index={index()}
+                        description={
+                          FEATURED_CARD_DESCRIPTIONS[project.slug] ??
+                          project.projectObjective
+                        }
+                        autoplay={motionPlaying()}
+                      />
                     )}
                   </For>
                 </div>
@@ -562,7 +498,7 @@ export default function Home() {
 
               <div
                 data-reveal="section"
-                class="flex justify-center py-14 sm:py-16"
+                class="flex justify-center py-20 sm:py-24"
               >
                 <a
                   href="/projects"
@@ -576,12 +512,12 @@ export default function Home() {
 
           <section
             aria-labelledby="home-projects-heading"
-            class="builds-section-surface w-full border-t border-black/10 dark:border-white/10"
+            class="builds-section-surface w-full"
           >
-            <div class="mx-auto w-full max-w-[90rem] px-6 pt-16 sm:pt-20">
+            <div class="mx-auto w-full max-w-[90rem] px-6 pt-24 sm:pt-32">
               <header
                 data-reveal="section"
-                class="mb-14 flex flex-col items-center text-center sm:mb-16"
+                class="mb-16 flex flex-col items-center text-center sm:mb-20"
               >
                 <h2
                   id="home-projects-heading"
@@ -593,134 +529,132 @@ export default function Home() {
               <Show when={personalProjectTeasers().length > 0}>
                 <ul
                   ref={setBuildsGridEl}
-                  class="flex flex-col gap-14 sm:gap-16"
+                  class="flex flex-col gap-20 sm:gap-28"
                   aria-label="Software and creative tech project previews"
                 >
                   <For each={personalProjectTeasers()}>
                     {(project, index) => (
                       <li
                         data-reveal="build-card"
-                        class="dither-card flex flex-col"
+                        class="group/card grid w-full grid-cols-1 items-center gap-6 md:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)] md:gap-10 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] lg:gap-14"
                       >
-                        <CardDitherGlow blend="normal" />
-                        <div class="group/card relative z-2 grid w-full grid-cols-1 overflow-hidden border border-black/15 bg-black/5 transition-colors hover:border-black/45 dark:border-white/15 dark:bg-white/5 dark:hover:border-white/45 md:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)] lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
-                          <div class="relative z-20 aspect-16/10 w-full overflow-hidden bg-neutral-100 dark:bg-neutral-950 md:h-full md:min-h-[19rem] lg:aspect-16/9 lg:min-h-[22rem]">
-                            <CardImageSlideshow
-                              slides={project.screenshots.map((shot) => ({
-                                src: shot.src || "",
-                                alt: shot.alt,
-                                width: shot.width,
-                                height: shot.height,
-                                objectPosition: "top",
-                                fit: "cover",
-                              }))}
-                              label={project.title}
-                              staggerIndex={index()}
-                            />
-                          </div>
-                          <div class="card-info-overlay flex flex-col justify-between gap-7 border-t border-black/15 p-6 dark:border-white/15 sm:p-7 md:border-t-0 md:border-l lg:p-9">
-                            <div class="flex flex-col gap-4">
-                              <div class="flex flex-col gap-2.5">
-                                <h3 class="type-heading text-black dark:text-white">
-                                  <a
-                                    href={`/personal#${project.id}`}
-                                    aria-describedby={`home-project-summary-${project.id}`}
-                                    class="group inline-block focus-visible:outline-2 focus-visible:outline-offset-4"
-                                  >
-                                    <span class="eq-link eq-link--hover-only">
-                                      {project.title}
-                                    </span>
-                                  </a>
-                                </h3>
-                                <p class="inline-flex w-fit items-center gap-2 border border-black/15 bg-black/[0.03] px-2.5 py-1 text-xs leading-snug font-medium text-black/75 dark:border-white/15 dark:bg-white/[0.04] dark:text-white/80">
-                                  <span
-                                    aria-hidden="true"
-                                    class="h-1.5 w-1.5 shrink-0 bg-current opacity-70"
-                                  />
-                                  <span>{project.category}</span>
-                                </p>
-                              </div>
-                              <div class="flex flex-col gap-4">
-                                <p
-                                  id={`home-project-summary-${project.id}`}
-                                  class="max-w-[44ch] text-base leading-relaxed text-black/80 dark:text-white/80"
+                        <div class="relative aspect-16/10 w-full overflow-hidden border border-black/15 bg-neutral-100 shadow-[0_18px_42px_-16px_rgba(0,0,0,0.8)] transition-colors group-hover/card:border-black/55 dark:border-white/15 dark:bg-neutral-950 dark:group-hover/card:border-white/50 lg:aspect-16/9">
+                          <CardImageSlideshow
+                            slides={project.screenshots.map((shot) => ({
+                              src: shot.src || "",
+                              alt: shot.alt,
+                              width: shot.width,
+                              height: shot.height,
+                              objectPosition: "top",
+                              fit: "cover",
+                            }))}
+                            label={project.title}
+                            href={`/personal#${project.id}`}
+                            staggerIndex={index()}
+                          />
+                        </div>
+                        <div class="flex flex-col justify-between gap-6 md:h-full md:py-1">
+                          <div class="flex flex-col gap-4">
+                            <div class="flex flex-col gap-2.5">
+                              <h3 class="type-heading text-black dark:text-white">
+                                <a
+                                  href={`/personal#${project.id}`}
+                                  aria-describedby={`home-project-summary-${project.id}`}
+                                  class="group inline-block focus-visible:outline-2 focus-visible:outline-offset-4"
                                 >
-                                  {project.summary}
-                                </p>
-                                <Show when={project.stack && project.stack.length > 0}>
-                                  <StackIcons
-                                    items={project.stack!}
-                                    label={`${project.title} tech stack`}
-                                  />
-                                </Show>
-                              </div>
-                            </div>
-
-                            <div class="flex flex-wrap items-center justify-between gap-3">
-                              <a
-                                href={`/personal#${project.id}`}
-                                aria-label={`View Build: ${project.title}`}
-                                class="group inline-flex min-h-11 items-center gap-2 text-base font-medium uppercase tracking-[0.08em] text-black/75 transition-colors hover:text-black focus-visible:outline-2 focus-visible:outline-offset-4 dark:text-white/75 dark:hover:text-white"
-                              >
-                                <span class="eq-link eq-link--hover-only">
-                                  View Build
-                                </span>
-                                <ActionIcon
-                                  name="arrow-right"
-                                  size={16}
-                                  class="mb-1.5 motion-safe:transition-transform motion-safe:duration-200 motion-safe:group-hover:translate-x-1"
+                                  <span class="eq-link eq-link--hover-only">
+                                    {project.title}
+                                  </span>
+                                </a>
+                              </h3>
+                              <p class="inline-flex w-fit items-center gap-2 border border-black/15 bg-black/[0.03] px-2.5 py-1 text-xs leading-snug font-medium text-black/75 dark:border-white/15 dark:bg-white/[0.04] dark:text-white/80">
+                                <span
+                                  aria-hidden="true"
+                                  class="h-1.5 w-1.5 shrink-0 bg-current opacity-70"
                                 />
-                              </a>
-                              <Show
-                                when={project.link}
-                                fallback={
-                                  <Show
-                                    when={
-                                      project.status === "Internal only" ||
-                                      project.status === "Live demo coming soon"
-                                    }
-                                  >
-                                    <span class="text-xs font-medium uppercase tracking-[0.06em] text-black/55 dark:text-white/55">
-                                      {project.status === "Live demo coming soon"
-                                        ? "Live demo soon"
-                                        : "Internal only"}
-                                    </span>
-                                  </Show>
-                                }
+                                <span>{project.category}</span>
+                              </p>
+                            </div>
+                            <div class="flex flex-col gap-4">
+                              <p
+                                id={`home-project-summary-${project.id}`}
+                                class="max-w-[44ch] text-base leading-relaxed text-black/80 dark:text-white/80"
                               >
-                                {(link) => {
-                                  const external = () =>
-                                    /^https?:\/\//i.test(link().href);
-                                  return (
-                                    <a
-                                      href={link().href}
-                                      target={external() ? "_blank" : undefined}
-                                      rel={
-                                        external()
-                                          ? "noopener noreferrer"
-                                          : undefined
-                                      }
-                                      aria-label={`${link().label} — ${project.title}`}
-                                      class="group inline-flex min-h-11 items-center gap-2 text-sm font-medium uppercase tracking-[0.08em] text-black/80 transition-colors hover:text-black focus-visible:outline-2 focus-visible:outline-offset-4 dark:text-white/80 dark:hover:text-white"
-                                    >
-                                      <Show when={isGitHubLink(link().href)}>
-                                        <svg
-                                          aria-hidden="true"
-                                          width="16"
-                                          height="16"
-                                          viewBox="0 0 24 24"
-                                          fill="currentColor"
-                                          class="mb-1.5 shrink-0 opacity-80 transition-opacity group-hover:opacity-100"
-                                        >
-                                          <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12Z" />
-                                        </svg>
-                                      </Show>
-                                      <span class="eq-link">{link().label}</span>
-                                    </a>
-                                  );
-                                }}
+                                {project.summary}
+                              </p>
+                              <Show when={project.stack && project.stack.length > 0}>
+                                <StackIcons
+                                  items={project.stack!}
+                                  label={`${project.title} tech stack`}
+                                />
                               </Show>
                             </div>
+                          </div>
+
+                          <div class="flex flex-wrap items-center justify-between gap-3">
+                            <a
+                              href={`/personal#${project.id}`}
+                              aria-label={`View Build: ${project.title}`}
+                              class="group inline-flex min-h-11 items-center gap-2 text-base font-medium uppercase tracking-[0.08em] text-black/75 transition-colors hover:text-black focus-visible:outline-2 focus-visible:outline-offset-4 dark:text-white/75 dark:hover:text-white"
+                            >
+                              <span class="eq-link eq-link--hover-only">
+                                View Build
+                              </span>
+                              <ActionIcon
+                                name="arrow-right"
+                                size={16}
+                                class="mb-1.5 motion-safe:transition-transform motion-safe:duration-200 motion-safe:group-hover:translate-x-1"
+                              />
+                            </a>
+                            <Show
+                              when={project.link}
+                              fallback={
+                                <Show
+                                  when={
+                                    project.status === "Internal only" ||
+                                    project.status === "Live demo coming soon"
+                                  }
+                                >
+                                  <span class="text-xs font-medium uppercase tracking-[0.06em] text-black/55 dark:text-white/55">
+                                    {project.status === "Live demo coming soon"
+                                      ? "Live demo soon"
+                                      : "Internal only"}
+                                  </span>
+                                </Show>
+                              }
+                            >
+                              {(link) => {
+                                const external = () =>
+                                  /^https?:\/\//i.test(link().href);
+                                return (
+                                  <a
+                                    href={link().href}
+                                    target={external() ? "_blank" : undefined}
+                                    rel={
+                                      external()
+                                        ? "noopener noreferrer"
+                                        : undefined
+                                    }
+                                    aria-label={`${link().label} — ${project.title}`}
+                                    class="group inline-flex min-h-11 items-center gap-2 text-sm font-medium uppercase tracking-[0.08em] text-black/80 transition-colors hover:text-black focus-visible:outline-2 focus-visible:outline-offset-4 dark:text-white/80 dark:hover:text-white"
+                                  >
+                                    <Show when={isGitHubLink(link().href)}>
+                                      <svg
+                                        aria-hidden="true"
+                                        width="16"
+                                        height="16"
+                                        viewBox="0 0 24 24"
+                                        fill="currentColor"
+                                        class="mb-1.5 shrink-0 opacity-80 transition-opacity group-hover:opacity-100"
+                                      >
+                                        <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12Z" />
+                                      </svg>
+                                    </Show>
+                                    <span class="eq-link">{link().label}</span>
+                                  </a>
+                                );
+                              }}
+                            </Show>
                           </div>
                         </div>
                       </li>
@@ -731,7 +665,7 @@ export default function Home() {
 
               <div
                 data-reveal="section"
-                class="flex justify-center py-14 sm:py-16"
+                class="flex justify-center py-20 sm:py-24"
               >
                 <a
                   href="/personal"
@@ -746,7 +680,7 @@ export default function Home() {
           <section
             id="contact"
             aria-labelledby="contact-heading"
-            class="scroll-mt-24 flex w-full items-center border-t border-black/10 bg-canvas py-20 dark:border-white/10 sm:py-28"
+            class="scroll-mt-24 flex w-full items-center bg-canvas py-28 sm:py-36"
           >
             <div class="mx-auto flex w-full max-w-xl flex-col items-center gap-10 px-6 text-center sm:gap-12">
               <header data-reveal="section" class="flex flex-col items-center">
@@ -767,9 +701,9 @@ export default function Home() {
             <section
               id="work-mosaic"
               aria-label="Work mosaic"
-              class="builds-section-surface -mb-[var(--footer-space)] w-full border-t border-black/10 pb-[var(--footer-space)] dark:border-white/10"
+              class="builds-section-surface -mb-[var(--footer-space)] w-full pb-[calc(4.3125rem+env(safe-area-inset-bottom))] sm:pb-[4.5625rem]"
             >
-              <div class="mx-auto w-full max-w-[100rem] px-4 pt-8 pb-12 sm:px-6 sm:pt-10 sm:pb-14">
+              <div class="mx-auto w-full max-w-[100rem] px-4 pt-14 sm:px-6 sm:pt-20">
                 <PortfolioMosaic
                   items={portfolioMosaic()}
                   autoplay={motionPlaying()}
@@ -777,7 +711,7 @@ export default function Home() {
 
                 <div
                   data-reveal="section"
-                  class="flex justify-center pt-12 sm:pt-14"
+                  class="flex justify-center py-20 sm:py-24"
                 >
                   <a
                     href="/projects"

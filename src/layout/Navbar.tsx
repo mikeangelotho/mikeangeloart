@@ -88,6 +88,7 @@ function MenuGlyph(props: { open?: boolean }) {
 
 export default function Navbar() {
   let navCutoffEl!: HTMLDivElement;
+  let navBorderLayerEl!: HTMLDivElement;
   let navPillEl!: HTMLDivElement;
   let menuButton!: HTMLButtonElement;
   let menuDialog: HTMLDialogElement | undefined;
@@ -113,7 +114,7 @@ export default function Navbar() {
     const isHome = currentPathname === "/";
     const raw = isHome
       ? getHeroIntroScrollProgress(window.scrollY, stableVh)
-      : Math.max(0, Math.min(1, (window.scrollY - 12) / 128));
+      : Math.max(0, Math.min(1, (window.scrollY - 4) / 48));
     // Symmetric smoothstep easing so down-scroll and up-scroll timing match
     const eased = raw * raw * (3 - 2 * raw);
     if (
@@ -122,7 +123,9 @@ export default function Navbar() {
       (eased === 1 && lastProgress !== 1)
     ) {
       lastProgress = eased;
-      navPillEl?.style.setProperty("--nav-progress", eased.toFixed(3));
+      const progressValue = eased.toFixed(3);
+      navPillEl?.style.setProperty("--nav-progress", progressValue);
+      navBorderLayerEl?.style.setProperty("--nav-progress", progressValue);
     }
     const cutoff = isHome
       ? Math.max(0, Math.min(1, window.scrollY / 60))
@@ -214,13 +217,22 @@ export default function Navbar() {
         aria-hidden="true"
         class="nav-top-cutoff pointer-events-none fixed inset-x-0 top-0 z-90"
       />
+      <div
+        ref={navBorderLayerEl}
+        aria-hidden="true"
+        class="nav-pill-border-layer pointer-events-none fixed inset-x-0 top-0 z-110 mx-auto w-full max-w-[100rem] px-6 pt-3"
+      >
+        <div class="relative h-[3.25rem] w-full">
+          <div class="nav-pill-border absolute -inset-px" />
+        </div>
+      </div>
       <nav
         aria-label="Main navigation"
         class="pointer-events-none fixed inset-x-0 top-0 z-100 mx-auto w-full max-w-[100rem] px-6 pt-3 text-black dark:text-white"
       >
         <div
           ref={navPillEl}
-          class="nav-pill pointer-events-auto relative flex w-full items-center justify-between py-1"
+          class="nav-pill pointer-events-auto relative flex min-h-[3.25rem] w-full items-center justify-between py-1"
         >
           <div
             aria-hidden="true"

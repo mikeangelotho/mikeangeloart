@@ -1,38 +1,38 @@
 # Mike Angelo
 
-> Creative Technologist and Art Director in New Jersey and New York, uniting brand identity, multi-channel campaigns, motion, and custom web design and development.
+> Creative Technologist and Art Director in New Jersey and New York, building brand creative, engaging web experiences, video and motion, and memorable social content.
 
 ## Pages
 
 - [Home](https://mikeangelo.art/): Creative Technologist & Art Director portfolio and selected visual work.
-- [Portfolio](https://mikeangelo.art/projects): Client case studies in brand identity, campaigns, motion, and web design.
-- [About](https://mikeangelo.art/about): Mike Angelo (Michael DiTomasso) is a Creative Technologist and Art Director in New Jersey and New York, bridging brand identity, campaigns, motion, and custom web development.
+- [Portfolio](https://mikeangelo.art/projects): Client case studies in brand creative, campaigns, motion, and web design.
+- [About](https://mikeangelo.art/about): Mike Angelo (Michael DiTomasso) is a Creative Technologist and Art Director in New Jersey and New York, building brand creative, campaigns, video and motion, and custom web experiences.
 - [Builds & Tools](https://mikeangelo.art/personal): Cruio, Edgar Dashboard, Solobook, GenJam, NetWatch, and Indigo: visual workspaces, studio publishing platforms, book design tools, AI audio rigs, and local AI software by Mike Angelo.
 
 ## Client case studies
 
-- [Edgar: Independent Design & Dev Studio](https://mikeangelo.art/projects/edgar-studio): Designed the studio identity and engineered Edgar's flagship website—uniting custom typography, interactive WebGL motion, scrubbable client walkthroughs, and illustrated process diagrams.
-- [Loopwell: The Space for Well-being](https://mikeangelo.art/projects/loopwell-the-space-for-well-being): Co-developed Loopwell's founding brand identity, built its custom-extended booking and membership website, and led live multi-camera A/V production, event films, and paid social campaigns.
+- [Loopwell: The Space for Well-being](https://mikeangelo.art/projects/loopwell-the-space-for-well-being): Shaped Loopwell's founding brand creative, built its booking calendar and dynamic events site, and led multi-camera A/V, brand films, and event recaps.
+- [Mercedes-Benz & Genesis Marketing](https://mikeangelo.art/projects/benzel-busch-mercedes-benz-marketing): Directed multi-year campaigns for Benzel-Busch's Mercedes-Benz and Genesis dealerships across print, OOH billboards, commercial editing, paid social motion, and landing pages.
+- [Chubb: Risk Engineering Center](https://mikeangelo.art/projects/chubb-risk-engineering-center): Edited the majority of the Chubb Risk Engineering Center brand film, built its kinetic typography and motion-tracked graphics, and designed supporting campaign flyers, data sheets, and emailers.
+- [Edgar: Independent Design & Dev Studio](https://mikeangelo.art/projects/edgar-studio): Designed and built Edgar's flagship web studio site with an interactive multi-scene hero, sticky-stacked client walkthroughs, a 12-tool integration showcase, and an interactive Edgar Dashboard preview.
 - [Drone Drop Pop-up](https://mikeangelo.art/projects/bahlsen-drone-drop-pop-up): Designed promotional materials and campaign landing pages, edited live event footage, and created motion and paid social ads for Bahlsen's drone-delivery pop-up.
-- [Mercedes-Benz & Genesis Marketing](https://mikeangelo.art/projects/benzel-busch-mercedes-benz-marketing): Led multi-channel art direction across print, digital display, commercial editing, motion graphics, paid social, and campaign landing pages for Mercedes-Benz and Genesis.
-- [Chubb: Risk Engineering Center](https://mikeangelo.art/projects/chubb-risk-engineering-center): Edited the majority of the Chubb Risk Engineering Center brand film, crafted its kinetic typography and motion-tracked graphics system, and designed supporting campaign flyers, data sheets, and emailers.
-- [Samantha, The Teaching BCBA](https://mikeangelo.art/projects/samantha-the-teaching-bcba): Created the tactile study-note brand identity and built a custom exam-prep platform featuring an interactive study check-in, searchable 64-item resource catalog, inline tutoring booking, and self-serve publishing.
+- [Samantha, The Teaching BCBA](https://mikeangelo.art/projects/samantha-the-teaching-bcba): Shaped the tactile study-note visual direction and built a custom exam-prep platform with an interactive study check-in, searchable 64-item resource catalog, inline tutoring booking, and self-serve publishing.
 - [Andrew Jay: Editorial Portfolio & Print Shop](https://mikeangelo.art/projects/andrewjay): Designed and engineered a custom editorial portfolio, film archive, and Stripe print shop with horizontal desktop pacing and on-demand 3D artwork previews.
-- [Louka: Something More](https://mikeangelo.art/projects/louka): Art-directed and built singer-songwriter Louka's official album-launch website—combining custom elemental navigation, inline Spotify previews, live event pages, meditative offerings, and accessible motion controls.
+- [Louka: Something More](https://mikeangelo.art/projects/louka): Art-directed and built singer-songwriter Louka's official album-launch website with custom elemental navigation, inline Spotify previews, live event pages, meditative offerings, and accessible motion controls.
 - [Hudson Valley Credit Union: Brand & Integrated Campaigns](https://mikeangelo.art/projects/hudson-valley-credit-union): Directed and designed multi-year integrated campaigns for Hudson Valley Credit Union across regional OOH billboards, live-member location shoots, programmatic digital display, B2B/consumer print, and social outreach.
-- [In Good Company: Strength & Wellness](https://mikeangelo.art/projects/in-good-company): Designed and built a warm editorial studio website for In Good Company, uniting inquiry-first 1-on-1 training positioning, founder storytelling, and modular commerce and scheduling readiness.
+- [In Good Company: Strength & Wellness](https://mikeangelo.art/projects/in-good-company): Designed and built a warm editorial website for In Good Company, pairing Megan's story and inquiry-first 1-on-1 training with modular shop and scheduling tools ready for future classes.
 - [Liberty Mutual & Ironshore: B2B Insurance Systems](https://mikeangelo.art/projects/liberty-mutual-ironshore): Designed B2B editorial spreads, specialty underwriting collateral, co-branded event invitations, and static and animated digital display suites for Liberty Mutual Global Risk Solutions and Ironshore (2019–2022).
 - [Your Home, Your Gym](https://mikeangelo.art/projects/gym-source-your-home-your-gym): Designed multi-channel campaign creative and collaborated on the website redesign for Gym Source's shift from individual equipment retail toward custom home and commercial gyms.
-- [WoahKat: Tattoo Portfolio & Booking](https://mikeangelo.art/projects/woahkat): Designed and engineered a fast, photography-first tattoo portfolio, booking guide, and aftercare site for Kat Vargas as a custom upgrade from Wix.
+- [WoahKat: Tattoo Portfolio & Booking](https://mikeangelo.art/projects/woahkat): Designed and built a fast, photography-first tattoo portfolio, booking guide, and aftercare site for Kat Vargas, currently migrating over from Wix.
 - [Secret Stash](https://mikeangelo.art/projects/bahlsen-secret-stash): Edited Bahlsen commercial spots, produced stop-motion TikTok studio videos, and designed multi-format digital banners and paid/organic social creative across the U.S. campaign.
 - [Seasonal Road Trip Series](https://mikeangelo.art/projects/benzel-busch-seasonal-road-trip-series): Designed downloadable editorial road-trip guides, digital banners, and social layouts pairing Northeast travel destinations with Mercedes-Benz models and features.
-- [Fuel Your Fitness Fire](https://mikeangelo.art/projects/blauner-fitness-fuel-your-fitness-fire): Partnered directly with the founder to refresh Blauner Fitness's visual identity, service website pages, digital flyers, paid social campaign, and direct mailers.
+- [Fuel Your Fitness Fire](https://mikeangelo.art/projects/blauner-fitness-fuel-your-fitness-fire): Partnered directly with the founder to refresh Blauner Fitness's brand creative, service website pages, digital flyers, paid social campaign, and direct mailers.
 
 ## Personal projects
 
-- [Cruio](https://mikeangelo.art/personal#cruio): A spatial canvas where creative teams and AI coding agents work from the same visual brief—combining specs, diagrams, sketches, and pinned design reviews across sessions.
-- [Edgar Dashboard](https://mikeangelo.art/personal#edgar-dashboard): The custom operations hub and client portal behind Edgar—bringing project deliverables, time tracking, invoicing, site analytics, and self-serve website publishing into one calm workspace.
-- [Solobook](https://mikeangelo.art/personal#solobook): A writing and typesetting studio that turns plain Markdown manuscripts into designed web editions, print-ready PDFs, and EPUB books—with live preview and AI editing support.
-- [GenJam](https://mikeangelo.art/personal#genjam): A desktop guitar jam rack styled like 19-inch studio hardware—generating a live AI backing band as you play alongside a phosphor oscilloscope, ASCII visualizer, and glitch-art deck.
-- [NetWatch](https://mikeangelo.art/personal#netwatch): A live desktop network monitor with an AI investigation assistant—mapping active connections by app, flagging unusual traffic, and explaining what's happening in plain language.
+- [Cruio](https://mikeangelo.art/personal#cruio): A spatial canvas where creative teams and AI coding agents work from the same visual brief, combining specs, diagrams, sketches, and pinned design reviews across sessions.
+- [Edgar Dashboard](https://mikeangelo.art/personal#edgar-dashboard): The custom operations hub and client portal behind Edgar, bringing project deliverables, time tracking, invoicing, site analytics, and self-serve website publishing into one calm workspace.
+- [Solobook](https://mikeangelo.art/personal#solobook): A writing and typesetting studio that turns plain Markdown manuscripts into designed web editions, print-ready PDFs, and EPUB books, with live preview and AI editing support.
+- [GenJam](https://mikeangelo.art/personal#genjam): A desktop guitar jam rack styled like 19-inch studio hardware, generating a live AI backing band as you play alongside a phosphor oscilloscope, ASCII visualizer, and glitch-art deck.
+- [NetWatch](https://mikeangelo.art/personal#netwatch): A live desktop network monitor with an AI investigation assistant that maps active connections by app, flags unusual traffic, and explains what's happening in plain language.
 - [Indigo](https://mikeangelo.art/personal#indigo): A local AI chat and workspace prototype built to pool GPUs across computers on a home network, running larger open-weight models privately without cloud fees.

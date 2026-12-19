@@ -3,200 +3,6 @@
   "schemaVersion": 3,
   "caseStudies": [
     {
-      "id": "edgar-studio",
-      "slug": "edgar-studio",
-      "title": "Edgar: Independent Design & Dev Studio",
-      "tags": [
-        "Brand Design",
-        "Web Design",
-        "Web Development",
-        "Creative Technology",
-        "Motion Design"
-      ],
-      "publishedAt": "2026-05-01",
-      "updatedAt": "2026-12-17",
-      "visibility": "public",
-      "client": {
-        "name": "Edgar",
-        "logo": {
-          "id": "edgar-studio-client-logo",
-          "type": "image",
-          "src": "/case-studies/edgar/logo.svg",
-          "alt": "Edgar sculptural Bitter E monogram",
-          "width": 64,
-          "height": 80
-        }
-      },
-      "cover": {
-        "id": "edgar-studio-cover",
-        "type": "image",
-        "src": "/case-studies/edgar/cover.webp",
-        "alt": "Edgar studio homepage featuring a real-time WebGL spring-physics contour field with floating platform integration nodes",
-        "width": 1600,
-        "height": 1000
-      },
-      "objective": "My independent design and development practice needed a flagship website that demonstrates craft directly in the browser—pairing custom typography, responsive interactive motion, clear service framing, and tactile walkthroughs of real client builds.",
-      "intro": [
-        "I designed and built Edgar to show clients what a bespoke website actually feels like rather than describing it with buzzwords. The hero features a responsive contour field that ripples gently around cursor movement and scroll, framing an oversized Bitter monogram.",
-        "Further down the page, editorial client spreads pair drag-to-scrub website recordings with clear briefs, sculptural service cards, an integration diagram mapping shops and bookings, custom process illustrations, and an inline project inquiry flow."
-      ],
-      "contribution": {
-        "role": "Principal Creative Technologist & Web Developer",
-        "summary": "Designed the studio identity and engineered Edgar's flagship website—uniting custom typography, interactive WebGL motion, scrubbable client walkthroughs, and illustrated process diagrams.",
-        "responsibilities": [
-          "Studio brand identity, typography system (Bitter, Space Grotesk, Geist), and art direction",
-          "Smooth 60fps interactive contour-field hero with automatic fallback and reduced-motion support",
-          "Drag-to-scrub client walkthrough player and coordinated scroll pacing",
-          "Custom SVG service diagrams and integration loom illustrating live client tools",
-          "Fast edge deployment and automated end-to-end quality checks"
-        ],
-        "collaborators": [
-          "Solo design and engineering build"
-        ],
-        "deliverables": [
-          "Interactive contour-field hero and custom studio identity",
-          "Scrubbable client showcase with sticky index rail",
-          "Monolithic service cards and commerce/booking integration diagram",
-          "Illustrated 4-step process story (Discover, Design, Build, Launch)",
-          "Sculptural wireframe footer and inline inquiry workflow"
-        ],
-        "tools": [
-          "SolidJS / SolidStart",
-          "TypeScript",
-          "WebGL / Three.js",
-          "GSAP",
-          "D3.js",
-          "Tailwind CSS",
-          "Cloudflare Workers",
-          "Playwright"
-        ]
-      },
-      "results": [
-        {
-          "value": "Interactive craft upfront",
-          "label": "60fps responsive contour hero with graceful fallback"
-        },
-        {
-          "value": "Tactile client walkthroughs",
-          "label": "Drag-to-scrub site previews instead of static mockups"
-        },
-        {
-          "value": "End-to-end studio flagship",
-          "label": "Brand system, interactive engineering, and edge delivery"
-        }
-      ],
-      "architecture": {
-        "title": "Interactive Motion & Edge Delivery Flow",
-        "steps": [
-          {
-            "label": "Background Physics",
-            "detail": "Runs hero contour motion off the main thread for smooth 60fps response"
-          },
-          {
-            "label": "Scroll Choreography",
-            "detail": "Links scroll progress to work index highlights and gentle hero transitions"
-          },
-          {
-            "label": "Data-Driven Diagrams",
-            "detail": "Renders crisp SVG process and integration graphics with reduced-motion states"
-          },
-          {
-            "label": "Cloudflare Delivery",
-            "detail": "Serves prerendered pages at the edge for instant first loads"
-          }
-        ],
-        "decisions": [
-          "Moved hero physics off the main thread with a Canvas2D fallback so motion stays responsive across laptops and phones.",
-          "Used drag-to-scrub client walkthroughs so visitors can inspect real websites at their own pace without fighting autoplaying video."
-        ]
-      },
-      "videos": [],
-      "featuredMediaIds": [
-        "edgar-work-showcase",
-        "edgar-services-monoliths",
-        "edgar-d3-process"
-      ],
-      "sections": [
-        {
-          "id": "edgar-work-presentation",
-          "title": "Editorial showcase & scrubbable walkthroughs",
-          "paragraphs": [
-            "Each client build pairs a drag-to-scrub website recording with an always-visible brief and numbered index rail—letting prospective clients inspect real interaction flows directly on the page without modal clutter."
-          ],
-          "media": [
-            {
-              "id": "edgar-work-showcase",
-              "type": "image",
-              "src": "/case-studies/edgar/work.webp",
-              "alt": "Edgar selected work spread showing AndrewJay scrubbable walkthrough player, brief, technology marks, and supporting gallery tray",
-              "width": 1600,
-              "height": 1000,
-              "caption": "Editorial client spread with drag-to-scrub walkthrough timeline, index rail, and supporting captures.",
-              "showOnHomepage": true
-            }
-          ]
-        },
-        {
-          "id": "edgar-services-and-loom",
-          "title": "Service monoliths & integration diagram",
-          "paragraphs": [
-            "Core offerings—Web design, Development, and Shops & bookings—are anchored by bold typographic cards leading into a visual integration loom showing how custom websites connect cleanly to Stripe, Shopify, Cal.com, and Beacons."
-          ],
-          "media": [
-            {
-              "id": "edgar-services-monoliths",
-              "type": "image",
-              "src": "/case-studies/edgar/services.webp",
-              "alt": "Edgar services section displaying monolithic Web design, Development, and Shops & bookings cards",
-              "width": 1600,
-              "height": 1000,
-              "caption": "Bold typographic service cards built around Bitter display forms and crisp structural grids.",
-              "showOnHomepage": true
-            },
-            {
-              "id": "edgar-integrations-loom",
-              "type": "image",
-              "src": "/case-studies/edgar/integrations.webp",
-              "alt": "Edgar optical fiber integration loom linking custom websites to Stripe, Shopify, Cal.com, and Beacons",
-              "width": 1600,
-              "height": 1000,
-              "caption": "Visual connection diagram mapping how client sites integrate with Stripe, Shopify, Cal.com, and Beacons.",
-              "showOnHomepage": false
-            }
-          ]
-        },
-        {
-          "id": "edgar-process-and-footer",
-          "title": "Illustrated process & sculptural footer",
-          "paragraphs": [
-            "Four custom SVG illustrations trace Discover, Design, Build, and Launch along a continuous path, closing on an isometric wireframe Bitter E sculpture and a direct inline project inquiry form."
-          ],
-          "media": [
-            {
-              "id": "edgar-d3-process",
-              "type": "image",
-              "src": "/case-studies/edgar/process.webp",
-              "alt": "Edgar D3 process diagrams for Discover, Design, Build, and Launch connected along a fiber wave",
-              "width": 1600,
-              "height": 1000,
-              "caption": "Four custom SVG process illustrations linked along a scroll-responsive path.",
-              "showOnHomepage": true
-            },
-            {
-              "id": "edgar-sculptural-footer",
-              "type": "image",
-              "src": "/case-studies/edgar/footer.webp",
-              "alt": "Edgar footer pairing an isometric wireframe Bitter E sculpture with an inline inquiry form and oversized Edgar wordmark",
-              "width": 1600,
-              "height": 1000,
-              "caption": "Sculptural wireframe E graphic paired with an inline project inquiry footer.",
-              "showOnHomepage": true
-            }
-          ]
-        }
-      ]
-    },
-    {
       "id": "loopwell-the-space-for-well-being",
       "slug": "loopwell-the-space-for-well-being",
       "title": "Loopwell: The Space for Well-being",
@@ -210,7 +16,7 @@
         "Event Content"
       ],
       "publishedAt": "2025-12-02",
-      "updatedAt": "2026-12-17",
+      "updatedAt": "2026-12-18",
       "visibility": "public",
       "videoPlacement": "end",
       "client": {
@@ -232,19 +38,19 @@
         "width": 1500,
         "height": 1000
       },
-      "objective": "Loopwell was turning an empty building in Montclair, New Jersey into a wellness and event space. The brand and website needed to introduce the space and support events, memberships, reservations, and payments.",
+      "objective": "Loopwell turned a historic Montclair building into a 15,000-sq-ft well-being and event space. Before launch, I helped shape the brand, built the booking calendar and dynamic events site, and ran live A/V and video production.",
       "intro": [
-        "Loopwell turned an empty building in Montclair, New Jersey into a community wellness and event destination. As Founding Art Director & Creative Technologist, I co-developed the brand identity, built the event, membership, and booking website with custom JavaScript modules, and designed the multi-camera A/V and content pipeline supporting 10+ weekly programs."
+        "Loopwell turned a historic Montclair building into a 15,000-sq-ft well-being and event space. Joining before launch, I helped shape the brand and interior graphics, built the Squarespace site with a booking calendar and dynamic events, and ran multi-camera A/V and video production."
       ],
       "contribution": {
         "role": "Founding Art Director & Creative Technologist",
-        "summary": "Co-developed Loopwell's founding brand identity, built its custom-extended booking and membership website, and led live multi-camera A/V production, event films, and paid social campaigns.",
+        "summary": "Shaped Loopwell's founding brand creative, built its booking calendar and dynamic events site, and led multi-camera A/V, brand films, and event recaps.",
         "responsibilities": [
-          "Brand identity and logo co-development",
-          "Squarespace event, membership, and booking website with custom JavaScript modules",
-          "Promotional visual design and landing page implementation",
+          "Founding visual direction, signage, and interior graphics",
+          "Squarespace website with booking calendar, dynamic monthly events, and custom JavaScript modules",
+          "Promotional visual design and campaign landing pages",
           "Multi-camera A/V and live-streaming workflows for 10+ weekly events",
-          "Video editing, motion design, and paid social ad creative"
+          "Brand film editing, motion design, event recaps, and paid social creative"
         ],
         "collaborators": [
           "Loopwell founders and creative team",
@@ -252,10 +58,9 @@
           "Wellness instructors and partner organizations"
         ],
         "deliverables": [
-          "Brand and promotional materials",
-          "Event, membership and booking website",
-          "Landing pages and bespoke interactive modules",
-          "Multi-camera live-stream workflows, event films, motion and social ads"
+          "Founding brand creative, interior graphics, and launch collateral",
+          "Squarespace site with booking calendar, dynamic events, and custom JS",
+          "Multi-camera live streams, brand film, partner recaps, and social ads"
         ],
         "tools": [
           "Squarespace",
@@ -271,11 +76,11 @@
       "results": [
         {
           "value": "10+ events per week",
-          "label": "Reported venue programming"
+          "label": "Classes, workshops, and retreats supported by the site and A/V setup"
         },
         {
-          "value": "Brand, website, and event content",
-          "label": "Connected launch materials"
+          "value": "40+ brand & corporate partners",
+          "label": "Showcases and events for Volvo, Montclair Film Festival, HerMD, YPO, and Water.org"
         }
       ],
       "hero": {
@@ -290,15 +95,15 @@
       "featuredMediaIds": [
         "loopwell-the-space-for-well-being-logo-animation",
         "loopwell-the-space-for-well-being-loopwell-6",
-        "loopwell-the-space-for-well-being-loopwell-wall",
-        "loopwell-the-space-for-well-being-corp-gif"
+        "loopwell-the-space-for-well-being-loopwell-2",
+        "loopwell-the-space-for-well-being-loopwell-1"
       ],
       "sections": [
         {
           "id": "breaking-ground-on-the-brand",
-          "title": "An identity for a new wellness space",
+          "title": "Shaping the brand before opening",
           "paragraphs": [
-            "While the physical venue was still under construction, I co-developed Loopwell's visual identity around organic, interlocking curves inspired by nature and human connection—extending the mark from motion bumpers and static concepts into interior signage, wall graphics, and launch collateral."
+            "Before the doors opened, we landed on the Stone Circle mark and carried that grounded look into animated 'eat well, move well, be well' bumpers, the welcome wall, greenery signage, and the Great Room LED screen."
           ],
           "media": [
             {
@@ -309,15 +114,15 @@
               "poster": "/case-studies/loopwell/logo-animation-poster.webp",
               "width": 1200,
               "height": 960,
-              "alt": "Animated Loopwell logo mark revealing organic interlocking curves in motion",
-              "caption": "Animated Loopwell brand-mark motion study crafted in After Effects for video bumpers and digital headers."
+              "alt": "Animated Loopwell Stone Circle logo pulsing over eat well, move well, and be well footage",
+              "caption": "Animated Stone Circle bumper pairing Loopwell's 'eat well, move well, be well' pillars for video intros and digital headers."
             },
             {
               "id": "loopwell-the-space-for-well-being-loopwell-logos",
               "type": "image",
               "showOnHomepage": false,
               "src": "https://cdn.mikeangelo.art/loopwell-the-space-for-well-being/keypoint-media/loopwell-logos.png",
-              "alt": "Various naturalistic and organic Loopwell logo concepts",
+              "alt": "Three Loopwell mark explorations comparing Natural, Ripple, and the selected Stone Circle concept",
               "width": 1440,
               "height": 810
             },
@@ -361,9 +166,9 @@
         },
         {
           "id": "building-a-powerful-site",
-          "title": "Building the event, membership, and booking website",
+          "title": "Booking calendar & dynamic events",
           "paragraphs": [
-            "To handle memberships, class bookings, private event inquiries, and payments from day one, I built the website on Squarespace and extended it with custom JavaScript modules—including an interactive wellness wheel and streamlined registration flows tied directly to campaign landing pages."
+            "I built the Squarespace site around a booking calendar and dynamic monthly event listings, adding clean registration flows, an interactive six-pillar well-being wheel in JavaScript, and pages for speakers, retreats, and corporate partnerships."
           ],
           "media": [
             {
@@ -396,14 +201,13 @@
               "alt": "Loopwell wellness wheel custom script"
             },
             {
-              "id": "loopwell-the-space-for-well-being-loopwell-9",
-              "type": "video",
-              "showOnHomepage": true,
-              "poster": "/mosaic-posters/loopwell-the-space-for-well-being-loopwell-9.webp",
-              "width": 1920,
-              "height": 1080,
-              "src": "https://cdn.mikeangelo.art/loopwell-the-space-for-well-being/keypoint-media/loopwell-9.mp4",
-              "alt": "Video demonstration of Loopwell website capabilities"
+              "id": "loopwell-the-space-for-well-being-booking-ui",
+              "type": "image",
+              "showOnHomepage": false,
+              "src": "/case-studies/loopwell/booking-ui.webp",
+              "alt": "Custom-styled Loopwell class booking interface showing Meditation & Soundbath scheduling over the Stone Circle watermark",
+              "width": 942,
+              "height": 706
             },
             {
               "id": "loopwell-the-space-for-well-being-loopwell-mobile-1",
@@ -419,9 +223,9 @@
         },
         {
           "id": "a-v-production-and-event-ecosystem",
-          "title": "Multi-camera A/V workflows and event content",
+          "title": "Live A/V, brand film & event recaps",
           "paragraphs": [
-            "Supporting a busy calendar of talks, classes, and brand partnerships required repeatable production. I set up multi-camera A/V and live-streaming workflows with the production team, then turned event recordings into recap films, motion graphics, and paid social creative for partners including Volvo, YPO, Water.org, and the Montclair Film Festival."
+            "With the production team, I set up multi-camera A/V and streaming in the Great Room, edited the launch brand film, and cut event recaps for partners like Volvo, Montclair Film Festival, HerMD, YPO, and Water.org."
           ],
           "media": [
             {
@@ -473,7 +277,7 @@
           "src": "https://video.gumlet.io/693618f203bcee22ddeecad9/69595ec2d73a53e69e7d3b8d/download.mp4",
           "alt": "Montclair Film Festival collaboration video at Loopwell venue",
           "title": "Loopwell: Montclair Film Festival",
-          "caption": "We hosted the annual Montclair Film Festival for cocktail hours, networking events, and screenings.",
+          "caption": "Loopwell hosted the annual Montclair Film Festival for cocktail hours, networking events, and screenings.",
           "client": "Loopwell"
         },
         {
@@ -492,7 +296,7 @@
           "src": "https://video.gumlet.io/693618f203bcee22ddeecad9/695963e5d73a53e69e7daa85/download.mp4",
           "alt": "HerMD women's health workshop event at Loopwell wellness center",
           "title": "Loopwell: HerMD",
-          "caption": "Women's health and wellness workshop production video",
+          "caption": "Women's health and wellness workshop production video.",
           "client": "Loopwell"
         },
         {
@@ -501,7 +305,7 @@
           "src": "https://video.gumlet.io/693618f203bcee22ddeecad9/69595ec3f3928b38fc4f78af/download.mp4",
           "alt": "Young Presidents Organization corporate wellness event video",
           "title": "Loopwell: YPO",
-          "caption": "Executive wellness retreat and networking event production",
+          "caption": "Executive wellness retreat and networking event production.",
           "client": "Loopwell"
         },
         {
@@ -510,7 +314,7 @@
           "src": "https://video.gumlet.io/693618f203bcee22ddeecad9/69596fc8f3928b38fc509c20/download.mp4",
           "alt": "Wim Hof method workshop and breathing exercises demonstration video",
           "title": "Loopwell: Wim Hof",
-          "caption": "Cold therapy and breathing workshop event recording",
+          "caption": "Cold therapy and breathing workshop event recording.",
           "client": "Loopwell"
         },
         {
@@ -519,7 +323,7 @@
           "src": "https://video.gumlet.io/693618f203bcee22ddeecad9/69595ec2f3928b38fc4f78a2/download.mp4",
           "alt": "Water.org charity wellness event and fundraising video",
           "title": "Loopwell: Water.org",
-          "caption": "Nonprofit partnership event for clean water initiative",
+          "caption": "Nonprofit partnership event for clean water initiative.",
           "client": "Loopwell"
         },
         {
@@ -528,7 +332,7 @@
           "src": "https://video.gumlet.io/693618f203bcee22ddeecad9/69595ec2d73a53e69e7d3b87/download.mp4",
           "alt": "Hope for the Flowers author event with Trina Paulus at Loopwell",
           "title": "Loopwell: Hope for the Flowers - Trina Paulus",
-          "caption": "Literary event and book signing with author Trina Paulus",
+          "caption": "Literary event and book signing with author Trina Paulus.",
           "client": "Loopwell"
         },
         {
@@ -539,275 +343,6 @@
           "title": "Loopwell Brand Video",
           "caption": "Brand video introducing Loopwell's well-being space and community, created for the brand's soft launch.",
           "client": "Loopwell"
-        }
-      ]
-    },
-    {
-      "id": "bahlsen-drone-drop-pop-up",
-      "slug": "bahlsen-drone-drop-pop-up",
-      "title": "Drone Drop Pop-up",
-      "tags": [
-        "Art Direction",
-        "Campaign Design",
-        "Motion Design",
-        "Video Editing",
-        "Web Design",
-        "Event Content"
-      ],
-      "publishedAt": "2025-12-02",
-      "updatedAt": "2026-12-17",
-      "visibility": "public",
-      "videoPlacement": "top",
-      "client": {
-        "name": "Bahlsen",
-        "logo": {
-          "id": "bahlsen-drone-drop-pop-up-client-logo",
-          "type": "image",
-          "src": "https://cdn.mikeangelo.art/bahlsen-drone-drop-pop-up/Bahlsen%2BBlu.webp",
-          "alt": "Bahlsen logo",
-          "width": 750,
-          "height": 215
-        }
-      },
-      "cover": {
-        "id": "bahlsen-drone-drop-pop-up-cover",
-        "type": "image",
-        "src": "https://cdn.mikeangelo.art/bahlsen-drone-drop-pop-up/cover.jpg",
-        "alt": "Drone delivering Bahlsen leibniz package to a surprised person on city street during marketing event",
-        "width": 1024,
-        "height": 768
-      },
-      "objective": "Bahlsen wanted to introduce its refreshed brand and biscuit range through a local activation, then carry that event into a wider digital campaign.",
-      "intro": [
-        "The campaign brought Bahlsen products to shoppers through drone deliveries in Montclair. I contributed to pre-production, edited the footage, designed promotional materials and paid social ads, and created motion assets. I also designed and implemented the landing pages. Teasers and follow-up content connected the live event to a coordinated digital campaign that continued after the drones landed."
-      ],
-      "contribution": {
-        "role": "Lead / Senior Art Director",
-        "summary": "Designed promotional materials and campaign landing pages, edited live event footage, and created motion and paid social ads for Bahlsen's drone-delivery pop-up.",
-        "responsibilities": [
-          "Promotional visual design",
-          "Video editing and motion design",
-          "Paid social ad creative",
-          "Landing page design and implementation",
-          "Collaborative event pre-production"
-        ],
-        "collaborators": [
-          "Agency creative team",
-          "Drone operators and camera crew",
-          "Bahlsen client team"
-        ],
-        "deliverables": [
-          "Event and behind-the-scenes video edits",
-          "Animated and interactive digital banners",
-          "Paid and organic social creative",
-          "Promotional print materials and landing pages"
-        ],
-        "tools": [
-          "HTML5 / CSS3",
-          "Google Web Designer",
-          "After Effects",
-          "Premiere Pro",
-          "Photoshop",
-          "Illustrator"
-        ]
-      },
-      "results": [
-        {
-          "value": "28% increase in sales"
-        },
-        {
-          "value": "223% increase in followers"
-        }
-      ],
-      "hero": {
-        "id": "bahlsen-drone-drop-pop-up-drone-drop-pop-up",
-        "type": "video",
-        "src": "https://video.gumlet.io/693618f203bcee22ddeecad9/69361d707d19d07028493efa/main.m3u8",
-        "alt": "Bahlsen drone drop marketing campaign video showing drone deliveries and surprised reactions",
-        "title": "Drone Drop Pop-up",
-        "caption": "Innovative drone delivery marketing campaign featuring surprise cookie drops to pedestrians in Montclair",
-        "client": "Bahlsen"
-      },
-      "featuredMediaIds": [
-        "bahlsen-drone-drop-pop-up-ba-retargeting",
-        "bahlsen-drone-drop-pop-up-ma-bahlsen-dronehtmlmockup-shop",
-        "bahlsen-drone-drop-pop-up-ba-landing",
-        "bahlsen-drone-drop-pop-up-ma-bahlsen-drones-social-mock"
-      ],
-      "sections": [
-        {
-          "id": "an-event-to-remember",
-          "title": "Planning and editing the live event",
-          "paragraphs": [
-            "I contributed to the event's pre-production alongside the creative and production teams, including rough storyboards, shot planning and coordination with the camera crew and drone operators. The live activation gave us real reactions and footage to build the campaign around; I edited those moments into promotional content."
-          ],
-          "media": [
-            {
-              "id": "bahlsen-drone-drop-pop-up-drone-5",
-              "type": "image",
-              "showOnHomepage": false,
-              "src": "https://cdn.mikeangelo.art/bahlsen-drone-drop-pop-up/keypoint-media/drone-5.jpg",
-              "alt": "Event coordinators working on attaching boxes of Bahlsen leibniz to a drone",
-              "width": 2016,
-              "height": 1512
-            },
-            {
-              "id": "bahlsen-drone-drop-pop-up-drone-4",
-              "type": "image",
-              "showOnHomepage": false,
-              "src": "https://cdn.mikeangelo.art/bahlsen-drone-drop-pop-up/keypoint-media/drone-4.jpg",
-              "alt": "Camera crew filming drone event",
-              "width": 2016,
-              "height": 1512
-            },
-            {
-              "id": "bahlsen-drone-drop-pop-up-drone-1",
-              "type": "image",
-              "showOnHomepage": false,
-              "src": "https://cdn.mikeangelo.art/bahlsen-drone-drop-pop-up/keypoint-media/drone-1.png",
-              "alt": "Drone hovering over a Montclair, NJ street preparing to drop a box of Bahlsen leibniz",
-              "width": 1676,
-              "height": 939
-            },
-            {
-              "id": "bahlsen-drone-drop-pop-up-drone-2",
-              "type": "image",
-              "showOnHomepage": false,
-              "src": "https://cdn.mikeangelo.art/bahlsen-drone-drop-pop-up/keypoint-media/drone-2.png",
-              "alt": "Man grabbing a box of Bahlsen leibniz from a drone",
-              "width": 1668,
-              "height": 939
-            },
-            {
-              "id": "bahlsen-drone-drop-pop-up-drone-3",
-              "type": "image",
-              "showOnHomepage": false,
-              "src": "https://cdn.mikeangelo.art/bahlsen-drone-drop-pop-up/keypoint-media/drone-3.png",
-              "alt": "Man happily grabbing a box of Bahlsen leibniz from a drone",
-              "width": 1671,
-              "height": 933
-            }
-          ]
-        },
-        {
-          "id": "digital-and-promotional-design",
-          "title": "Digital and promotional design",
-          "paragraphs": [
-            "I designed promotional print materials, animated and interactive banners, paid social ads and landing pages. I created motion assets and implemented the landing pages, connecting the event's visual language across the materials used to reach and retarget shoppers."
-          ],
-          "media": [
-            {
-              "id": "bahlsen-drone-drop-pop-up-ma-bahlsen-dronehtmlmockup-shop",
-              "type": "video",
-              "showOnHomepage": true,
-              "poster": "/mosaic-posters/bahlsen-drone-drop-pop-up-ma-bahlsen-dronehtmlmockup-shop.webp",
-              "width": 1920,
-              "height": 1080,
-              "src": "https://cdn.mikeangelo.art/bahlsen-drone-drop-pop-up/keypoint-media/MA_Bahlsen_DroneHTMLMockup_Shop.mp4",
-              "alt": "Interactive HTML banner ad showing Bahlsen shop with drone delivery theme"
-            },
-            {
-              "id": "bahlsen-drone-drop-pop-up-ba-landing",
-              "type": "video",
-              "showOnHomepage": true,
-              "poster": "/mosaic-posters/bahlsen-drone-drop-pop-up-ba-landing.webp",
-              "width": 1280,
-              "height": 982,
-              "src": "https://cdn.mikeangelo.art/bahlsen-drone-drop-pop-up/keypoint-media/ba-landing.mp4",
-              "alt": "Landing page for a coupon to purchase Bahlsen leibniz"
-            },
-            {
-              "id": "bahlsen-drone-drop-pop-up-ma-bahlsen-dronehtmlmockup-intro",
-              "type": "video",
-              "showOnHomepage": true,
-              "poster": "/mosaic-posters/bahlsen-drone-drop-pop-up-ma-bahlsen-dronehtmlmockup-intro.webp",
-              "width": 1920,
-              "height": 1080,
-              "src": "https://cdn.mikeangelo.art/bahlsen-drone-drop-pop-up/keypoint-media/MA_Bahlsen_DroneHTMLMockup_Intro.mp4",
-              "alt": "Animated intro banner showcasing Bahlsen drone delivery marketing concept"
-            },
-            {
-              "id": "bahlsen-drone-drop-pop-up-ba-retargeting",
-              "type": "image",
-              "showOnHomepage": true,
-              "src": "https://cdn.mikeangelo.art/bahlsen-drone-drop-pop-up/keypoint-media/ba-retargeting.png",
-              "alt": "Retargeting ad for the Bahlsen drone campaign",
-              "width": 1080,
-              "height": 1080
-            },
-            {
-              "id": "bahlsen-drone-drop-pop-up-ba-coupon",
-              "type": "image",
-              "showOnHomepage": true,
-              "src": "https://cdn.mikeangelo.art/bahlsen-drone-drop-pop-up/keypoint-media/ba-coupon.png",
-              "alt": "Promotional print and digital coupon for Bahlsen Leibniz biscuits",
-              "width": 1350,
-              "height": 1777
-            }
-          ]
-        },
-        {
-          "id": "social-media-content",
-          "title": "Editing event footage for social",
-          "paragraphs": [
-            "I edited event footage, preparation footage and behind-the-scenes moments into a series of social videos, adding motion and designing paid social creative. These assets supported paid and organic distribution, giving the campaign material to keep the conversation going after the pop-up."
-          ],
-          "media": [
-            {
-              "id": "bahlsen-drone-drop-pop-up-ma-bahlsen-drones-social-mock",
-              "type": "video",
-              "showOnHomepage": false,
-              "src": "https://cdn.mikeangelo.art/bahlsen-drone-drop-pop-up/keypoint-media/MA_Bahlsen_Drones-Social-Mock.mp4",
-              "alt": "Social media video content showing Bahlsen drone campaign behind the scenes and reactions"
-            },
-            {
-              "id": "bahlsen-drone-drop-pop-up-drone-descending-1",
-              "type": "video",
-              "showOnHomepage": false,
-              "src": "https://cdn.mikeangelo.art/bahlsen-drone-drop-pop-up/keypoint-media/drone%20descending_1.mp4",
-              "alt": "Drones descending on the streets of Montclair, NJ"
-            },
-            {
-              "id": "bahlsen-drone-drop-pop-up-ba-choco",
-              "type": "video",
-              "showOnHomepage": true,
-              "poster": "/mosaic-posters/bahlsen-drone-drop-pop-up-ba-choco.webp",
-              "width": 1080,
-              "height": 1080,
-              "src": "https://cdn.mikeangelo.art/bahlsen-drone-drop-pop-up/keypoint-media/ba-choco.mp4",
-              "alt": "Bahlsen new branding teaser"
-            },
-            {
-              "id": "bahlsen-drone-drop-pop-up-ba-boxes",
-              "type": "image",
-              "showOnHomepage": false,
-              "src": "https://cdn.mikeangelo.art/bahlsen-drone-drop-pop-up/keypoint-media/ba-boxes.png",
-              "alt": "Van full of Bahlsen leibniz boxes",
-              "width": 1080,
-              "height": 1080
-            },
-            {
-              "id": "bahlsen-drone-drop-pop-up-ba-transition",
-              "type": "video",
-              "showOnHomepage": true,
-              "poster": "/mosaic-posters/bahlsen-drone-drop-pop-up-ba-transition.webp",
-              "width": 720,
-              "height": 1280,
-              "src": "https://cdn.mikeangelo.art/bahlsen-drone-drop-pop-up/keypoint-media/ba-transition.mp4",
-              "alt": "Bahlsen branding transition teaser"
-            }
-          ]
-        }
-      ],
-      "videos": [
-        {
-          "id": "bahlsen-drone-drop-pop-up-drone-drop-pop-up",
-          "type": "video",
-          "src": "https://video.gumlet.io/693618f203bcee22ddeecad9/69361d707d19d07028493efa/main.m3u8",
-          "alt": "Bahlsen drone drop marketing campaign video showing drone deliveries and surprised reactions",
-          "title": "Drone Drop Pop-up",
-          "caption": "Innovative drone delivery marketing campaign featuring surprise cookie drops to pedestrians in Montclair",
-          "client": "Bahlsen"
         }
       ]
     },
@@ -823,7 +358,7 @@
         "Video Editing"
       ],
       "publishedAt": "2025-12-02",
-      "updatedAt": "2026-12-17",
+      "updatedAt": "2026-12-19",
       "visibility": "public",
       "videoPlacement": "end",
       "client": {
@@ -840,24 +375,24 @@
       "cover": {
         "id": "benzel-busch-mercedes-benz-marketing-cover",
         "type": "image",
-        "src": "https://cdn.mikeangelo.art/benzel-busch-mercedes-benz-marketing/cover.jpg",
-        "alt": "Mercedes-Benz AMG driving on a scenic tropical road",
-        "width": 800,
-        "height": 800
+        "src": "/case-studies/benzel-busch/ev-studio-shoot.webp",
+        "alt": "Three Mercedes-Benz EQS electric sedans staged inside a bright studio loft in front of a glowing cyan Mercedes-Benz LED screen during a Benzel-Busch commercial shoot",
+        "width": 1440,
+        "height": 900
       },
-      "objective": "Benzel-Busch needed ongoing advertising for its Mercedes-Benz and Genesis dealerships. The work had to stay consistent across print, digital, social, commercials, and landing pages while giving the dealership a presence beyond standard manufacturer assets.",
+      "objective": "Benzel-Busch wanted dealership advertising that didn't look or sound like typical car ads. Over several years across their Mercedes-Benz and Genesis stores, I directed print, OOH billboards, comedic spots, paid social, and campaign landing pages.",
       "intro": [
-        "Over several years as Lead Art Director on Benzel-Busch's Mercedes-Benz and Genesis accounts, I shaped campaigns across print, digital display, paid social, commercial editing, motion graphics, and landing pages—giving the dealership group a recognizable local voice beyond standard manufacturer creative."
+        "Over several years on Benzel-Busch's Mercedes-Benz and Genesis accounts, I directed campaigns across print, OOH billboards, paid social, comedic TV spots, and campaign landing pages, building a recognizable local voice beyond standard manufacturer creative."
       ],
       "contribution": {
         "role": "Lead / Senior Art Director",
-        "summary": "Led multi-channel art direction across print, digital display, commercial editing, motion graphics, paid social, and campaign landing pages for Mercedes-Benz and Genesis.",
+        "summary": "Directed multi-year campaigns for Benzel-Busch's Mercedes-Benz and Genesis dealerships across print, OOH billboards, commercial editing, paid social motion, and landing pages.",
         "responsibilities": [
-          "Campaign and promotional visual design",
-          "Video editing and motion design",
-          "Paid social ad creative",
-          "Landing page design and implementation",
-          "Campaign design and execution"
+          "Print, OOH/DOOH billboard, and email campaign art direction",
+          "Commercial video editing and kinetic paid social motion",
+          "Paid and organic social ad creative",
+          "Dealership website design contributions and campaign landing pages",
+          "Multi-channel campaign rollouts for Mercedes-Benz and Genesis"
         ],
         "collaborators": [
           "Agency creative team",
@@ -866,10 +401,9 @@
           "Benzel-Busch client team"
         ],
         "deliverables": [
-          "Campaign print and digital creative",
-          "Commercial video edits and motion",
-          "Paid and organic social creative",
-          "Landing pages and website design contributions"
+          "Print spreads, OOH/DOOH billboards, emailers, and HTML5 banners",
+          "Comedic TV spots, paid social motion, and event recap films",
+          "Dealership website design and campaign landing pages"
         ],
         "tools": [
           "WordPress",
@@ -877,73 +411,111 @@
           "After Effects",
           "Premiere Pro",
           "Photoshop",
-          "Illustrator"
+          "Illustrator",
+          "InDesign"
         ]
       },
       "results": [
         {
-          "value": "178% increase in engagement"
+          "value": "178% increase in engagement",
+          "label": "Social and digital campaign lift across Benzel-Busch channels"
         },
         {
-          "value": "59% video completion rate"
+          "value": "59% video completion rate",
+          "label": "Across humor-led CTV and paid social spots"
+        },
+        {
+          "value": "2022 Communicator Award",
+          "label": "Award of Excellence in Automotive Commercials for Super Sanitize"
         }
       ],
       "hero": {
         "id": "benzel-busch-mercedes-benz-marketing-parts",
         "type": "video",
         "src": "https://video.gumlet.io/693618f203bcee22ddeecad9/693cb2927ada4a2333072e24/main.m3u8",
-        "alt": "Mercedes-Benz parts and service commercial highlighting genuine components and expert technicians",
+        "alt": "Benzel-Busch comedic 'Parts' commercial filmed in the dealership parts office",
         "title": "Parts",
-        "caption": "Automotive service promotional video showcasing authentic Mercedes-Benz parts and professional maintenance",
+        "caption": "Comedic commercial spot 'Parts' filmed in the Benzel-Busch dealership parts office.",
         "client": "Benzel-Busch"
       },
       "featuredMediaIds": [
+        "benzel-busch-mercedes-benz-marketing-g70-banner",
+        "benzel-busch-mercedes-benz-marketing-ev-studio-shoot",
         "benzel-busch-mercedes-benz-marketing-garage-doors",
-        "benzel-busch-mercedes-benz-marketing-bb-goe-brand",
-        "benzel-busch-mercedes-benz-marketing-bb-email",
-        "benzel-busch-mercedes-benz-marketing-bb-sani-still"
+        "benzel-busch-mercedes-benz-marketing-bb-banners"
       ],
       "sections": [
         {
           "id": "distinct-ad-campaigns",
-          "title": "Campaign design across print and digital",
+          "title": "Print, OOH billboards & digital",
           "paragraphs": [
-            "The campaigns drew on Benzel-Busch's service incentives and distinct tone. I carried those ideas into print, digital banners, paid social ads and landing pages, designing the promotional materials and motion assets. This connected the dealership's customer experience to a recognizable visual presence across channels."
+            "We traded typical dealership promos for sharp headlines and clean luxury layouts across magazine spreads, highway OOH and DOOH boards, email campaigns, and animated HTML5 banners for both Mercedes-Benz and Genesis."
           ],
           "media": [
             {
-              "id": "benzel-busch-mercedes-benz-marketing-garage-doors",
-              "type": "image",
+              "id": "benzel-busch-mercedes-benz-marketing-g70-banner",
+              "type": "video",
               "showOnHomepage": true,
-              "src": "https://cdn.mikeangelo.art/benzel-busch-mercedes-benz-marketing/keypoint-media/garage-doors.jpg",
-              "alt": "Mercedes-Benz print ad that shows a chrome Mercedes-Benz prototype and reads 'Why Garage Doors Have Windows.'",
-              "width": 1080,
-              "height": 855
+              "src": "/case-studies/benzel-busch/g70-banner.mp4",
+              "poster": "/case-studies/benzel-busch/g70-banner-poster.webp",
+              "alt": "Animated 2026 Genesis G70 2.5T Prestige vertical rich-media banner with hyper-speed golden light trails for Genesis of Englewood",
+              "caption": "Animated 2026 Genesis G70 vertical rich-media banner for Genesis of Englewood.",
+              "width": 540,
+              "height": 1080
             },
             {
               "id": "benzel-busch-mercedes-benz-marketing-bb-mother-nature",
               "type": "image",
               "showOnHomepage": true,
               "src": "https://cdn.mikeangelo.art/benzel-busch-mercedes-benz-marketing/keypoint-media/bb-mother-nature.png",
-              "alt": "Mercedes-Benz G-Wagon facing forward in a mountain landscape and reads 'One Serious Mother for Mother Nature.'",
+              "alt": "Mercedes-Benz G 580e print magazine spread reading 'One Serious Mother for Mother Nature.'",
               "width": 1512,
               "height": 1120
+            },
+            {
+              "id": "benzel-busch-mercedes-benz-marketing-garage-doors",
+              "type": "image",
+              "showOnHomepage": true,
+              "src": "https://cdn.mikeangelo.art/benzel-busch-mercedes-benz-marketing/keypoint-media/garage-doors.jpg",
+              "alt": "Mercedes-Benz print ad showing a silver concept coupe reading 'Why Garage Doors Have Windows.'",
+              "width": 1080,
+              "height": 855
+            },
+            {
+              "id": "benzel-busch-mercedes-benz-marketing-spf-not-included",
+              "type": "image",
+              "showOnHomepage": true,
+              "src": "/case-studies/benzel-busch/spf-not-included.webp",
+              "alt": "Benzel-Busch 2025 CLE 300 Cabriolet DOOH billboard reading 'SPF Not Included'",
+              "caption": "2025 summer DOOH billboard for the Mercedes-Benz CLE 300 4MATIC Cabriolet.",
+              "width": 1920,
+              "height": 559
             },
             {
               "id": "benzel-busch-mercedes-benz-marketing-bb-goe-brand",
               "type": "image",
               "showOnHomepage": true,
               "src": "https://cdn.mikeangelo.art/benzel-busch-mercedes-benz-marketing/keypoint-media/bb-goe-brand.png",
-              "alt": "Genesis billboard ad that shows the grill of a Genesis vehicle and reads 'Genesis is the Start of Something New.'",
+              "alt": "Genesis of Englewood billboard reading 'Genesis is the Start of Something New.'",
               "width": 1440,
               "height": 792
+            },
+            {
+              "id": "benzel-busch-mercedes-benz-marketing-genesis-summer-romance",
+              "type": "image",
+              "showOnHomepage": true,
+              "src": "/case-studies/benzel-busch/genesis-summer-romance.webp",
+              "alt": "Genesis of Englewood Rt. 35 OOH billboard for the 2025 G70 reading 'Create Your Own Summer Romance'",
+              "caption": "2025 Route 35 OOH billboard launching the Genesis G70 AWD Sedan for Genesis of Englewood.",
+              "width": 1920,
+              "height": 560
             },
             {
               "id": "benzel-busch-mercedes-benz-marketing-bb-email",
               "type": "image",
               "showOnHomepage": true,
               "src": "https://cdn.mikeangelo.art/benzel-busch-mercedes-benz-marketing/keypoint-media/bb-email.png",
-              "alt": "Benzel-Busch newsletter displayed on mobile",
+              "alt": "Benzel-Busch holiday email campaign displayed on mobile reading 'All The Jingle Bells And Whistles'",
               "width": 908,
               "height": 840
             },
@@ -952,7 +524,7 @@
               "type": "image",
               "showOnHomepage": true,
               "src": "https://cdn.mikeangelo.art/benzel-busch-mercedes-benz-marketing/keypoint-media/bb-banners.jpg",
-              "alt": "Mercedes-Benz digital advertising banners showcasing electric vehicle specials",
+              "alt": "Mercedes-Benz EQS digital display banner suite reading 'We put more IQ in the EQ.'",
               "width": 1920,
               "height": 1080
             }
@@ -962,58 +534,73 @@
           "id": "commercial-editing-and-motion",
           "title": "Commercial editing and motion",
           "paragraphs": [
-            "The agency and production team developed commercial spots for the campaigns. I edited the footage and created motion graphics, turning the productions into brand-specific advertising and social content that gave Benzel-Busch a presence beyond standard manufacturer assets."
+            "Working with the agency's production team, I edited comedic service spots, kinetic paid social videos, and event films like the annual AMG Road Rally and F1 Monaco Watch Party into memorable brand content."
           ],
           "media": [
+            {
+              "id": "benzel-busch-mercedes-benz-marketing-cla-social",
+              "type": "video",
+              "showOnHomepage": true,
+              "src": "/case-studies/benzel-busch/cla-social.mp4",
+              "poster": "/case-studies/benzel-busch/cla-social-poster.webp",
+              "width": 900,
+              "height": 900,
+              "alt": "Kinetic paid social spot for the Mercedes-Benz CLA 250 reading 'Elevate Every Drive'",
+              "caption": "Paid social motion spot pairing kinetic serif titles with CLA 250 driving footage."
+            },
+            {
+              "id": "benzel-busch-mercedes-benz-marketing-ev-studio-shoot",
+              "type": "image",
+              "showOnHomepage": true,
+              "src": "/case-studies/benzel-busch/ev-studio-shoot.webp",
+              "width": 1440,
+              "height": 900,
+              "alt": "Three Mercedes-Benz EQS electric sedans staged in front of a glowing cyan Mercedes-Benz LED screen during a Benzel-Busch commercial shoot",
+              "caption": "On-set EV campaign shoot staging three Mercedes-Benz EQS models against custom LED wall graphics."
+            },
+            {
+              "id": "benzel-busch-mercedes-benz-marketing-super-sanitize-loop",
+              "type": "video",
+              "showOnHomepage": false,
+              "src": "/case-studies/benzel-busch/super-sanitize-loop.mp4",
+              "poster": "/case-studies/benzel-busch/super-sanitize-poster.webp",
+              "alt": "Clip from the 2022 Communicator Award-winning 'Super Sanitize' spot reading 'We take care of your car. You do your life.'",
+              "caption": "2022 Communicator Award of Excellence winner: Super Sanitize.",
+              "width": 1280,
+              "height": 720
+            },
+            {
+              "id": "benzel-busch-mercedes-benz-marketing-spa-dog",
+              "type": "video",
+              "showOnHomepage": false,
+              "src": "/case-studies/benzel-busch/spa-dog.mp4",
+              "poster": "/case-studies/benzel-busch/spa-dog-poster.webp",
+              "width": 1280,
+              "height": 720,
+              "alt": "Comedic Valet Service spot featuring a dachshund reading 'We service your car. You do more important stuff at home.'",
+              "caption": "Humor-led Valet Service cutdown: 'We service your car. You do more important stuff at home.'"
+            },
             {
               "id": "benzel-busch-mercedes-benz-marketing-bb-rr-gif",
               "type": "video",
               "showOnHomepage": false,
               "src": "https://cdn.mikeangelo.art/benzel-busch-mercedes-benz-marketing/keypoint-media/bb-rr-gif.mp4",
-              "alt": "Annual Benzel-Busch Road Rally days-long event featuring test drives, high-performance models, and other attractions"
-            },
-            {
-              "id": "benzel-busch-mercedes-benz-marketing-bb-sani-still",
-              "type": "image",
-              "showOnHomepage": false,
-              "src": "https://cdn.mikeangelo.art/benzel-busch-mercedes-benz-marketing/keypoint-media/bb-sani-still.png",
-              "alt": "Still from the 'Valet' spot by Benzel-Busch showing an unusual man receiving the keys back to his car",
-              "width": 3320,
-              "height": 1861
-            },
-            {
-              "id": "benzel-busch-mercedes-benz-marketing-bb-nyc-gif",
-              "type": "video",
-              "showOnHomepage": true,
-              "poster": "/mosaic-posters/benzel-busch-mercedes-benz-marketing-bb-nyc-gif.webp",
-              "width": 1280,
-              "height": 720,
-              "src": "https://cdn.mikeangelo.art/benzel-busch-mercedes-benz-marketing/keypoint-media/bb-nyc-gif.mp4",
-              "alt": "Special NYC-area brand gif promoting concierge services for customers"
-            },
-            {
-              "id": "benzel-busch-mercedes-benz-marketing-bb-sprinter",
-              "type": "image",
-              "showOnHomepage": false,
-              "src": "https://cdn.mikeangelo.art/benzel-busch-mercedes-benz-marketing/keypoint-media/bb-sprinter.jpg",
-              "alt": "A Benzel-Busch customer sitting in the back of their custom Mercedes-Benz Sprinter featured for van life",
-              "width": 4480,
-              "height": 5246
+              "alt": "Annual Benzel-Busch AMG Road Rally highlights driving to Lime Rock Park"
             },
             {
               "id": "benzel-busch-mercedes-benz-marketing-bb-f1-gif",
               "type": "video",
               "showOnHomepage": false,
               "src": "https://cdn.mikeangelo.art/benzel-busch-mercedes-benz-marketing/keypoint-media/bb-f1-gif.mp4",
-              "alt": "Formula 1 Monaco Grand Prix watch party event footage at Benzel-Busch Mercedes dealership"
+              "alt": "Formula 1 Monaco Grand Prix watch party featuring a Mercedes-AMG Petronas F1 car in the Benzel-Busch showroom"
             }
           ]
         },
         {
           "id": "website-management-and-maintenance",
-          "title": "Website design and campaign landing pages",
+          "title": "Website design & campaign landing pages",
           "paragraphs": [
-            "As online vehicle buying grew in 2020, the team worked with a development partner to rebuild Benzel-Busch's site on WordPress. I helped design the broader website and designed and implemented campaign landing pages, connecting the creative to useful vehicle and dealership information. The development partner handled the platform build in collaboration with our team."
+            "When car buying moved online in 2020, I helped design the WordPress site rebuild with a development partner and designed and built campaign landing pages tying seasonal promos directly to live inventory."
           ],
           "media": [
             {
@@ -1024,16 +611,7 @@
               "width": 1280,
               "height": 720,
               "src": "https://cdn.mikeangelo.art/benzel-busch-mercedes-benz-marketing/keypoint-media/bb-site-gif.mp4",
-              "alt": "Benzel-Busch responsive website demo showing inventory search and vehicle details"
-            },
-            {
-              "id": "benzel-busch-mercedes-benz-marketing-bb-sig-event",
-              "type": "image",
-              "showOnHomepage": true,
-              "src": "https://cdn.mikeangelo.art/benzel-busch-mercedes-benz-marketing/keypoint-media/bb-sig-event.png",
-              "alt": "Hero image for the Genesis Signature Event",
-              "width": 600,
-              "height": 400
+              "alt": "Benzel-Busch homepage walkthrough featuring dealership locations, service, and campaign heroes"
             },
             {
               "id": "benzel-busch-mercedes-benz-marketing-bb-site-2",
@@ -1043,37 +621,47 @@
               "width": 1280,
               "height": 720,
               "src": "https://cdn.mikeangelo.art/benzel-busch-mercedes-benz-marketing/keypoint-media/bb-site-2.mp4",
-              "alt": "Mobile website demonstration featuring financing calculator and appointment scheduling"
-            },
-            {
-              "id": "benzel-busch-mercedes-benz-marketing-bb-ev",
-              "type": "image",
-              "showOnHomepage": true,
-              "src": "https://cdn.mikeangelo.art/benzel-busch-mercedes-benz-marketing/keypoint-media/bb-ev.png",
-              "alt": "Promo image for Mercedes-Benz' EV lineup",
-              "width": 600,
-              "height": 400
+              "alt": "Benzel-Busch vehicle inventory search with 360-degree spin previews and payment filters"
             },
             {
               "id": "benzel-busch-mercedes-benz-marketing-bb-blog",
               "type": "image",
               "showOnHomepage": true,
               "src": "https://cdn.mikeangelo.art/benzel-busch-mercedes-benz-marketing/keypoint-media/bb-blog.png",
-              "alt": "Mobile view of a Benzel-Busch blog post highlighting a marketing incentive",
+              "alt": "Mobile view of a Benzel-Busch EV rebate article and campaign landing graphic",
               "width": 1080,
               "height": 1080
+            },
+            {
+              "id": "benzel-busch-mercedes-benz-marketing-bb-ev",
+              "type": "image",
+              "showOnHomepage": true,
+              "src": "https://cdn.mikeangelo.art/benzel-busch-mercedes-benz-marketing/keypoint-media/bb-ev.png",
+              "alt": "Campaign promo hero for Mercedes-Benz EV lineup reading 'The countdown to electric is on.'",
+              "width": 600,
+              "height": 400
             }
           ]
         }
       ],
       "videos": [
         {
+          "id": "benzel-busch-mercedes-benz-marketing-super-sanitize",
+          "type": "video",
+          "src": "/case-studies/benzel-busch/super-sanitize.mp4",
+          "poster": "/case-studies/benzel-busch/super-sanitize-poster.webp",
+          "alt": "Benzel-Busch 'Super Sanitize' comedic Valet & Remote Service commercial",
+          "title": "Super Sanitize (Communicator Award)",
+          "caption": "2022 Communicator Award of Excellence winner for Benzel-Busch Valet & Remote Service.",
+          "client": "Benzel-Busch"
+        },
+        {
           "id": "benzel-busch-mercedes-benz-marketing-f1-monaco-watch-party",
           "type": "video",
           "src": "https://video.gumlet.io/693618f203bcee22ddeecad9/69598c25d73a53e69e7ff654/main.m3u8",
-          "alt": "Formula 1 Monaco Grand Prix watch party event at Benzel-Busch Mercedes dealership",
+          "alt": "Formula 1 Monaco Grand Prix watch party event at Benzel-Busch Mercedes-Benz dealership",
           "title": "F1 Monaco Watch Party",
-          "caption": "Formula 1 Monaco Grand Prix watch party event at Benzel-Busch Mercedes dealership",
+          "caption": "Formula 1 Monaco Grand Prix watch party event at Benzel-Busch Mercedes-Benz dealership.",
           "client": "Benzel-Busch"
         },
         {
@@ -1089,9 +677,10 @@
           "id": "benzel-busch-mercedes-benz-marketing-road-rally",
           "type": "video",
           "src": "https://video.gumlet.io/693618f203bcee22ddeecad9/69793d1ec2fb61ce193992f2/main.m3u8",
-          "alt": "Annual Benzel-Busch Road Rally days-long event featuring test drives, high-performance models, and other attractions",
+          "poster": "/case-studies/benzel-busch/road-rally-poster.webp",
+          "alt": "Annual Benzel-Busch AMG Road Rally featuring performance drives, track time, and customer events",
           "title": "Road Rally",
-          "caption": "Annual Benzel-Busch Road Rally days-long event featuring test drives, high-performance models, and other attractions",
+          "caption": "Annual Benzel-Busch AMG Road Rally featuring performance drives, track time, and customer events.",
           "client": "Benzel-Busch"
         },
         {
@@ -1157,14 +746,14 @@
         "width": 1600,
         "height": 900
       },
-      "objective": "Chubb needed an energetic brand film and supporting campaign collateral to introduce its 14,000-square-foot Risk Engineering Center—translating technical fire-protection, industrial hygiene, and IoT testing labs into clear, engaging visual storytelling for enterprise clients and brokers.",
+      "objective": "Chubb needed an energetic brand film and campaign collateral to introduce its 14,000-square-foot Risk Engineering Center, turning technical fire-protection, industrial hygiene, and IoT testing labs into clear visual stories for enterprise clients and brokers.",
       "intro": [
         "I handled the majority of the edit and motion-graphics package for Chubb's Risk Engineering Center brand film, turning live-action laboratory footage and interviews into a fast-paced narrative backed by kinetic typography, 3D-tracked callouts, and color-coded discipline infographics.",
-        "Alongside the flagship video, I designed supporting flyers, data sheets, and emailers—including Chubb's Cyber InFocus ransomware briefing—keeping dense risk-management insights readable and consistent with Chubb's enterprise brand system."
+        "Alongside the flagship video, I designed supporting flyers, data sheets, and emailers, including Chubb's Cyber InFocus ransomware briefing, keeping dense risk-management information readable within Chubb's brand guidelines."
       ],
       "contribution": {
         "role": "Lead / Senior Art Director & Motion Designer",
-        "summary": "Edited the majority of the Chubb Risk Engineering Center brand film, crafted its kinetic typography and motion-tracked graphics system, and designed supporting campaign flyers, data sheets, and emailers.",
+        "summary": "Edited the majority of the Chubb Risk Engineering Center brand film, built its kinetic typography and motion-tracked graphics, and designed supporting campaign flyers, data sheets, and emailers.",
         "responsibilities": [
           "Primary video editing and pacing for the 4-minute Risk Engineering Center brand film",
           "Motion graphics design, kinetic typography, and 3D-tracked data overlays in After Effects",
@@ -1189,30 +778,21 @@
           "InDesign"
         ]
       },
-      "results": [
-        {
-          "value": "500+ Risk Engineers",
-          "label": "Global technical network profiled across Chubb's 14,000 sq. ft. facility"
-        },
-        {
-          "value": "Full Motion & Collateral Suite",
-          "label": "Flagship brand film paired with supporting flyers and emailers"
-        }
-      ],
+      "results": [],
       "hero": {
         "id": "chubb-risk-engineering-center-brand-film",
         "type": "video",
         "src": "https://cdn.mikeangelo.art/chubb-risk-engineering-center/chubb-rec-film.mp4",
         "poster": "/case-studies/chubb/rec-film-poster.webp",
         "alt": "Chubb Risk Engineering Center flagship brand film featuring live test labs and motion graphics",
-        "title": "Chubb Risk Engineering Center — Brand Film",
+        "title": "Chubb Risk Engineering Center: Brand Film",
         "caption": "Full brand film introducing Chubb's Risk Engineering Center across fire suppression, industrial hygiene, biomechanics, IoT wearables, and fleet safety labs.",
         "client": "Chubb"
       },
       "featuredMediaIds": [
-        "chubb-rec-motion-engineers",
+        "chubb-rec-motion-loop",
         "chubb-rec-motion-tracking",
-        "chubb-rec-motion-360",
+        "chubb-rec-infrared",
         "chubb-cyber-infocus-spread"
       ],
       "sections": [
@@ -1220,29 +800,51 @@
           "id": "motion-graphics-and-film-production",
           "title": "Brand film editing & kinetic motion graphics",
           "paragraphs": [
-            "To keep a four-minute technical overview moving with energy, I built a modular motion system in After Effects anchored by Chubb's vibrant spectrum palette—combining rapid portrait mosaics, 360-degree curriculum callouts, and tracked data overlays locked directly to physical equipment, floor grids, welding sensors, and highway footage."
+            "To keep a four-minute technical overview moving, I built a modular After Effects motion package around Chubb's spectrum palette, pairing kinetic title cards, a 360-degree curriculum wheel, and tracked data overlays locked to lab equipment and highway footage."
           ],
           "media": [
             {
               "id": "chubb-rec-motion-loop",
               "type": "video",
               "showOnHomepage": true,
-              "src": "/case-studies/chubb/rec-motion-loop.mp4",
-              "poster": "/case-studies/chubb/rec-motion-loop-poster.webp",
+              "src": "/case-studies/chubb/rec-motion-loop-v2.mp4",
+              "poster": "/case-studies/chubb/rec-motion-loop-poster-v2.webp",
               "width": 1280,
               "height": 720,
               "alt": "Looping reel of Chubb Risk Engineering Center kinetic typography and motion-tracked graphics",
-              "caption": "Selected motion-graphics sequences from the REC brand film: engineer mosaic, 360-degree curriculum wheel, tracked slip-and-fall biomechanics, AI wearables, and fleet safety."
+              "caption": "Selected motion-graphics sequences from the REC brand film: kinetic title cards, 360-degree curriculum wheel, and automotive & fleet safety."
+            },
+            {
+              "id": "chubb-rec-motion-popart",
+              "type": "video",
+              "showOnHomepage": true,
+              "src": "/case-studies/chubb/rec-motion-popart.mp4",
+              "poster": "/case-studies/chubb/rec-motion-popart-poster.webp",
+              "width": 1280,
+              "height": 720,
+              "alt": "Color-blocked After Effects motion sequence for Chubb showcasing fire alarms, smoke detectors, office ergonomics, and respirators",
+              "caption": "Spectrum color-blocked motion graphics pacing fire detection, ergonomics, and PPE chapters."
+            },
+            {
+              "id": "chubb-rec-motion-tech",
+              "type": "video",
+              "showOnHomepage": true,
+              "src": "/case-studies/chubb/rec-motion-tech.mp4",
+              "poster": "/case-studies/chubb/rec-motion-tech-poster.webp",
+              "width": 1280,
+              "height": 720,
+              "alt": "Chubb REC motion sequence moving from FLIR infrared thermography and VR immersion to robotic AI wearables and Prevention Is Possible kinetic titles",
+              "caption": "Infrared thermography, VR immersion, robotic AI wearables, and the Prevention Is Possible kinetic finale."
             },
             {
               "id": "chubb-rec-motion-engineers",
               "type": "image",
               "showOnHomepage": true,
-              "src": "/case-studies/chubb/rec-motion-engineers.webp",
-              "alt": "Chubb motion-graphics frame showcasing 500 Risk Engineers in a vibrant color-blocked portrait mosaic",
+              "src": "/case-studies/chubb/rec-motion-holistic.webp",
+              "alt": "Chubb Risk Engineering Center motion-graphics title card reading A Holistic Learning Experience over selective-color orange diagnostic multimeters in a monochrome engineering lab",
               "width": 1600,
               "height": 900,
-              "caption": "Color-blocked kinetic portrait mosaic introducing Chubb's 500+ risk engineers."
+              "caption": "Selective-color diagnostic multimeter lab shot paired with kinetic Chubb title typography."
             },
             {
               "id": "chubb-rec-motion-360",
@@ -1262,7 +864,7 @@
               "alt": "Four motion-tracked frames from the Chubb REC film covering slip-and-fall angles, industrial hygiene air sampling, AI wearables, and mobile fleet telemetry",
               "width": 1584,
               "height": 920,
-              "caption": "Tracked data overlays bridging physical lab demonstrations—biomechanics, air sampling, IoT robotics, and fleet safety—with clean typographic callouts."
+              "caption": "Motion-tracked callouts layered over live lab demos across biomechanics, air sampling, IoT robotics, and fleet safety."
             }
           ]
         },
@@ -1270,9 +872,49 @@
           "id": "storyboarding-and-lab-storytelling",
           "title": "Storyboarding and live-action lab storytelling",
           "paragraphs": [
-            "Each chapter of the film moved seamlessly between classroom instruction, live wet-lab testing, and virtual immersion tools. Storyboards and brand-bar wipes kept complex transitions tight while spotlighting the engineers running the facility."
+            "Each chapter of the film moved cleanly between classroom instruction, live wet-lab testing, and virtual training tools. Storyboards and brand-bar wipes kept complex transitions tight while spotlighting the engineers running the facility."
           ],
           "media": [
+            {
+              "id": "chubb-rec-fire-risers",
+              "type": "image",
+              "showOnHomepage": true,
+              "src": "/case-studies/chubb/rec-fire-risers.webp",
+              "alt": "Symmetrical row of crimson fire-sprinkler risers in Chubb's wet lab with Sprinkler Systems Education kinetic typography",
+              "width": 1600,
+              "height": 900,
+              "caption": "Sprinkler Systems Education wet-lab sequence pairing selective-color red risers with clean title typography."
+            },
+            {
+              "id": "chubb-rec-infrared",
+              "type": "image",
+              "showOnHomepage": true,
+              "src": "/case-studies/chubb/rec-infrared.webp",
+              "alt": "FLIR infrared thermography diagnostic display glowing with rainbow thermal heat mapping inside the Chubb Risk Engineering Center",
+              "width": 1600,
+              "height": 900,
+              "caption": "Infrared thermography diagnostic shot from the equipment breakdown training module."
+            },
+            {
+              "id": "chubb-rec-ai-robotics",
+              "type": "image",
+              "showOnHomepage": true,
+              "src": "/case-studies/chubb/rec-ai-robotics.webp",
+              "alt": "Close-up of a metallic bionic hand overlaid with AI and IoT Wearables Enhance Productivity typography",
+              "width": 1600,
+              "height": 900,
+              "caption": "AI and IoT wearables demonstration highlighting predictive safety instrumentation."
+            },
+            {
+              "id": "chubb-rec-prevention",
+              "type": "image",
+              "showOnHomepage": true,
+              "src": "/case-studies/chubb/rec-prevention.webp",
+              "alt": "Hard-hatted engineer facing an industrial plant overlaid with bold italic Prevention Is Possible finale typography",
+              "width": 1600,
+              "height": 900,
+              "caption": "Closing Prevention Is Possible title card anchoring the brand film."
+            },
             {
               "id": "chubb-rec-storyboard-supers",
               "type": "image",
@@ -1296,7 +938,7 @@
             {
               "id": "chubb-rec-brand-motion",
               "type": "image",
-              "showOnHomepage": false,
+              "showOnHomepage": true,
               "src": "/case-studies/chubb/rec-brand-motion.webp",
               "alt": "Chubb Risk Engineering Center exterior signage paired with vibrant brand spectrum wipe transitions",
               "width": 1440,
@@ -1309,7 +951,7 @@
           "id": "collateral-flyers-and-emailers",
           "title": "Supporting flyers, data sheets, and emailers",
           "paragraphs": [
-            "Beyond the film, I designed supporting flyers, emailers, and client-facing briefings across Chubb's risk-engineering and cyber offerings—structuring statistics, threat breakdowns, and visual charts so brokers and executives could scan key takeaways immediately."
+            "Beyond the film, I designed supporting flyers, emailers, and client briefings across Chubb's risk-engineering and cyber offerings, organizing statistics, threat breakdowns, and charts so brokers and executives could scan key takeaways quickly."
           ],
           "media": [
             {
@@ -1326,6 +968,504 @@
         }
       ],
       "videos": []
+    },
+    {
+      "id": "edgar-studio",
+      "slug": "edgar-studio",
+      "title": "Edgar: Independent Design & Dev Studio",
+      "tags": [
+        "Art Direction",
+        "Web Design",
+        "Web Development",
+        "Creative Technology",
+        "Motion Design"
+      ],
+      "publishedAt": "2026-05-01",
+      "updatedAt": "2026-12-19",
+      "visibility": "public",
+      "client": {
+        "name": "Edgar",
+        "logo": {
+          "id": "edgar-studio-client-logo",
+          "type": "image",
+          "src": "/case-studies/edgar/logo.svg",
+          "alt": "Edgar sculptural Bitter E monogram",
+          "width": 64,
+          "height": 80
+        }
+      },
+      "cover": {
+        "id": "edgar-studio-cover",
+        "type": "image",
+        "src": "/case-studies/edgar/cover.webp",
+        "alt": "Edgar studio homepage split hero pairing an interactive dotted wave canvas and Midnight Frequency music player with the headline 'Custom websites that feel like nobody else's'",
+        "width": 1006,
+        "height": 640
+      },
+      "objective": "My independent web studio needed a flagship site that proves custom design and engineering live in the browser, pairing interactive client UI demos, clear flat-rate pricing, real build walkthroughs, and native tool integrations.",
+      "intro": [
+        "I designed and built Edgar to show artists, studios, shops, and service businesses what a custom website actually feels like. The split hero opens with an interactive dotted wave canvas cycling live client UI prototypes while syncing CTA colors to each scene.",
+        "Scrolling down reveals synchronized mobile-and-desktop build previews, search and speed capability cards, sticky-stacked case studies with walkthrough videos, a 12-tool integration carousel, an interactive Edgar Dashboard preview, a 4-step process timeline, and transparent flat-rate pricing."
+      ],
+      "contribution": {
+        "role": "Principal Creative Technologist & Web Developer",
+        "summary": "Designed and built Edgar's flagship web studio site with an interactive multi-scene hero, sticky-stacked client walkthroughs, a 12-tool integration showcase, and an interactive Edgar Dashboard preview.",
+        "responsibilities": [
+          "Art direction, obsidian-dark visual system, and responsive desktop and mobile layouts",
+          "Interactive multi-scene hero cycling live booking, music, and print-shop UI prototypes",
+          "Sticky-stacked client work showcase with video walkthroughs and synchronized dual-device previews",
+          "Interactive 12-integration carousel and live-toggleable Edgar Dashboard publishing and analytics preview",
+          "Clear 4-step process timeline, flat-rate pricing breakdown, FAQ accordion, and inline project inquiry form"
+        ],
+        "collaborators": [
+          "Solo design and engineering build"
+        ],
+        "deliverables": [
+          "Interactive multi-scene studio hero and floating glass navigation",
+          "Dual-device build preview and search, speed, and analytics capability cards",
+          "Sticky-stacked client work showcase with walkthrough videos",
+          "12-tool native integration carousel and interactive Edgar Dashboard preview",
+          "4-step process timeline, transparent pricing, FAQ, and inquiry form"
+        ],
+        "tools": [
+          "SolidJS / SolidStart",
+          "TypeScript",
+          "Tailwind CSS",
+          "Canvas / Motion",
+          "Cloudflare Workers",
+          "Playwright"
+        ]
+      },
+      "results": [],
+      "architecture": {
+        "title": "Interactive Studio Showcase & Motion Flow",
+        "steps": [
+          {
+            "label": "Multi-Scene Hero",
+            "detail": "Cycles interactive booking, music, and print-shop widgets over a dotted wave canvas"
+          },
+          {
+            "label": "Sticky Work Stack",
+            "detail": "Pairs full-width client walkthrough previews with UI highlights and detail thumbnails"
+          },
+          {
+            "label": "Interactive Modules",
+            "detail": "Scrollable 12-tool integration strip and toggleable Publishing and Analytics dashboard preview"
+          },
+          {
+            "label": "Edge Delivery",
+            "detail": "Fast, lightweight pages deployed on Cloudflare with clean SEO and mobile responsiveness"
+          }
+        ],
+        "decisions": [
+          "Demonstrated real UI interactions directly in the hero so visitors experience speed and responsiveness before reading a sales pitch.",
+          "Paired interactive Edgar Dashboard previews with upfront flat-rate pricing and ownership guarantees to remove agency guesswork."
+        ]
+      },
+      "videos": [],
+      "featuredMediaIds": [
+        "edgar-mobile-hero",
+        "edgar-featured-build",
+        "edgar-integrations"
+      ],
+      "sections": [
+        {
+          "id": "edgar-hero-and-custom-builds",
+          "title": "Interactive hero & dual-device build showcase",
+          "paragraphs": [
+            "The split hero cycles through live interactive prototypes (music releases, fitness booking, and fine-art print checkout) over an animated dotted wave canvas, syncing button accents to each scene before transitioning into synchronized mobile-and-desktop previews of real client builds."
+          ],
+          "media": [
+            {
+              "id": "edgar-hero-booking",
+              "type": "image",
+              "src": "/case-studies/edgar/hero-booking.webp",
+              "alt": "Edgar desktop hero cycling to the white Train for Longevity studio booking widget with synced icy-blue Start a Project CTA",
+              "width": 1006,
+              "height": 640,
+              "caption": "Alternate hero scene pairing the Train for Longevity booking widget with synced icy-blue CTA accents.",
+              "showOnHomepage": true
+            },
+            {
+              "id": "edgar-mobile-hero",
+              "type": "image",
+              "src": "/case-studies/edgar/mobile-hero.webp",
+              "alt": "Edgar mobile homepage hero stacking headline, synced buttons, and the interactive Train for Longevity class booking card",
+              "width": 454,
+              "height": 1024,
+              "caption": "Mobile hero layout stacking the headline, synced CTAs, and interactive class booking card.",
+              "showOnHomepage": true
+            },
+            {
+              "id": "edgar-featured-build",
+              "type": "image",
+              "src": "/case-studies/edgar/featured-build.webp",
+              "alt": "Edgar Every brand gets its own shape section showing synchronized mobile and desktop previews of In Good Company",
+              "width": 1006,
+              "height": 640,
+              "caption": "Synchronized mobile-and-desktop preview highlighting how each client build takes its own visual shape.",
+              "showOnHomepage": true
+            },
+            {
+              "id": "edgar-materials",
+              "type": "image",
+              "src": "/case-studies/edgar/materials.webp",
+              "alt": "Edgar Looking sharp is only half the job capability cards illustrating Google Analytics, Google and AI search citations, and social share previews",
+              "width": 1006,
+              "height": 640,
+              "caption": "Capability cards visualizing Google and AI search visibility, clean analytics, and social share previews.",
+              "showOnHomepage": true
+            }
+          ]
+        },
+        {
+          "id": "edgar-work-and-integrations",
+          "title": "Sticky-stacked case studies & 12 native integrations",
+          "paragraphs": [
+            "Client projects stack as full-width dark cards combining video walkthroughs with focused UI thumbnails. Below the work, a horizontal carousel illustrates 12 native integrations, from Stripe and Shopify to Cal.com, PostHog, SoundCloud, and OpenAI."
+          ],
+          "media": [
+            {
+              "id": "edgar-work-louka",
+              "type": "image",
+              "src": "/case-studies/edgar/work.webp",
+              "alt": "Edgar sticky-stacked Selected Work section showing Louka Something More walkthrough card layered cleanly over AndrewJay",
+              "width": 1006,
+              "height": 640,
+              "caption": "Sticky-stacked Selected Work showcase featuring Louka's release site layered over AndrewJay.",
+              "showOnHomepage": true
+            },
+            {
+              "id": "edgar-work-andrewjay",
+              "type": "image",
+              "src": "/case-studies/edgar/work-andrewjay.webp",
+              "alt": "Edgar Selected Work card for AndrewJay pairing a walkthrough player with editorial gallery and collector storefront thumbnails",
+              "width": 1006,
+              "height": 640,
+              "caption": "AndrewJay work card pairing a walkthrough player with gallery and collector storefront previews.",
+              "showOnHomepage": false
+            },
+            {
+              "id": "edgar-integrations",
+              "type": "image",
+              "src": "/case-studies/edgar/integrations.webp",
+              "alt": "Edgar Your everyday tools, stitched right in carousel displaying color-blocked Stripe, Shopify, Cal.com, and PostHog interactive cards",
+              "width": 1006,
+              "height": 512,
+              "caption": "Color-blocked interactive cards illustrating native Stripe, Shopify, Cal.com, and PostHog integrations.",
+              "showOnHomepage": true
+            }
+          ]
+        },
+        {
+          "id": "edgar-dashboard-process-and-pricing",
+          "title": "Interactive dashboard preview, process & upfront pricing",
+          "paragraphs": [
+            "An interactive Publishing and Analytics preview shows clients how Edgar Dashboard lets them edit content without breaking layouts, followed by a 4-step launch timeline, transparent flat-rate pricing starting at $750, FAQ, and a direct project inquiry form."
+          ],
+          "media": [
+            {
+              "id": "edgar-dashboard-preview",
+              "type": "image",
+              "src": "/case-studies/edgar/dashboard.webp",
+              "alt": "Edgar interactive Edit your own site without breaking it section showing the Edgar Dashboard Analytics view with daily traffic chart and Core Web Vitals",
+              "width": 1006,
+              "height": 640,
+              "caption": "Interactive Edgar Dashboard section letting visitors toggle live Publishing and Analytics views.",
+              "showOnHomepage": true
+            },
+            {
+              "id": "edgar-process-timeline",
+              "type": "image",
+              "src": "/case-studies/edgar/process.webp",
+              "alt": "Edgar One person from first sketch to launch 4-step process timeline covering scope, full design approval, custom code, and launch handoff",
+              "width": 1006,
+              "height": 640,
+              "caption": "4-step process timeline mapping scope, full design approval, custom code, and launch handoff.",
+              "showOnHomepage": true
+            },
+            {
+              "id": "edgar-pricing",
+              "type": "image",
+              "src": "/case-studies/edgar/pricing.webp",
+              "alt": "Edgar Custom builds, priced up front section showing flat-rate starting price and Included in every build checklist",
+              "width": 1006,
+              "height": 640,
+              "caption": "Flat-rate pricing and deliverables checklist emphasizing 100% client ownership of domain and code.",
+              "showOnHomepage": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bahlsen-drone-drop-pop-up",
+      "slug": "bahlsen-drone-drop-pop-up",
+      "title": "Drone Drop Pop-up",
+      "tags": [
+        "Art Direction",
+        "Campaign Design",
+        "Motion Design",
+        "Video Editing",
+        "Web Design",
+        "Event Content"
+      ],
+      "publishedAt": "2025-12-02",
+      "updatedAt": "2026-12-17",
+      "visibility": "public",
+      "videoPlacement": "top",
+      "client": {
+        "name": "Bahlsen",
+        "logo": {
+          "id": "bahlsen-drone-drop-pop-up-client-logo",
+          "type": "image",
+          "src": "https://cdn.mikeangelo.art/bahlsen-drone-drop-pop-up/Bahlsen%2BBlu.webp",
+          "alt": "Bahlsen logo",
+          "width": 750,
+          "height": 215
+        }
+      },
+      "cover": {
+        "id": "bahlsen-drone-drop-pop-up-cover",
+        "type": "image",
+        "src": "https://cdn.mikeangelo.art/bahlsen-drone-drop-pop-up/cover.jpg",
+        "alt": "Drone delivering Bahlsen Leibniz package to a surprised person on city street during marketing event",
+        "width": 1024,
+        "height": 768
+      },
+      "objective": "Bahlsen wanted to introduce its refreshed brand and biscuit range through a local activation, then carry that event into a wider digital campaign.",
+      "intro": [
+        "The campaign brought Bahlsen products to shoppers through drone deliveries in Montclair. I contributed to pre-production, edited the footage, designed promotional materials and paid social ads, and created motion assets. I also designed and implemented the landing pages. Teasers and follow-up content connected the live event to a coordinated digital campaign that continued after the drones landed."
+      ],
+      "contribution": {
+        "role": "Lead / Senior Art Director",
+        "summary": "Designed promotional materials and campaign landing pages, edited live event footage, and created motion and paid social ads for Bahlsen's drone-delivery pop-up.",
+        "responsibilities": [
+          "Promotional visual design",
+          "Video editing and motion design",
+          "Paid social ad creative",
+          "Landing page design and implementation",
+          "Collaborative event pre-production"
+        ],
+        "collaborators": [
+          "Agency creative team",
+          "Drone operators and camera crew",
+          "Bahlsen client team"
+        ],
+        "deliverables": [
+          "Event and behind-the-scenes video edits",
+          "Animated and interactive digital banners",
+          "Paid and organic social creative",
+          "Promotional print materials and landing pages"
+        ],
+        "tools": [
+          "HTML5 / CSS3",
+          "Google Web Designer",
+          "After Effects",
+          "Premiere Pro",
+          "Photoshop",
+          "Illustrator"
+        ]
+      },
+      "results": [
+        {
+          "value": "28% increase in sales"
+        },
+        {
+          "value": "223% increase in followers"
+        }
+      ],
+      "hero": {
+        "id": "bahlsen-drone-drop-pop-up-drone-drop-pop-up",
+        "type": "video",
+        "src": "https://video.gumlet.io/693618f203bcee22ddeecad9/69361d707d19d07028493efa/main.m3u8",
+        "alt": "Bahlsen drone drop marketing campaign video showing drone deliveries and surprised reactions",
+        "title": "Drone Drop Pop-up",
+        "caption": "Drone delivery pop-up dropping Bahlsen Leibniz biscuits to surprised pedestrians in Montclair.",
+        "client": "Bahlsen"
+      },
+      "featuredMediaIds": [
+        "bahlsen-drone-drop-pop-up-ba-retargeting",
+        "bahlsen-drone-drop-pop-up-ma-bahlsen-dronehtmlmockup-shop",
+        "bahlsen-drone-drop-pop-up-ba-landing",
+        "bahlsen-drone-drop-pop-up-ma-bahlsen-drones-social-mock"
+      ],
+      "sections": [
+        {
+          "id": "an-event-to-remember",
+          "title": "Planning and editing the live event",
+          "paragraphs": [
+            "I contributed to the event's pre-production alongside the creative and production teams, including rough storyboards, shot planning, and coordination with the camera crew and drone operators. The live activation gave us real reactions and footage to build the campaign around; I edited those moments into promotional content."
+          ],
+          "media": [
+            {
+              "id": "bahlsen-drone-drop-pop-up-drone-5",
+              "type": "image",
+              "showOnHomepage": false,
+              "src": "https://cdn.mikeangelo.art/bahlsen-drone-drop-pop-up/keypoint-media/drone-5.jpg",
+              "alt": "Event coordinators working on attaching boxes of Bahlsen Leibniz to a drone",
+              "width": 2016,
+              "height": 1512
+            },
+            {
+              "id": "bahlsen-drone-drop-pop-up-drone-4",
+              "type": "image",
+              "showOnHomepage": false,
+              "src": "https://cdn.mikeangelo.art/bahlsen-drone-drop-pop-up/keypoint-media/drone-4.jpg",
+              "alt": "Camera crew filming drone event",
+              "width": 2016,
+              "height": 1512
+            },
+            {
+              "id": "bahlsen-drone-drop-pop-up-drone-1",
+              "type": "image",
+              "showOnHomepage": false,
+              "src": "https://cdn.mikeangelo.art/bahlsen-drone-drop-pop-up/keypoint-media/drone-1.png",
+              "alt": "Drone hovering over a Montclair, NJ street preparing to drop a box of Bahlsen Leibniz",
+              "width": 1676,
+              "height": 939
+            },
+            {
+              "id": "bahlsen-drone-drop-pop-up-drone-2",
+              "type": "image",
+              "showOnHomepage": false,
+              "src": "https://cdn.mikeangelo.art/bahlsen-drone-drop-pop-up/keypoint-media/drone-2.png",
+              "alt": "Man grabbing a box of Bahlsen Leibniz from a drone",
+              "width": 1668,
+              "height": 939
+            },
+            {
+              "id": "bahlsen-drone-drop-pop-up-drone-3",
+              "type": "image",
+              "showOnHomepage": false,
+              "src": "https://cdn.mikeangelo.art/bahlsen-drone-drop-pop-up/keypoint-media/drone-3.png",
+              "alt": "Man happily grabbing a box of Bahlsen Leibniz from a drone",
+              "width": 1671,
+              "height": 933
+            }
+          ]
+        },
+        {
+          "id": "digital-and-promotional-design",
+          "title": "Digital and promotional design",
+          "paragraphs": [
+            "I designed promotional print materials, animated and interactive banners, paid social ads, and landing pages. I created motion assets and implemented the landing pages, connecting the event's visual language across the materials used to reach and retarget shoppers."
+          ],
+          "media": [
+            {
+              "id": "bahlsen-drone-drop-pop-up-ma-bahlsen-dronehtmlmockup-shop",
+              "type": "video",
+              "showOnHomepage": true,
+              "poster": "/mosaic-posters/bahlsen-drone-drop-pop-up-ma-bahlsen-dronehtmlmockup-shop.webp",
+              "width": 1920,
+              "height": 1080,
+              "src": "https://cdn.mikeangelo.art/bahlsen-drone-drop-pop-up/keypoint-media/MA_Bahlsen_DroneHTMLMockup_Shop.mp4",
+              "alt": "Interactive HTML banner ad showing Bahlsen shop with drone delivery theme"
+            },
+            {
+              "id": "bahlsen-drone-drop-pop-up-ba-landing",
+              "type": "video",
+              "showOnHomepage": true,
+              "poster": "/mosaic-posters/bahlsen-drone-drop-pop-up-ba-landing.webp",
+              "width": 1280,
+              "height": 982,
+              "src": "https://cdn.mikeangelo.art/bahlsen-drone-drop-pop-up/keypoint-media/ba-landing.mp4",
+              "alt": "Landing page for a coupon to purchase Bahlsen Leibniz"
+            },
+            {
+              "id": "bahlsen-drone-drop-pop-up-ma-bahlsen-dronehtmlmockup-intro",
+              "type": "video",
+              "showOnHomepage": true,
+              "poster": "/mosaic-posters/bahlsen-drone-drop-pop-up-ma-bahlsen-dronehtmlmockup-intro.webp",
+              "width": 1920,
+              "height": 1080,
+              "src": "https://cdn.mikeangelo.art/bahlsen-drone-drop-pop-up/keypoint-media/MA_Bahlsen_DroneHTMLMockup_Intro.mp4",
+              "alt": "Animated intro banner showcasing Bahlsen drone delivery marketing concept"
+            },
+            {
+              "id": "bahlsen-drone-drop-pop-up-ba-retargeting",
+              "type": "image",
+              "showOnHomepage": true,
+              "src": "https://cdn.mikeangelo.art/bahlsen-drone-drop-pop-up/keypoint-media/ba-retargeting.png",
+              "alt": "Retargeting ad for the Bahlsen drone campaign",
+              "width": 1080,
+              "height": 1080
+            },
+            {
+              "id": "bahlsen-drone-drop-pop-up-ba-coupon",
+              "type": "image",
+              "showOnHomepage": true,
+              "src": "https://cdn.mikeangelo.art/bahlsen-drone-drop-pop-up/keypoint-media/ba-coupon.png",
+              "alt": "Promotional print and digital coupon for Bahlsen Leibniz biscuits",
+              "width": 1350,
+              "height": 1777
+            }
+          ]
+        },
+        {
+          "id": "social-media-content",
+          "title": "Editing event footage for social",
+          "paragraphs": [
+            "I edited event footage, preparation footage, and behind-the-scenes moments into a series of social videos, adding motion and designing paid social creative. These assets supported paid and organic distribution, giving the campaign material to keep the conversation going after the pop-up."
+          ],
+          "media": [
+            {
+              "id": "bahlsen-drone-drop-pop-up-ma-bahlsen-drones-social-mock",
+              "type": "video",
+              "showOnHomepage": false,
+              "src": "https://cdn.mikeangelo.art/bahlsen-drone-drop-pop-up/keypoint-media/MA_Bahlsen_Drones-Social-Mock.mp4",
+              "alt": "Social media video content showing Bahlsen drone campaign behind the scenes and reactions"
+            },
+            {
+              "id": "bahlsen-drone-drop-pop-up-drone-descending-1",
+              "type": "video",
+              "showOnHomepage": false,
+              "src": "https://cdn.mikeangelo.art/bahlsen-drone-drop-pop-up/keypoint-media/drone%20descending_1.mp4",
+              "alt": "Drones descending on the streets of Montclair, NJ"
+            },
+            {
+              "id": "bahlsen-drone-drop-pop-up-ba-choco",
+              "type": "video",
+              "showOnHomepage": true,
+              "poster": "/mosaic-posters/bahlsen-drone-drop-pop-up-ba-choco.webp",
+              "width": 1080,
+              "height": 1080,
+              "src": "https://cdn.mikeangelo.art/bahlsen-drone-drop-pop-up/keypoint-media/ba-choco.mp4",
+              "alt": "Bahlsen new branding teaser"
+            },
+            {
+              "id": "bahlsen-drone-drop-pop-up-ba-boxes",
+              "type": "image",
+              "showOnHomepage": false,
+              "src": "https://cdn.mikeangelo.art/bahlsen-drone-drop-pop-up/keypoint-media/ba-boxes.png",
+              "alt": "Van full of Bahlsen Leibniz boxes",
+              "width": 1080,
+              "height": 1080
+            },
+            {
+              "id": "bahlsen-drone-drop-pop-up-ba-transition",
+              "type": "video",
+              "showOnHomepage": true,
+              "poster": "/mosaic-posters/bahlsen-drone-drop-pop-up-ba-transition.webp",
+              "width": 720,
+              "height": 1280,
+              "src": "https://cdn.mikeangelo.art/bahlsen-drone-drop-pop-up/keypoint-media/ba-transition.mp4",
+              "alt": "Bahlsen branding transition teaser"
+            }
+          ]
+        }
+      ],
+      "videos": [
+        {
+          "id": "bahlsen-drone-drop-pop-up-drone-drop-pop-up",
+          "type": "video",
+          "src": "https://video.gumlet.io/693618f203bcee22ddeecad9/69361d707d19d07028493efa/main.m3u8",
+          "alt": "Bahlsen drone drop marketing campaign video showing drone deliveries and surprised reactions",
+          "title": "Drone Drop Pop-up",
+          "caption": "Drone delivery pop-up dropping Bahlsen Leibniz biscuits to surprised pedestrians in Montclair.",
+          "client": "Bahlsen"
+        }
+      ]
     },
     {
       "id": "samantha-the-teaching-bcba",
@@ -1355,20 +1495,20 @@
         "id": "samantha-the-teaching-bcba-cover",
         "type": "image",
         "src": "/case-studies/stbc/cover.webp",
-        "alt": "Samantha, The Teaching BCBA homepage featuring the tactile notebook identity and 3-question interactive BCBA prep check-in",
+        "alt": "Samantha, The Teaching BCBA homepage featuring the tactile notebook visual direction and 3-question interactive BCBA prep check-in",
         "width": 1440,
         "height": 900
       },
-      "objective": "Behavior analyst and educator Samantha needed a warm brand identity and custom website to organize 64+ BCBA exam-prep resources, live workshops, and 1-on-1 tutoring—while letting her add and update study materials herself without developer help.",
+      "objective": "Behavior analyst and educator Samantha needed warm visual direction and a custom website to organize 64+ BCBA exam-prep resources, live workshops, and 1-on-1 tutoring, while letting her add and update study materials herself without developer help.",
       "intro": [
-        "I created a tactile brand identity and custom web platform for Samantha, The Teaching BCBA through Edgar. Drawing on ruled study paper, tabbed dividers, and chisel-tip highlighters, the visual system makes intimidating exam prep feel organized, approachable, and genuinely encouraging.",
-        "Visitors can take a quick 3-question interactive study check-in right in the hero, search and filter 64 digital study guides, explore live Highlight Method workshops, or book 1-on-1 tutoring inline—while Samantha publishes new products directly through Edgar Dashboard with zero developer handoffs."
+        "I designed the visual direction and custom web platform for Samantha, The Teaching BCBA through Edgar. Drawing on ruled study paper, tabbed dividers, and chisel-tip highlighters, the site makes exam prep feel organized, approachable, and encouraging.",
+        "Visitors can take a quick 3-question interactive study check-in right in the hero, search and filter 64 digital study guides, explore live Highlight Method workshops, or book 1-on-1 tutoring inline, while Samantha publishes new products directly through Edgar Dashboard with zero developer handoffs."
       ],
       "contribution": {
         "role": "Principal Creative Technologist & Web Developer (Edgar)",
-        "summary": "Created the tactile study-note brand identity and built a custom exam-prep platform featuring an interactive study check-in, searchable 64-item resource catalog, inline tutoring booking, and self-serve publishing.",
+        "summary": "Shaped the tactile study-note visual direction and built a custom exam-prep platform with an interactive study check-in, searchable 64-item resource catalog, inline tutoring booking, and self-serve publishing.",
         "responsibilities": [
-          "Tactile notebook-and-highlighter brand identity, hand-lettered wordmark, and color-coded design tokens",
+          "Tactile notebook-and-highlighter visual direction and color-coded design tokens",
           "Interactive 3-question hero study check-in guiding students to the right resources",
           "Instant-search, filterable catalog organizing 64+ digital study products",
           "Interactive Highlight Method workshop breakdown and inline Calendly tutoring booking",
@@ -1378,7 +1518,7 @@
           "Samantha (Founder, The Teaching BCBA LLC)"
         ],
         "deliverables": [
-          "Brand identity system and custom wordmark",
+          "Tactile study-note visual system and design tokens",
           "Interactive exam-prep website across 5 core routes",
           "64-item searchable digital resource library",
           "Self-serve publishing workflow connected to Edgar Dashboard"
@@ -1392,20 +1532,7 @@
           "Playwright & axe-core"
         ]
       },
-      "results": [
-        {
-          "value": "64+ searchable study guides",
-          "label": "Organized by exam topic, category divider, and instant search"
-        },
-        {
-          "value": "Self-serve publishing",
-          "label": "Client adds new study tools through Edgar Dashboard with zero redeploys"
-        },
-        {
-          "value": "Accessible interactive prep",
-          "label": "Built-in study check-in, workshop labs, and WCAG-verified flows"
-        }
-      ],
+      "results": [],
       "hero": {
         "id": "samantha-the-teaching-bcba-walkthrough",
         "type": "video",
@@ -1414,7 +1541,7 @@
         "width": 1280,
         "height": 720,
         "alt": "Interactive walkthrough of the Samantha, The Teaching BCBA website showing the study check-in, resource catalog, workshops, and tutoring pages",
-        "title": "Samantha, The Teaching BCBA — Site Walkthrough",
+        "title": "Samantha, The Teaching BCBA: Site Walkthrough",
         "caption": "Interactive walkthrough across the hero study check-in, 64-item resource library, Highlight Method workshops, and tutoring pages.",
         "client": "Samantha, The Teaching BCBA"
       },
@@ -1422,8 +1549,8 @@
         "title": "Self-Serve Publishing & Interactive Site Flow",
         "steps": [
           {
-            "label": "Brand & Design System",
-            "detail": "Ruled-paper surfaces and color-coded highlighter tokens unify every route"
+            "label": "Visual & Design System",
+            "detail": "Ruled-paper surfaces and color-coded highlighter tokens run across every page"
           },
           {
             "label": "Interactive Prep Tools",
@@ -1443,7 +1570,7 @@
           }
         ],
         "decisions": [
-          "Built the visual identity around real study tools—ruled paper, index tabs, and highlighters—so exam prep feels human rather than clinical.",
+          "Built the site's visual system around real study tools (ruled paper, index tabs, and highlighters) so exam prep feels human rather than clinical.",
           "Connected the resource catalog to Edgar Dashboard so Samantha can launch new study guides herself without waiting on code deployments.",
           "Automated responsive image optimization and WCAG accessibility checks so speed and readability stay intact as the catalog grows."
         ]
@@ -1457,7 +1584,7 @@
       "sections": [
         {
           "id": "tactile-brand-and-study-walkthrough",
-          "title": "Tactile brand identity & interactive study check-in",
+          "title": "Tactile visual direction & interactive study check-in",
           "paragraphs": [
             "I developed a tactile ruled-paper and chisel-highlighter visual system so exam prep feels warm and structured rather than sterile. Right above the fold, a 3-question interactive check-in helps students pinpoint where to focus and points them directly to matching guides, workshops, or tutoring."
           ],
@@ -1468,7 +1595,7 @@
               "showOnHomepage": true,
               "src": "/case-studies/stbc/cover.webp",
               "alt": "Samantha, The Teaching BCBA homepage hero with tactile notebook styling and 3-question interactive BCBA prep check-in",
-              "caption": "Above-the-fold hero pairing tactile study-note brand direction with a 3-question diagnostic walkthrough.",
+              "caption": "Above-the-fold hero pairing tactile study-note visual direction with a 3-question diagnostic walkthrough.",
               "width": 1440,
               "height": 900
             }
@@ -1478,8 +1605,7 @@
           "id": "searchable-catalog-and-live-cms",
           "title": "Searchable 64-item resource library & self-serve updates",
           "paragraphs": [
-            "To bring 64 digital study products into one intuitive hub, I designed an instant-search catalog framed by tabbed category dividers and quick-pick filters linking straight to Samantha's shop.",
-            "Behind the scenes, the catalog connects to Edgar Dashboard so Samantha can upload new covers, revise descriptions, and publish live updates on her own without developer handoffs."
+            "I built an instant-search catalog of 64 study products with tabbed category dividers and quick filters linking straight to Samantha's shop, backed by Edgar Dashboard so she can upload covers and publish updates herself."
           ],
           "media": [
             {
@@ -1559,10 +1685,10 @@
         "width": 1152,
         "height": 712
       },
-      "objective": "Tattoo artist Andrew Jay needed a calm, gallery-grade portfolio and print viewing room that gives his black-and-grey work, studio films, and limited prints room to breathe—while making print purchasing and artwork inspection effortless.",
+      "objective": "Tattoo artist Andrew Jay needed a calm, gallery-style portfolio and print viewing room that gives his black-and-grey work, studio films, and limited prints room to breathe, while keeping print buying and inspection simple.",
       "intro": [
-        "I designed and built a custom editorial portfolio and shop for Andrew Jay through Edgar. On desktop, the homepage unfolds horizontally like a curated art monograph over tactile paper textures, switching smoothly to native vertical snapping on phones and touch devices.",
-        "Beyond the portfolio and studio film gallery, the store pairs a minimalist print viewing room with an on-demand 3D artwork viewer, a persistent shopping bag, and Stripe checkout—with catalog updates managed cleanly through Edgar Dashboard."
+        "I designed and built a custom editorial portfolio and shop for Andrew Jay through Edgar. On desktop, the homepage unfolds horizontally like an art monograph over warm paper textures, switching smoothly to native vertical snapping on phones and touch devices.",
+        "Beyond the portfolio and studio film gallery, the store pairs a minimalist print viewing room with an on-demand 3D artwork viewer, a persistent shopping bag, and Stripe checkout, with catalog updates managed cleanly through Edgar Dashboard."
       ],
       "contribution": {
         "role": "Principal Creative Technologist & Web Developer (Edgar)",
@@ -1591,20 +1717,7 @@
           "Cloudflare Workers"
         ]
       },
-      "results": [
-        {
-          "value": "Horizontal & touch-adaptive gallery",
-          "label": "Monograph pacing on desktop, native snap on mobile"
-        },
-        {
-          "value": "On-demand 3D viewing room",
-          "label": "Interactive artwork inspection paired with Stripe checkout"
-        },
-        {
-          "value": "Films, archive & commerce",
-          "label": "Unified editorial home for tattoo work and fine-art prints"
-        }
-      ],
+      "results": [],
       "featuredMediaIds": [
         "andrewjay-cover-spread",
         "andrewjay-gallery",
@@ -1615,7 +1728,7 @@
           "id": "editorial-portfolio-pacing",
           "title": "Editorial portfolio & horizontal gallery pacing",
           "paragraphs": [
-            "Instead of crowding pieces into a generic grid, the homepage gives each signature work—Bushido, Tribute, and What Remains—its own full-bleed spread over warm paper grain with restrained catalog notations. Smooth horizontal motion on desktop adapts automatically to vertical snapping on smaller viewports."
+            "Instead of crowding pieces into a generic grid, the homepage gives Bushido, Tribute, and What Remains their own full-bleed spreads over warm paper grain with minimal catalog notes. Horizontal motion on desktop switches automatically to vertical snapping on smaller screens."
           ],
           "media": [
             {
@@ -1637,7 +1750,7 @@
               "width": 1280,
               "height": 720,
               "alt": "Scroll walkthrough of the Andrew Jay horizontal editorial portfolio transitioning between featured pieces",
-              "caption": "Horizontal desktop scroll choreography moving smoothly between featured spreads."
+              "caption": "Horizontal desktop scrolling moving smoothly between featured spreads."
             }
           ]
         },
@@ -1645,7 +1758,7 @@
           "id": "studio-films-and-tattoo-archive",
           "title": "Studio films & asymmetric tattoo archive",
           "paragraphs": [
-            "The Gallery route opens with three self-hosted 16:9 studio films—Bushido, Tribute, and What Remains—followed by an asymmetric mosaic of black-and-grey tattoo photography that opens in a distraction-free lightbox."
+            "The Gallery page opens with three self-hosted 16:9 studio films (Bushido, Tribute, and What Remains) followed by an asymmetric mosaic of black-and-grey tattoo photography that opens in a distraction-free lightbox."
           ],
           "media": [
             {
@@ -1715,14 +1828,14 @@
         "width": 1440,
         "height": 900
       },
-      "objective": "Singer-songwriter Louka needed an atmospheric official website to launch her 20-track album Something More—bringing streaming previews, live appearances, personalized meditation recordings, and direct fan support into one cohesive artist home.",
+      "objective": "Singer-songwriter Louka needed an atmospheric official website to launch her 20-track album Something More, bringing streaming previews, live appearances, personalized meditation recordings, and direct fan support into one place.",
       "intro": [
         "I art-directed and engineered the official website for singer-songwriter Louka through Edgar. Built around an elemental visual language of sky, light, and custom rune navigation, the site shifts tone organically from the airy Something More album hero into a moody studio-lit listening room.",
         "Visitors can preview tracks inline via Spotify, browse upcoming and past live shows managed through Edgar Dashboard, explore her meditative sound offerings with an on-page motion pause control, and support her work directly."
       ],
       "contribution": {
         "role": "Principal Creative Technologist & Web Developer (Edgar)",
-        "summary": "Art-directed and built singer-songwriter Louka's official album-launch website—combining custom elemental navigation, inline Spotify previews, live event pages, meditative offerings, and accessible motion controls.",
+        "summary": "Art-directed and built singer-songwriter Louka's official album-launch website with custom elemental navigation, inline Spotify previews, live event pages, meditative offerings, and accessible motion controls.",
         "responsibilities": [
           "Visual direction, custom elemental navigation motifs, and editorial page design",
           "Something More album launch hero with inline Spotify listening previews and fan support",
@@ -1749,20 +1862,7 @@
           "Spotify Embeds"
         ]
       },
-      "results": [
-        {
-          "value": "20-track album launch hub",
-          "label": "Inline Spotify previews, single spotlights, and direct fan support"
-        },
-        {
-          "value": "Self-serve live appearances",
-          "label": "Event pages and calendar downloads managed through Edgar Dashboard"
-        },
-        {
-          "value": "Accessible ambient motion",
-          "label": "Atmospheric visuals paired with an explicit on-page pause control"
-        }
-      ],
+      "results": [],
       "liveUrl": {
         "label": "Visit eyeamlouka.com",
         "href": "https://eyeamlouka.com/"
@@ -1803,10 +1903,20 @@
           "id": "louka-album-launch-hero",
           "title": "Something More album launch & elemental navigation",
           "paragraphs": [
-            "The homepage opens into an expansive sky-lit hero celebrating Louka’s 20-track album Something More—combining her hand-lettered album title, cloud-cradled disc artwork, brush-cut streaming CTA, and an inline Spotify album preview player above the fold.",
-            "Every route is anchored by her hand-drawn wordmark and four elemental alchemical runes (Air, Fire, Earth, Water), giving the site an unmistakable symbolic navigation language across desktop and mobile."
+            "The homepage opens with a sky-lit hero for Louka's 20-track album Something More, pairing her hand-lettered title, floating disc art, and an inline Spotify preview player with custom elemental rune navigation across desktop and mobile."
           ],
           "media": [
+            {
+              "id": "louka-walkthrough",
+              "type": "video",
+              "showOnHomepage": true,
+              "src": "/case-studies/louka/walkthrough.mp4",
+              "poster": "/case-studies/louka/walkthrough-poster.webp",
+              "alt": "Desktop walkthrough of Louka's Something More website showing elemental rune navigation, inline Spotify players, and live event pages",
+              "caption": "Site walkthrough spanning the Something More hero, inline Spotify previews, single spotlights, and live dates.",
+              "width": 1280,
+              "height": 720
+            },
             {
               "id": "louka-hero-album",
               "type": "image",
@@ -1823,8 +1933,7 @@
           "id": "louka-music-and-fan-support",
           "title": "Music catalog, single spotlights, and direct fan support",
           "paragraphs": [
-            "The Music page shifts into a moody studio-lit palette pairing Alegreya SC headlines with an embedded Spotify Top Tracks player, cross-platform listening links, and dedicated editorial spotlights for singles including Mornings, The Life I Didn’t Live, and Beyond This.",
-            "Direct Cash App and PayPal support modules sit cleanly alongside the streaming catalog so listeners can back independent releases without leaving the experience."
+            "The Music page shifts into a moody studio palette with an embedded Spotify Top Tracks player, single spotlights for Mornings, The Life I Didn't Live, and Beyond This, and direct Cash App and PayPal support modules."
           ],
           "media": [
             {
@@ -1843,8 +1952,7 @@
           "id": "louka-meditative-and-editorial-bio",
           "title": "Meditative Experience & Who Am Eye artist story",
           "paragraphs": [
-            "Beyond album streaming, the Meditative Experience page frames Louka’s personalized MP3 sound-bowl and vocal meditation offerings over a lush ambient background complete with an accessible on-page Pause motion control and full-screen lightbox photo gallery.",
-            "Who Am Eye and the Live Dates archive round out the platform with full-bleed editorial portraiture, her conservatory-to-independent artist biography, and a chronological NJ performance archive."
+            "The Meditative Experience page frames Louka's custom sound-bowl and vocal MP3 offerings over an ambient background with a Pause motion toggle and photo gallery, alongside her editorial biography and live NJ performance archive."
           ],
           "media": [
             {
@@ -1862,7 +1970,7 @@
               "type": "image",
               "showOnHomepage": false,
               "src": "/case-studies/louka/about.webp",
-              "alt": "Louka Who Am Eye biography page titled Stories That Burn—Sounds That Soothe set over full-bleed blossom portraiture",
+              "alt": "Louka Who Am Eye biography page titled 'Stories That Burn, Sounds That Soothe' set over full-bleed blossom portraiture",
               "caption": "Editorial artist biography pairing full-bleed portraiture with clean high-contrast typography.",
               "width": 1440,
               "height": 900
@@ -1904,9 +2012,9 @@
         "width": 1000,
         "height": 800
       },
-      "objective": "As Hudson Valley Credit Union expanded across New York's Hudson Valley, it needed a unified, approachable visual system across billboards, live-member digital storytelling, consumer and B2B print, and multi-product acquisition campaigns.",
+      "objective": "As Hudson Valley Credit Union expanded across New York's Hudson Valley, it needed a consistent, approachable visual direction across billboards, member photography, consumer and B2B print, and multi-product campaigns.",
       "intro": [
-        "Across four years of agency-of-record work (2020–2023), I helped direct and evolve Hudson Valley Credit Union's multi-channel advertising—spanning regional OOH billboards, on-location member photography shoots in North Salem and Somers, programmatic and paid social suites, print sponsorships, and evergreen product refreshes.",
+        "Across four years of agency work (2020–2023), I helped direct and evolve Hudson Valley Credit Union's multi-channel advertising across regional OOH billboards, on-location member photography shoots in North Salem and Somers, programmatic and paid social suites, print sponsorships, and evergreen product refreshes.",
         "The work balanced friendly community credibility with clear product hierarchy across mortgages, HELOCs, auto loans, personal lending, savings, and commercial business banking."
       ],
       "contribution": {
@@ -1937,12 +2045,8 @@
       },
       "results": [
         {
-          "value": "4-Year AOR Partnership",
-          "label": "Continuous campaign evolution from 2020 through 2023"
-        },
-        {
-          "value": "Full-Funnel Product Coverage",
-          "label": "Unified creative across Mortgage, HELOC, Auto, Personal, Savings, and B2B"
+          "value": "4-year client partnership",
+          "label": "Continuous campaign work from 2020 through 2023"
         }
       ],
       "featuredMediaIds": [
@@ -2054,7 +2158,7 @@
           "id": "digital-display-print-and-social",
           "title": "Digital display, B2B print, and member outreach",
           "paragraphs": [
-            "Across quarterly evergreen refreshes through 2023, I extended the brand system into responsive digital display suites, local press and B2B branch-opening print ads, and community social contests—keeping brand recognition sharp across both consumer and commercial audiences."
+            "Across quarterly evergreen refreshes through 2023, I carried the campaign look into digital display suites, local press and B2B branch-opening print ads, and community social contests, keeping recognition sharp across consumer and commercial audiences."
           ],
           "media": [
             {
@@ -2136,12 +2240,12 @@
       },
       "objective": "New Jersey personal trainer Megan Smith needed a warm, welcoming website for In Good Company that replaces intimidating gym clichés with clear 1-on-1 training inquiries, founder credibility, and room to grow into group classes and workshops.",
       "intro": [
-        "I designed and built the website for In Good Company Strength & Wellness through Edgar, shaping a calm editorial identity around warm sand and forest tones, expressive serif typography, and arched portrait framing.",
-        "The experience is structured around personal connection first—leading visitors smoothly from Megan's story and credentials into 1-on-1 in-home training, future strength and women's self-defense workshops, and a tailored inquiry flow, with modular shop and scheduling capabilities ready to switch on as the business expands."
+        "I designed and built the website for In Good Company Strength & Wellness through Edgar, shaping a calm editorial direction around warm sand and forest tones, expressive serif typography, and arched portrait framing.",
+        "The site puts personal connection first, leading visitors from Megan's story and credentials into 1-on-1 in-home training, future strength and women's self-defense workshops, and a tailored inquiry flow, with modular shop and scheduling ready to turn on as she expands."
       ],
       "contribution": {
         "role": "Principal Creative Technologist & Web Developer (Edgar)",
-        "summary": "Designed and built a warm editorial studio website for In Good Company, uniting inquiry-first 1-on-1 training positioning, founder storytelling, and modular commerce and scheduling readiness.",
+        "summary": "Designed and built a warm editorial website for In Good Company, pairing Megan's story and inquiry-first 1-on-1 training with modular shop and scheduling tools ready for future classes.",
         "responsibilities": [
           "Visual direction, palette, typography, and editorial page composition",
           "Responsive custom build with smooth scroll cadence and clear program hierarchy",
@@ -2165,20 +2269,7 @@
           "Cloudflare Workers"
         ]
       },
-      "results": [
-        {
-          "value": "Welcoming editorial identity",
-          "label": "Warm, approachable direction built to stand apart from generic gym sites"
-        },
-        {
-          "value": "Inquiry-first user journey",
-          "label": "Clear paths for 1-on-1 training, group classes, and self-defense workshops"
-        },
-        {
-          "value": "Ready to scale",
-          "label": "Modular class calendar and storefront built to activate as offerings launch"
-        }
-      ],
+      "results": [],
       "featuredMediaIds": [
         "igc-hero",
         "igc-founder-story",
@@ -2190,7 +2281,7 @@
           "id": "editorial-hero-and-founder-story",
           "title": "Warm editorial direction & founder story",
           "paragraphs": [
-            "Every visual detail—arched portrait crops, subtle wave linework, warm mineral neutrals, and calm serif headlines—was chosen to make strength training feel personal and approachable. Directly below the hero, Megan's story, credentials, and training philosophy build immediate trust."
+            "Arched portrait crops, subtle wave linework, warm sand tones, and calm serif headlines were chosen to make strength training feel personal and approachable. Right below the hero, Megan's story, credentials, and training philosophy build immediate trust."
           ],
           "media": [
             {
@@ -2219,7 +2310,7 @@
           "id": "programs-and-client-voices",
           "title": "Clear training hierarchy & client voices",
           "paragraphs": [
-            "Offerings are organized clearly so visitors immediately distinguish available 1-on-1 in-home training from upcoming Strength & Fitness classes and In Your Corner women's self-defense workshops—followed by high-contrast client testimonials."
+            "Offerings are organized clearly so visitors immediately distinguish available 1-on-1 in-home training from upcoming Strength & Fitness classes and In Your Corner women's self-defense workshops, followed by high-contrast client testimonials."
           ],
           "media": [
             {
@@ -2254,7 +2345,7 @@
             {
               "id": "igc-walkthrough",
               "type": "video",
-              "showOnHomepage": false,
+              "showOnHomepage": true,
               "src": "/case-studies/igc/walkthrough.mp4",
               "poster": "/case-studies/igc/walkthrough-poster.webp",
               "width": 1280,
@@ -2299,10 +2390,10 @@
         "width": 1600,
         "height": 789
       },
-      "objective": "Liberty Mutual Global Risk Solutions and its specialty subsidiary Ironshore needed crisp, authoritative B2B print, event, and digital advertising capable of communicating complex commercial, cyber, healthcare, and climate risks to brokers and enterprise executives.",
+      "objective": "Liberty Mutual Global Risk Solutions and its specialty subsidiary Ironshore needed crisp, clear B2B print, event, and digital advertising to explain complex commercial, cyber, healthcare, and climate risks to brokers and enterprise executives.",
       "intro": [
         "Between 2019 and 2022, I designed multi-format B2B campaigns and print collateral across Liberty Mutual Global Risk Solutions (GRS) and Ironshore (a Liberty Mutual Company).",
-        "The work bridged strict Fortune 100 brand governance with editorial clarity—ranging from custom illustrated and infographic spreads in Leader's Edge magazine to co-branded AI executive event invitations, specialty underwriting brochures, commemorative executive print booklets, and animated digital display suites."
+        "The work balanced strict Fortune 100 brand guidelines with readable editorial layouts, from custom illustrated spreads in Leader's Edge magazine to co-branded AI event invitations, specialty underwriting brochures, executive print booklets, and animated digital display suites."
       ],
       "contribution": {
         "role": "Art Director & Designer",
@@ -2333,12 +2424,8 @@
       },
       "results": [
         {
-          "value": "Fortune 100 Enterprise Standards",
-          "label": "Delivered across Liberty Mutual GRS and Ironshore specialty divisions (2019–2022)"
-        },
-        {
-          "value": "Print, Event & Digital Cohesion",
-          "label": "Trade spreads, executive collateral, and animated B2B display built on one system"
+          "value": "3-year enterprise partnership",
+          "label": "Ongoing B2B print, event, and digital campaigns across Liberty Mutual GRS and Ironshore (2019–2022)"
         }
       ],
       "featuredMediaIds": [
@@ -2352,7 +2439,7 @@
           "id": "liberty-mutual-grs-editorial-and-print",
           "title": "Global Risk Solutions editorial spreads & print",
           "paragraphs": [
-            "For Liberty Mutual Global Risk Solutions' 'All you need, all in one place' trade campaign in Leader's Edge, I designed quarterly two-page spreads that mapped interconnected business risks—from severe weather infrastructure failures to cyber threats and M&A litigation—through custom vector illustrations and structured callout grids."
+            "For Liberty Mutual Global Risk Solutions' 'All you need, all in one place' trade campaign in Leader's Edge, I designed quarterly two-page spreads mapping interconnected business risks, from severe weather failures to cyber threats and M&A litigation, with custom vector illustrations and structured callouts."
           ],
           "media": [
             {
@@ -2393,7 +2480,7 @@
               "alt": "Liberty Mutual Global Risk Solutions square print ad featuring the Statue of Liberty and unified brand architecture including Ironshore",
               "width": 1400,
               "height": 1400,
-              "caption": "Flagship Global Risk Solutions print ad uniting Liberty Mutual Insurance, Ironshore, Surety, GTS, and Specialty Markets."
+              "caption": "Flagship Global Risk Solutions print ad bringing together Liberty Mutual Insurance, Ironshore, Surety, GTS, and Specialty Markets."
             }
           ]
         },
@@ -2450,7 +2537,7 @@
           "id": "b2b-digital-and-animated-display",
           "title": "Static and animated B2B display campaigns",
           "paragraphs": [
-            "To keep B2B messaging sharp across trade publishers and broker portals, I produced static and animated 300x600 display suites for both Liberty Mutual Global Risk Solutions and Ironshore—pairing concise headlines, clean motion pacing, and unmistakable brand lockups."
+            "To keep B2B messaging sharp across trade publishers and broker portals, I produced static and animated 300x600 display suites for Liberty Mutual Global Risk Solutions and Ironshore, pairing concise headlines with clean motion and clear brand lockups."
           ],
           "media": [
             {
@@ -2579,7 +2666,7 @@
           "id": "renewed-website-and-brand",
           "title": "Website design for custom gyms",
           "paragraphs": [
-            "I helped design the website as part of the brand's shift toward custom home and commercial gym projects, later extending that direction into 2022 commercial-pivot page wireframes positioning Gym Source as a national B2B fitness-center specialist. Our team collaborated with a development partner on a custom WordPress build supporting commercial consultations and wholesale equipment catalogs."
+            "I helped design the website around Gym Source's shift toward custom home and commercial gyms, collaborating with a development partner on the WordPress build and later drafting 2022 commercial-pivot wireframes for B2B consultations and wholesale equipment."
           ],
           "media": [
             {
@@ -2637,7 +2724,7 @@
           "id": "hard-hitting-ad-campaigns",
           "title": "Campaign creative across formats",
           "paragraphs": [
-            "I designed visual and interactive campaign assets across HTML5 display suites, animated social video banners, print, and email—connecting the commercial spots and regional showroom messaging into a high-contrast digital system."
+            "I designed visual and interactive campaign assets across HTML5 display suites, animated social video banners, print, and email, connecting the commercial spots and regional showroom messaging into one high-contrast digital rollout."
           ],
           "media": [
             {
@@ -2760,14 +2847,14 @@
         "width": 1600,
         "height": 900
       },
-      "objective": "Jersey City fine-line and micro-realism tattoo artist Kat Vargas needed a faster, cleaner portfolio to replace her existing Wix site—putting delicate tattoo photography front and center while clarifying booking windows and aftercare.",
+      "objective": "Jersey City fine-line and micro-realism tattoo artist Kat Vargas needed a faster, cleaner portfolio to replace her Wix site. Currently in the final stretch of migrating off Wix, the new build puts her tattoo photography first and clarifies booking windows and aftercare.",
       "intro": [
-        "I designed and built a bespoke portfolio, booking guide, and aftercare experience for Kat Vargas (WoahKat) through Edgar. While her public site is currently finishing its transition off Wix, this custom build establishes a sharper, faster home for her work.",
-        "Bold condensed display typography contrasts with delicate fine-line tattoo photography, guiding prospective clients seamlessly from categorized galleries into clear seasonal booking windows, studio referral notes, and easy-to-read aftercare instructions."
+        "I designed and built a custom portfolio, booking guide, and aftercare experience for Kat Vargas (WoahKat) through Edgar. While her public site is currently finishing its transition off Wix, this custom build establishes a sharper, faster home for her work.",
+        "Bold condensed display typography contrasts with delicate fine-line tattoo photography, guiding prospective clients cleanly from categorized galleries into clear seasonal booking windows, studio referral notes, and easy-to-read aftercare instructions."
       ],
       "contribution": {
         "role": "Principal Creative Technologist & Web Developer (Edgar)",
-        "summary": "Designed and engineered a fast, photography-first tattoo portfolio, booking guide, and aftercare site for Kat Vargas as a custom upgrade from Wix.",
+        "summary": "Designed and built a fast, photography-first tattoo portfolio, booking guide, and aftercare site for Kat Vargas, currently migrating over from Wix.",
         "responsibilities": [
           "Editorial layout direction pairing condensed display type with delicate fine-line photography",
           "Categorized, responsive tattoo galleries designed for fast mobile and desktop browsing",
@@ -2778,9 +2865,9 @@
           "Kat Vargas (Tattoo artist, WoahKat)"
         ],
         "deliverables": [
-          "Custom tattoo portfolio and categorized gallery system",
+          "Custom tattoo portfolio and categorized galleries (migration from Wix in progress)",
           "Artist bio, booking window cards, and inquiry handoff",
-          "Readable tattoo aftercare guide (migration from Wix in progress)"
+          "Readable tattoo aftercare guide"
         ],
         "tools": [
           "SolidJS / SolidStart",
@@ -2789,20 +2876,7 @@
           "Cloudflare Workers"
         ]
       },
-      "results": [
-        {
-          "value": "Photography-first gallery",
-          "label": "Clean categorized browsing built for delicate fine-line detail"
-        },
-        {
-          "value": "Clear booking & aftercare",
-          "label": "Transparent seasonal booking windows and client care guidance"
-        },
-        {
-          "value": "Wix-to-custom migration",
-          "label": "Faster, leaner replacement currently transitioning to live launch"
-        }
-      ],
+      "results": [],
       "featuredMediaIds": [
         "woahkat-cover-plate",
         "woahkat-gallery",
@@ -2813,7 +2887,7 @@
           "id": "hero-and-site-walkthrough",
           "title": "Editorial hero & focused portfolio flow",
           "paragraphs": [
-            "The homepage opens with Kat's monochrome studio backdrop, condensed headline typography, and an immediate Book Now path before flowing straight into Selected Work—paired with a subtle background motion toggle for visitors who prefer still browsing."
+            "The homepage opens with Kat's monochrome studio backdrop, condensed headline typography, and an immediate Book Now path before flowing straight into Selected Work, paired with a subtle background motion toggle for visitors who prefer still browsing."
           ],
           "media": [
             {
@@ -2829,13 +2903,13 @@
             {
               "id": "woahkat-walkthrough",
               "type": "video",
-              "showOnHomepage": false,
+              "showOnHomepage": true,
               "src": "/case-studies/woahkat/walkthrough.mp4",
               "poster": "/case-studies/woahkat/walkthrough-poster.webp",
               "width": 1280,
               "height": 720,
               "alt": "Scroll walkthrough of the WoahKat custom portfolio showing selected work and booking sections",
-              "caption": "Full-page walkthrough of the custom build replacing Kat's legacy Wix site."
+              "caption": "Full-page walkthrough of the custom build in progress to replace Kat's legacy Wix site."
             }
           ]
         },
@@ -2891,9 +2965,9 @@
         "Video Editing"
       ],
       "publishedAt": "2025-12-02",
-      "updatedAt": "2026-12-17",
+      "updatedAt": "2026-12-19",
       "visibility": "public",
-      "videoPlacement": "end",
+      "videoPlacement": "top",
       "client": {
         "name": "Bahlsen",
         "logo": {
@@ -2916,7 +2990,7 @@
       "objective": "Bahlsen wanted to introduce more U.S. shoppers to its biscuits through a playful digital campaign. The work later had to adapt to changes in everyday life during COVID lockdowns.",
       "intro": [
         "I edited commercial spots and designed supporting digital assets around the playful premise of hiding favorite biscuits at home. When COVID shifted everyday routines right after filming, I adapted the commercial edits and digital creative to support a lockdown audience alongside a student short-film competition.",
-        "As Bahlsen expanded its U.S. digital footprint into 2022, I also produced playful stop-motion TikTok studio videos and retail social campaigns for Choco Leibniz and Waffeletten—extending the brand's witty voice across short-form video and grocery retail."
+        "As Bahlsen expanded its U.S. digital footprint into 2022, I also produced playful stop-motion TikTok studio videos and retail social campaigns for Choco Leibniz and Waffeletten, extending the brand's witty voice across short-form video and grocery retail."
       ],
       "contribution": {
         "role": "Art Director & Video Editor",
@@ -2994,7 +3068,7 @@
               "type": "image",
               "showOnHomepage": false,
               "src": "https://cdn.mikeangelo.art/bahlsen-secret-stash/keypoint-media/ba-stash-bts-counter.png",
-              "alt": "Bahlsen Secret Stash behind the scenes",
+              "alt": "Behind-the-scenes set photo from the Bahlsen Secret Stash commercial shoot",
               "width": 1244,
               "height": 829
             },
@@ -3003,7 +3077,7 @@
               "type": "video",
               "showOnHomepage": false,
               "src": "https://cdn.mikeangelo.art/bahlsen-secret-stash/keypoint-media/ba-screen.mp4",
-              "alt": "Bahlsen Secret Stash behind the scenes"
+              "alt": "Behind-the-scenes monitor playback clip from the Bahlsen Secret Stash shoot"
             }
           ]
         },
@@ -3037,7 +3111,7 @@
           "id": "organic-social-media-content",
           "title": "Social design, TikTok stop-motion & retail campaigns",
           "paragraphs": [
-            "I designed digital and social creative supporting both the initial paid campaign and Bahlsen's subsequent U.S. TikTok channel launch—producing hands-on biscuit stop-motion shorts alongside retail-specific social suites for Publix and customer-submitted hiding-spot content."
+            "I designed digital and social creative supporting both the initial paid campaign and Bahlsen's U.S. TikTok launch, producing hands-on biscuit stop-motion shorts alongside retail social suites for Publix and customer-submitted hiding-spot posts."
           ],
           "media": [
             {
@@ -3134,7 +3208,7 @@
         "Print Design"
       ],
       "publishedAt": "2025-12-02",
-      "updatedAt": "2026-12-17",
+      "updatedAt": "2026-12-19",
       "visibility": "public",
       "videoPlacement": "end",
       "client": {
@@ -3156,7 +3230,7 @@
         "width": 1440,
         "height": 1080
       },
-      "objective": "Benzel-Busch wanted to show how specific Mercedes-Benz models fit real seasonal travel—turning regional road-trip guides into practical editorial content that connected destinations directly to vehicle features.",
+      "objective": "Benzel-Busch wanted to show how specific Mercedes-Benz models fit real seasonal travel, turning regional road-trip guides into practical editorial content that linked destinations directly to vehicle features.",
       "intro": [
         "I designed materials for a seasonal road-trip campaign that paired travel inspiration with the practical features of Mercedes-Benz models. Downloadable guides gave customers useful destination ideas, while banners and social creative connected the travel stories to the dealership's offer."
       ],
@@ -3204,7 +3278,7 @@
           "id": "planning-the-road-trips",
           "title": "Designing the seasonal guides",
           "paragraphs": [
-            "The team researched seasonal destinations, attractions, accommodations and local recommendations for downloadable road-trip guides. I designed the guides, connecting that travel content to Benzel-Busch's advertising."
+            "The team researched seasonal destinations, attractions, accommodations, and local recommendations for downloadable road-trip guides. I designed the guides, connecting that travel content to Benzel-Busch's advertising."
           ],
           "media": [
             {
@@ -3212,7 +3286,7 @@
               "type": "image",
               "showOnHomepage": true,
               "src": "https://cdn.mikeangelo.art/benzel-busch-seasonal-road-trip-series/keypoint-media/bb-rehoboth-beach.png",
-              "alt": "Seasonal road trip planning and destination guide visuals",
+              "alt": "Benzel-Busch downloadable road-trip guide layout for Rehoboth Beach",
               "width": 842,
               "height": 1089
             },
@@ -3221,7 +3295,7 @@
               "type": "image",
               "showOnHomepage": true,
               "src": "https://cdn.mikeangelo.art/benzel-busch-seasonal-road-trip-series/keypoint-media/bb-finger-lakes.png",
-              "alt": "Seasonal road trip planning and destination guide visuals",
+              "alt": "Benzel-Busch downloadable road-trip guide layout for the Finger Lakes",
               "width": 842,
               "height": 1089
             }
@@ -3239,7 +3313,7 @@
               "type": "image",
               "showOnHomepage": true,
               "src": "https://cdn.mikeangelo.art/benzel-busch-seasonal-road-trip-series/keypoint-media/bb-roadtrip-1.png",
-              "alt": "Mercedes-Benz vehicle feature highlights for road trips",
+              "alt": "Mercedes-Benz road-trip campaign ad pairing destination travel with vehicle features",
               "width": 625,
               "height": 746
             },
@@ -3248,7 +3322,7 @@
               "type": "image",
               "showOnHomepage": true,
               "src": "https://cdn.mikeangelo.art/benzel-busch-seasonal-road-trip-series/keypoint-media/bb-roadtrip-2.png",
-              "alt": "Mercedes-Benz vehicle feature highlights for road trips",
+              "alt": "Seasonal Mercedes-Benz digital ad highlighting road-trip capability and comfort",
               "width": 625,
               "height": 474
             }
@@ -3320,11 +3394,11 @@
       },
       "objective": "Personal trainer Michael Blauner was expanding into at-home training, 50+ wellness, and GLP-1 fitness programs and needed a refreshed brand, service pages, and local campaign materials to drive consultations.",
       "intro": [
-        "I worked with the founder to develop strategies for new services, then used updated photography and brand assets to redesign the website and supporting materials. Dedicated service pages, an FAQ and a consultation form gave prospective clients a clearer path to inquiry. Social campaigns and direct mail supported the launch over six months."
+        "I worked with the founder to develop strategies for new services, then used updated photography and brand assets to redesign the website and supporting materials. Dedicated service pages, an FAQ, and a consultation form gave prospective clients a clearer path to inquiry. Social campaigns and direct mail supported the launch over six months."
       ],
       "contribution": {
         "role": "Designer",
-        "summary": "Partnered directly with the founder to refresh Blauner Fitness's visual identity, service website pages, digital flyers, paid social campaign, and direct mailers.",
+        "summary": "Partnered directly with the founder to refresh Blauner Fitness's brand creative, service website pages, digital flyers, paid social campaign, and direct mailers.",
         "responsibilities": [
           "Collaborative campaign strategy",
           "Brand and promotional design",
@@ -3355,8 +3429,8 @@
         "type": "video",
         "src": "https://cdn.mikeangelo.art/blauner-fitness-fuel-your-fitness-fire/pfmb-main.mp4",
         "alt": "Blauner Fitness campaign video highlighting at-home personal training services",
-        "title": "Main",
-        "caption": "Primary campaign video introducing Blauner Fitness’ new at-home and GLP-1 focused training services",
+        "title": "Fuel Your Fitness Fire",
+        "caption": "Primary campaign video introducing Blauner Fitness's new at-home and GLP-1 focused training services.",
         "client": "Blauner Fitness"
       },
       "featuredMediaIds": [
@@ -3399,7 +3473,7 @@
           "id": "website-and-landing-designs",
           "title": "Website refresh & digital service collateral",
           "paragraphs": [
-            "Using fresh photography and updated brand assets, I refreshed Blauner Fitness's website with breakout service pages, an FAQ section, and a consultation form—paired with digital service flyers tailored to residential communities and 50+ fitness programs."
+            "Using fresh photography and updated brand assets, I refreshed Blauner Fitness's website with breakout service pages, an FAQ section, and a consultation form, paired with digital flyers for residential communities and 50+ fitness programs."
           ],
           "media": [
             {
@@ -3462,7 +3536,7 @@
       "presentation": "featured",
       "title": "Cruio",
       "category": "Visual Workspace",
-      "summary": "A spatial canvas where creative teams and AI coding agents work from the same visual brief—combining specs, diagrams, sketches, and pinned design reviews across sessions.",
+      "summary": "A spatial canvas where creative teams and AI coding agents work from the same visual brief, combining specs, diagrams, sketches, and pinned design reviews across sessions.",
       "status": "Demo on request",
       "stack": [
         "MCP",
@@ -3473,7 +3547,7 @@
         "Markdown"
       ],
       "highlights": [
-        "Infinite multi-board canvas uniting Markdown spec cards, sticky notes, flowcharts, freehand ink, and pinned image feedback",
+        "Infinite multi-board canvas combining Markdown spec cards, sticky notes, flowcharts, freehand ink, and pinned image feedback",
         "Built-in AI agent integration lets coding assistants read boards, draft diagrams, attach screenshots, and reply on review threads",
         "Organizes multi-project workspaces locally with live board previews, tags, and team access controls"
       ],
@@ -3537,7 +3611,7 @@
           "id": "cruio-projects",
           "title": "Multi-project directory",
           "caption": "Organize client and internal projects across workspaces with status tags, board counts, and instant search.",
-          "alt": "Cruio light-mode Projects directory for Studio Workspace showing four project cards — Operational (EGG001), Edgar Publishing Engine, NetWatch Triage Pipeline, and Jam-Ear DSP Visualizer — with entity labels and a unified filter toolbar",
+          "alt": "Cruio light-mode Projects directory for Studio Workspace showing four project cards (Operational (EGG001), Edgar Publishing Engine, NetWatch Triage Pipeline, and Jam-Ear DSP Visualizer) with entity labels and a filter toolbar",
           "type": "image",
           "src": "/projects/cruio/projects.webp",
           "width": 1024,
@@ -3551,7 +3625,7 @@
       "presentation": "featured",
       "title": "Edgar Dashboard",
       "category": "Studio & Client Platform",
-      "summary": "The custom operations hub and client portal behind Edgar—bringing project deliverables, time tracking, invoicing, site analytics, and self-serve website publishing into one calm workspace.",
+      "summary": "The custom operations hub and client portal behind Edgar, bringing project deliverables, time tracking, invoicing, site analytics, and self-serve website publishing into one calm workspace.",
       "status": "Internal only",
       "stack": [
         "SolidJS",
@@ -3564,7 +3638,7 @@
       ],
       "highlights": [
         "Self-serve client publishing lets clients edit site content, upload media, and push updates live without waiting on developer handoffs",
-        "Unifies studio deliverables, time tracking, invoicing, and first-party site analytics behind strict client-scoped permissions",
+        "Brings together studio deliverables, time tracking, invoicing, and first-party site analytics behind strict client-scoped permissions",
         "Designed around a calm dark-and-light interface system with crisp geometric iconography and fast, uncluttered views"
       ],
       "architecture": {
@@ -3609,7 +3683,7 @@
           "title": "Self-serve publishing",
           "caption": "Split-pane content editor letting clients revise pages and publish live site updates without developer handoffs.",
           "src": "/projects/edgar-dashboard/publishing.webp",
-          "alt": "Edgar Dashboard Direct-R2 publishing workbench editing a published study guide in a synthetic demo workspace with verified revision badge and draft controls",
+          "alt": "Edgar Dashboard self-serve publishing workbench editing a published study guide in a demo workspace with verified revision badge and draft controls",
           "width": 1440,
           "height": 900
         },
@@ -3641,7 +3715,7 @@
       "title": "Solobook",
       "category": "Publishing & Book Studio",
       "presentation": "featured",
-      "summary": "A writing and typesetting studio that turns plain Markdown manuscripts into designed web editions, print-ready PDFs, and EPUB books—with live preview and AI editing support.",
+      "summary": "A writing and typesetting studio that turns plain Markdown manuscripts into designed web editions, print-ready PDFs, and EPUB books, with live preview and AI editing support.",
       "status": "Demo on request",
       "stack": [
         "SolidJS",
@@ -3656,7 +3730,7 @@
       "highlights": [
         "Split-pane writing studio with live book typography, syntax-highlighted code, math notation, Mermaid diagrams, and cross-links",
         "One-click publishing from a single manuscript into clean web editions, print-ready PDFs, EPUB 3 e-books, and archive bundles",
-        "Workspace-scoped AI tools sync edits directly into open drafts alongside private workspaces, demo sandboxes, and opt-in public links"
+        "AI editing tools sync changes straight into open drafts, alongside private workspaces, demo sandboxes, and opt-in public links"
       ],
       "architecture": {
         "title": "Manuscript Authoring & Multi-Format Export Flow",
@@ -3732,7 +3806,7 @@
       "title": "GenJam",
       "category": "AI Jam Rig & Audio Visualizer",
       "presentation": "featured",
-      "summary": "A desktop guitar jam rack styled like 19-inch studio hardware—generating a live AI backing band as you play alongside a phosphor oscilloscope, ASCII visualizer, and glitch-art deck.",
+      "summary": "A desktop guitar jam rack styled like 19-inch studio hardware, generating a live AI backing band as you play alongside a phosphor oscilloscope, ASCII visualizer, and glitch-art deck.",
       "status": "Open source",
       "stack": [
         "C++",
@@ -3819,7 +3893,7 @@
       "presentation": "featured",
       "title": "NetWatch",
       "category": "Network & AI Triage Tool",
-      "summary": "A live desktop network monitor with an AI investigation assistant—mapping active connections by app, flagging unusual traffic, and explaining what's happening in plain language.",
+      "summary": "A live desktop network monitor with an AI investigation assistant that maps active connections by app, flags unusual traffic, and explains what's happening in plain language.",
       "status": "Open source",
       "stack": [
         "Rust",
@@ -3917,7 +3991,7 @@
       ],
       "highlights": [
         "Shares GPU memory across multiple computers on a home network to run larger local AI models",
-        "Pairs distributed model orchestration with a calm, focused chat and agent workspace"
+        "Pairs multi-machine model routing with a calm, focused chat and agent workspace"
       ],
       "architecture": {
         "title": "Home-Network Distributed AI Flow",

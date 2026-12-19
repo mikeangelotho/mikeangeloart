@@ -88,35 +88,35 @@ export const siteContent: SiteContent = {
   github: "https://github.com/mikeangelotho",
   resumeUrl: "/resume.pdf",
   description:
-    "Creative Technologist and Art Director in New Jersey and New York, uniting brand identity, multi-channel campaigns, motion, and custom web design and development.",
+    "Creative Technologist and Art Director in New Jersey and New York, building brand creative, engaging web experiences, video and motion, and memorable social content.",
   ogImage: "https://cdn.mikeangelo.art/og-default.png",
   homePage: {
     introSummary:
-      "I direct brand systems, campaigns, and motion—and design and build custom websites, creative tools, and AI workflows from concept to launch.",
+      "I use design and technology to solve hard problems creatively, building brand creative, engaging web experiences, and memorable social content. Outside of client work, I like tinkering with AI systems and software.",
     projectsIntro:
-      "Creative tools, visual workspaces, studio platforms, and local AI builds—designed and coded from the ground up.",
+      "Creative tools, visual workspaces, studio platforms, and local AI builds, designed and coded from the ground up.",
     contactIntro:
-      "Open to joining a dedicated full-time Creative Technologist, Art Director, or Interactive Design team across NYC, NJ, and Remote—as well as select client web projects.",
+      "Open to joining a dedicated full-time Creative Technologist, Art Director, or Interactive Design team across NYC, NJ, and Remote, as well as select client web projects.",
   },
   workPage: {
     title: "Work",
     description:
-      "Explore client case studies by Mike Angelo across brand direction, integrated campaigns, web design & development, motion, and interactive media.",
+      "Explore client case studies by Mike Angelo across brand creative, multi-channel campaigns, web design & development, motion, and social content.",
     intro:
-      "Selected client case studies spanning brand identity, multi-channel campaigns, motion, and bespoke websites—from agency accounts to independent client builds.",
+      "Selected client case studies spanning brand creative, multi-channel campaigns, video and motion, and custom websites, from agency accounts to independent client builds.",
   },
   aboutPage: {
     description:
-      "Mike Angelo (Michael DiTomasso) is a Creative Technologist and Art Director in New Jersey and New York, bridging brand identity, campaigns, motion, and custom web development.",
+      "Mike Angelo (Michael DiTomasso) is a Creative Technologist and Art Director in New Jersey and New York, building brand creative, campaigns, video and motion, and custom web experiences.",
     intro:
-      "I’m Mike Angelo (Michael DiTomasso), a Creative Technologist and Art Director based in New Jersey. I bridge brand direction, campaign design, motion, and custom web development—taking ideas from concept and Figma all the way through live websites, interactive tools, and finished films. I’m currently open to joining a dedicated full-time Creative Technologist or Art Director team across NYC, NJ, and Remote.",
+      "I’m Mike Angelo (Michael DiTomasso), a Creative Technologist and Art Director based in New Jersey. I use design and technology to solve hard problems creatively across brand creative, engaging web experiences, video and motion, and memorable social content. Outside of client work, I like tinkering with AI systems and software. I’m currently open to joining a dedicated full-time Creative Technologist or Art Director team across NYC, NJ, and Remote.",
     sections: [
       {
         id: "how-i-work",
         title: "How I Work",
         paragraphs: [
-          "My work spans automotive, food, fitness, wellness, enterprise insurance, financial services, and independent client websites. I direct brand systems and multi-channel campaigns, edit commercial and social video, craft motion graphics, and design and build custom websites and creative tools.",
-          "I like projects where one idea has to hold up across every medium—from print and motion to live events, interactive web apps, and local AI workflows. Moving fluently between Figma, Adobe Creative Cloud, and code keeps creative intent intact all the way through shipping.",
+          "My work spans automotive, food, fitness, wellness, enterprise insurance, financial services, and independent client websites. I develop brand creative and multi-channel campaigns, edit commercial and social video, build motion graphics, and design and build custom websites and creative tools.",
+          "I like projects where one idea has to hold up across every medium, from print and motion to live events, interactive web apps, and AI tools. Moving fluently between Figma, Adobe Creative Cloud, and code keeps creative intent intact all the way through shipping.",
         ],
       },
       {
@@ -137,10 +137,10 @@ export const siteContent: SiteContent = {
         location: "New Jersey · Remote",
         context: "Independent client practice",
         summary:
-          "Independent design and development practice delivering custom brand identities, editorial client websites, and self-serve publishing tools.",
+          "Independent design and development practice building custom client websites, visual direction, and self-serve publishing tools.",
         highlights: [
-          "Designed and built the flagship Edgar studio site alongside custom client websites for Andrew Jay, Louka, Samantha (The Teaching BCBA), In Good Company, and WoahKat.",
-          "Built Edgar Dashboard—a custom studio operations hub and client portal uniting deliverables, invoicing, site analytics, and self-serve website publishing.",
+          "Designed and built the Edgar studio site alongside custom client websites for Andrew Jay, Louka, Samantha (The Teaching BCBA), In Good Company, and WoahKat.",
+          "Built Edgar Dashboard, a custom studio hub and client portal bringing deliverables, invoicing, site analytics, and self-serve publishing into one place.",
         ],
       },
       {
@@ -182,11 +182,11 @@ export const siteContent: SiteContent = {
         location: "Montclair, NJ",
         context: "Sister venture launched by Looney founders",
         summary:
-          "Built the founding brand identity, custom-extended web presence, and live A/V production infrastructure for Montclair’s wellness hub.",
+          "Shaped the founding brand creative, built the Squarespace site with a booking calendar and dynamic events, and ran live multi-camera A/V production for Montclair’s 15,000-sq-ft well-being space.",
         highlights: [
-          "Co-developed the brand identity system, signage, print collateral, and multi-channel launch creative.",
-          "Built and maintained the Squarespace site extended with custom scripts and interactive modules.",
-          "Engineered and operated live multi-camera A/V production and streaming for 10+ weekly events.",
+          "Co-developed the founding brand creative, studio wall graphics, signage, and launch creative.",
+          "Built and maintained the Squarespace site with a booking calendar, dynamic monthly events, and custom JavaScript modules like the six-pillar well-being wheel.",
+          "Set up and operated live multi-camera A/V and streaming workflows for 10+ weekly events, brand films, and partner recaps.",
         ],
       },
     ],
@@ -223,7 +223,7 @@ export const siteContent: SiteContent = {
         group: "Design & Motion",
         items: [
           "Art Direction",
-          "Brand Identity",
+          "Brand Creative",
           "Interactive & Campaign Design",
           "Design Systems",
           "Figma",
@@ -259,7 +259,7 @@ export const siteContent: SiteContent = {
     description:
       "Cruio, Edgar Dashboard, Solobook, GenJam, NetWatch, and Indigo: visual workspaces, studio publishing platforms, book design tools, AI audio rigs, and local AI software by Mike Angelo.",
     intro:
-      "Interactive workspaces, publishing tools, studio platforms, and local AI experiments—designed and built end to end.",
+      "Interactive workspaces, publishing tools, studio platforms, and local AI experiments, designed and built end to end.",
     projectsHeading: "Software & Creative Tech",
     supportingHeading: "Smaller Utilities",
     supportingDescription:

@@ -58,7 +58,7 @@ export default function ProjectPage() {
     <>
       <SEO
         title="Selected Work | Mike Angelo — Creative Technologist & Art Director"
-        description="Explore client case studies by Mike Angelo across brand direction, integrated campaigns, web design & development, motion, and interactive media."
+        description="Explore client case studies by Mike Angelo across brand creative, multi-channel campaigns, web design & development, motion, and social content."
         canonical="https://mikeangelo.art/projects"
         ogImage="https://cdn.mikeangelo.art/og-default.png"
         breadcrumbs={[
@@ -71,7 +71,7 @@ export default function ProjectPage() {
           "@type": "CollectionPage",
           name: "Selected Work",
           description:
-            "Client case studies spanning brand direction, integrated campaigns, web development, motion, and interactive media by Mike Angelo.",
+            "Client case studies spanning brand creative, multi-channel campaigns, web development, video and motion, and social content by Mike Angelo.",
           url: "https://mikeangelo.art/projects",
           mainEntity: {
             "@type": "ItemList",

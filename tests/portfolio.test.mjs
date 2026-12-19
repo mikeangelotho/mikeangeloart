@@ -13,11 +13,11 @@ test("published portfolio preserves the authored database order, copy and existi
   const original = freshDatabase();
   const portfolio = toPortfolio(parseContentDatabase(original));
   assert.deepEqual(portfolio.map((project) => project.slug), [
-    "edgar-studio",
     "loopwell-the-space-for-well-being",
-    "bahlsen-drone-drop-pop-up",
     "benzel-busch-mercedes-benz-marketing",
     "chubb-risk-engineering-center",
+    "edgar-studio",
+    "bahlsen-drone-drop-pop-up",
     "samantha-the-teaching-bcba",
     "andrewjay",
     "louka",
@@ -42,11 +42,11 @@ test("published portfolio preserves the authored database order, copy and existi
     assert.deepEqual(project.architecture, source.architecture);
     assert.deepEqual(project.liveUrl, source.liveUrl);
   }
-  assert.match(portfolio[0].caseStudy.summary, /flagship website/);
-  assert.match(portfolio[1].caseStudy.summary, /booking and membership website/);
-  assert.ok(portfolio[2].projectKeypoints.some((section) => section.title === "Digital and promotional design"));
-  assert.ok(portfolio[3].projectKeypoints.some((section) => section.title === "Commercial editing and motion"));
-  assert.ok(portfolio[4].projectKeypoints.some((section) => section.title === "Brand film editing & kinetic motion graphics"));
+  assert.match(portfolio[0].caseStudy.summary, /booking calendar and dynamic events/);
+  assert.ok(portfolio[1].projectKeypoints.some((section) => section.title === "Commercial editing and motion"));
+  assert.ok(portfolio[2].projectKeypoints.some((section) => section.title === "Brand film editing & kinetic motion graphics"));
+  assert.equal(portfolio[3].slug, "edgar-studio");
+  assert.ok(portfolio[4].projectKeypoints.some((section) => section.title === "Digital and promotional design"));
   assert.equal(portfolio[5].slug, "samantha-the-teaching-bcba");
   assert.match(portfolio[6].caseStudy.summary, /Stripe print shop/);
   assert.equal(portfolio[7].liveUrl?.href, "https://eyeamlouka.com/");
@@ -81,18 +81,22 @@ test("card summaries retain featured artwork without sending every project's wal
     assert.deepEqual(summary.liveUrl, full[index].liveUrl);
   }
   assert.ok(full[0].projectKeypoints.length > 0, "summary projection preserves the full detail data");
-  assert.ok(full[0].architecture && full[0].architecture.steps.length > 0, "full portfolio retains system architecture");
+  assert.ok(
+    full.some((project) => project.architecture && project.architecture.steps.length > 0),
+    "full portfolio retains system architecture",
+  );
 });
 
 test("hidden client projects are excluded from portfolio routes and sitemap entries", () => {
   const source = freshDatabase();
   const initialPublicCount = source.caseStudies.filter((project) => project.visibility === "public").length;
+  const hiddenSlug = source.caseStudies[0].slug;
   source.caseStudies[0].visibility = "hidden";
   const projects = toPortfolio(parseContentDatabase(source));
   assert.equal(projects.length, initialPublicCount - 1);
-  assert.ok(projects.every((project) => project.slug !== source.caseStudies[0].slug));
+  assert.ok(projects.every((project) => project.slug !== hiddenSlug));
   const xml = buildSitemap(projects);
-  assert.doesNotMatch(xml, /edgar-studio/);
+  assert.doesNotMatch(xml, new RegExp(hiddenSlug));
   assert.equal((xml.match(/<url>/g) ?? []).length, 4 + projects.length);
 });
 

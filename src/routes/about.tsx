@@ -219,16 +219,25 @@ export default function About() {
   let windowBodyRef!: HTMLDivElement;
 
   onSettled(() => {
-    if (!windowBodyRef) return;
-    return observeScrollReveals(
-      windowBodyRef.querySelectorAll<HTMLElement>("[data-reveal='section']"),
-      {
-        root: windowBodyRef,
-        rootMargin: "0px 0px -24px 0px",
-        staggerMs: 75,
-        animateInView: true,
-      },
-    );
+    document.documentElement.classList.add("about-page-lock");
+    const stopReveals = windowBodyRef
+      ? observeScrollReveals(
+          windowBodyRef.querySelectorAll<HTMLElement>(
+            "[data-reveal='section']",
+          ),
+          {
+            root: windowBodyRef,
+            rootMargin: "0px 0px -24px 0px",
+            staggerMs: 75,
+            animateInView: true,
+          },
+        )
+      : undefined;
+
+    return () => {
+      document.documentElement.classList.remove("about-page-lock");
+      stopReveals?.();
+    };
   });
 
   const aboutUrl = `${site.url.replace(/\/$/, "")}/about`;
@@ -268,12 +277,13 @@ export default function About() {
 
       <main
         id="main-content"
-        class="about-workspace relative flex h-dvh w-full flex-col overflow-hidden px-4 pt-[4.75rem] pb-[calc(0.75rem+env(safe-area-inset-bottom))] sm:px-6"
+        data-lenis-prevent
+        class="about-workspace fixed inset-0 z-0 flex w-full flex-col overflow-hidden overscroll-none px-4 pt-[4.75rem] pb-[calc(0.75rem+env(safe-area-inset-bottom))] sm:px-6"
       >
         {/* Consolidated full-width Linux window (max-w-7xl, ends cleanly above the taskbar; inner body scrolls) */}
         <article
           aria-labelledby="about-heading"
-          class="about-window is-active hero-enter mx-auto flex min-h-0 w-full max-w-7xl flex-1 flex-col overflow-hidden"
+          class="about-window is-active about-window-enter mx-auto flex min-h-0 w-full max-w-7xl flex-1 flex-col overflow-hidden"
         >
           {/* Quiet Linux window title bar */}
           <div class="about-window-title flex shrink-0 items-center justify-between gap-3 px-4 py-2.5 sm:px-5">
@@ -299,8 +309,9 @@ export default function About() {
             data-lenis-prevent
             tabindex={0}
             aria-label="About window content"
-            class="about-window-body flex min-h-0 flex-1 flex-col gap-10 overflow-y-auto overscroll-contain p-6 select-text focus-visible:outline-2 focus-visible:outline-offset-[-2px] sm:gap-12 sm:p-8 lg:p-10"
+            class="about-window-body min-h-0 flex-1 overflow-y-auto overflow-x-hidden overscroll-y-contain touch-pan-y select-text focus-visible:outline-2 focus-visible:outline-offset-[-2px]"
           >
+            <div class="flex flex-col gap-10 p-6 sm:gap-12 sm:p-8 lg:p-10">
             {/* Consolidated Bio */}
             <section
               aria-label={`About ${site.name}`}
@@ -334,17 +345,18 @@ export default function About() {
                 </p>
                 <div class="mt-1 flex flex-col gap-3 text-base leading-relaxed text-black/80 dark:text-white/80">
                   <p>
-                    Based in New Jersey, I bridge brand direction, multi-channel
-                    campaigns, motion, and production web engineering—taking
-                    ideas from Figma and Adobe Creative Cloud through SolidJS,
-                    TypeScript, Cloudflare, and live media.
+                    Based in New Jersey, I use design and technology to solve
+                    hard problems creatively across brand creative, engaging web
+                    experiences, video and motion, and memorable social content.
+                    I take projects from early concept through SolidJS,
+                    TypeScript, Cloudflare, and live production.
                   </p>
                   <p>
-                    Outside client work, I build spatial workspaces, audio
-                    visualizers, and local AI prototypes to explore how visuals
-                    and motion shape interactive software. Open to full-time
-                    Creative Technologist, Art Director, or Interactive Design
-                    roles across NYC, NJ, and Remote.
+                    Outside of client work, I like tinkering with AI systems and
+                    software, from spatial workspaces and audio visualizers to
+                    local LLM prototypes. Open to full-time Creative
+                    Technologist, Art Director, or Interactive Design roles
+                    across NYC, NJ, and Remote.
                   </p>
                 </div>
               </div>
@@ -505,6 +517,7 @@ export default function About() {
                 </div>
               </div>
             </section>
+            </div>
           </div>
         </article>
 
@@ -515,7 +528,7 @@ export default function About() {
         >
           <div class="about-panel-bar flex max-w-full items-center p-1.5">
             <ul
-              class="flex items-center gap-1.5 overflow-x-auto sm:overflow-visible"
+              class="flex items-center gap-1.5 overflow-x-auto touch-pan-x sm:overflow-visible"
               style={{ "scrollbar-width": "none" }}
             >
               <For each={APP_STACK}>

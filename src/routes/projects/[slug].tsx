@@ -132,7 +132,11 @@ export default function ProjectPage() {
         {(p) => (
           <SEO
             title={`${p.title} | ${siteContent.name} — ${siteContent.role}`}
-            description={`${p.caseStudy?.summary || p.projectObjective} Explore the project, Mike Angelo's contribution and the reported results.`}
+            description={`${p.caseStudy?.summary || p.projectObjective} ${
+              p.results.length > 0
+                ? "Explore the project, Mike Angelo's contribution, and the reported results."
+                : "Explore the project and Mike Angelo's contribution."
+            }`}
             canonical={`https://mikeangelo.art/projects/${p.slug}`}
             ogImage={p.cover}
             ogType="article"

@@ -48,7 +48,7 @@ export function buildLlmsTxt(database) {
     `# ${markdownText(siteContent.name)}\n\n> ${markdownText(siteContent.description)}`,
     `## Pages\n\n${[
       markdownLink("Home", "/", `${siteContent.role} portfolio and selected visual work.`),
-      markdownLink("Portfolio", "/projects", "Client case studies in brand identity, campaigns, motion, and web design."),
+      markdownLink("Portfolio", "/projects", "Client case studies in brand creative, campaigns, motion, and web design."),
       markdownLink("About", "/about", siteContent.aboutPage.description),
       markdownLink(siteContent.personalPage.title, "/personal", siteContent.personalPage.description),
     ].join("\n")}`,

@@ -177,7 +177,9 @@ export default function LenisProvider(props: { children: JSX.Element }) {
       ({ deltaX, deltaY, event }) => {
         if (deltaX || deltaY) {
           cancelAnchorWait();
-          wakeRaf();
+          if (event.type === "wheel" || lenis.isScrolling === "smooth") {
+            wakeRaf();
+          }
         }
         if (
           event.ctrlKey ||

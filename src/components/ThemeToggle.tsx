@@ -6,11 +6,19 @@ export default function ThemeToggle(props: {
   showLabel?: boolean;
   class?: string;
 }) {
-  const [darkMode, setDarkMode] = createSignal(false);
+  const [darkMode, setDarkMode] = createSignal(true);
 
   onSettled(() => {
     const root = document.documentElement;
-    const syncTheme = () => setDarkMode(root.classList.contains("dark"));
+    const syncThemeColor = (dark: boolean) => {
+      const meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute("content", dark ? "#000000" : "#fafafa");
+    };
+    const syncTheme = () => {
+      const dark = root.classList.contains("dark");
+      setDarkMode(dark);
+      syncThemeColor(dark);
+    };
     syncTheme();
     const observer = new MutationObserver(syncTheme);
     observer.observe(root, { attributes: true, attributeFilter: ["class"] });

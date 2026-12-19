@@ -630,14 +630,14 @@ export function PersonalProjectCard(props: {
           }
         >
           <div class="mt-4">
-            <div class="flex flex-wrap items-center justify-between gap-x-5 gap-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-x-2 gap-y-2 sm:gap-x-5">
               <Show when={hasCollapsibleDetails()}>
                 <button
                   type="button"
                   aria-expanded={detailsOpen() ? "true" : "false"}
                   aria-controls={detailsId()}
                   onClick={() => setDetailsOpen((open) => !open)}
-                  class="group inline-flex min-h-11 cursor-pointer items-center gap-2 text-left text-base font-medium text-black/80 transition-colors duration-150 hover:text-black focus-visible:outline-2 focus-visible:outline-offset-4 dark:text-white/80 dark:hover:text-white"
+                  class="group inline-flex min-h-11 cursor-pointer items-center gap-1.5 text-left text-[0.8125rem] font-medium text-black/80 transition-colors duration-150 hover:text-black focus-visible:outline-2 focus-visible:outline-offset-4 dark:text-white/80 dark:hover:text-white sm:gap-2 sm:text-base"
                 >
                   <span class="eq-link">
                     {detailsOpen() ? "Hide details" : "Features & how it works"}
@@ -662,7 +662,7 @@ export function PersonalProjectCard(props: {
                       props.project.status === "Live demo coming soon"
                     }
                   >
-                    <span class="inline-flex min-h-11 items-center text-sm font-medium text-black/55 dark:text-white/55">
+                    <span class="inline-flex min-h-11 items-center text-[0.8125rem] font-medium text-black/55 dark:text-white/55 sm:text-sm">
                       {props.project.status === "Live demo coming soon"
                         ? "Live demo soon"
                         : "Internal only"}
@@ -683,7 +683,7 @@ export function PersonalProjectCard(props: {
                         href={link().href}
                         target={external() ? "_blank" : undefined}
                         rel={external() ? "noopener noreferrer" : undefined}
-                        class="group inline-flex min-h-11 items-center gap-2 text-base font-medium text-black transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 dark:text-white"
+                        class="group inline-flex min-h-11 items-center gap-1.5 text-[0.8125rem] font-medium text-black transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 dark:text-white sm:gap-2 sm:text-base"
                       >
                         <Show when={isGitHubLink(link().href)}>
                           <svg

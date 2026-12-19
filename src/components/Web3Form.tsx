@@ -50,7 +50,7 @@ export const Web3Form = (props: Web3FormProps = {}) => {
       const data = await response.json();
       if (!response.ok || !data.success) throw new Error("Submission failed");
       if (disposed) return;
-      setResult("Thanks — your message has been sent.");
+      setResult("Thanks, your message has been sent.");
       form.reset();
     } catch {
       if (disposed) return;

@@ -1,7 +1,6 @@
 import { createEffect, createMemo, createSignal, For, Show } from "solid-js";
 import { PortfolioCollection } from "~/types";
 import { observeScrollReveals } from "~/utils/scroll-reveal";
-import CardDitherGlow from "./CardDitherGlow";
 
 const TOP_ANCHORED_SLUGS = new Set([
   "samantha-the-teaching-bcba",
@@ -78,25 +77,21 @@ export function RelatedProjects(props: RelatedProjectsProps) {
             <For each={relatedProjects()}>
               {(project) => (
                 <article
-                  data-dither-trigger
                   class="group relative flex flex-col has-[a[data-card-link]:focus-visible]:outline-2 has-[a[data-card-link]:focus-visible]:outline-offset-4"
                 >
-                  <div class="dither-card relative z-0 aspect-16/10 w-full">
-                    <CardDitherGlow blend="normal" />
-                    <div class="absolute inset-0 z-2 overflow-hidden border border-black/15 bg-black/3 transition-colors group-hover:border-black/55 dark:border-white/15 dark:bg-white/3 dark:group-hover:border-white/55">
-                      <img
-                        src={project.cover}
-                        alt={project.coverAlt || project.title}
-                        width={project.coverWidth}
-                        height={project.coverHeight}
-                        class={`block h-full w-full object-cover ${
-                          TOP_ANCHORED_SLUGS.has(project.slug)
-                            ? "object-top"
-                            : ""
-                        }`}
-                        loading="lazy"
-                      />
-                    </div>
+                  <div class="relative z-0 aspect-16/10 w-full overflow-hidden border border-black/15 bg-black/3 shadow-[0_14px_34px_-14px_rgba(0,0,0,0.8)] transition-colors group-hover:border-black/55 dark:border-white/15 dark:bg-white/3 dark:group-hover:border-white/50">
+                    <img
+                      src={project.cover}
+                      alt={project.coverAlt || project.title}
+                      width={project.coverWidth}
+                      height={project.coverHeight}
+                      class={`absolute inset-0 block h-full w-full object-cover ${
+                        TOP_ANCHORED_SLUGS.has(project.slug)
+                          ? "object-top"
+                          : ""
+                      }`}
+                      loading="lazy"
+                    />
                   </div>
                   <div class="mt-4 flex flex-col gap-1">
                     <p class="type-label text-black/65 dark:text-white/65">

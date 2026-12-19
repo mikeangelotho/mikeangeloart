@@ -180,7 +180,7 @@ export default function ProjectFilters(props: {
           <Show when={open() === group.key}>
             <fieldset
               id={`${id}-${group.key}`}
-              class="absolute left-1/2 top-full z-30 mt-2 w-[min(calc(100vw-3rem),24rem)] -translate-x-1/2 border border-black/15 bg-white/95 p-2 backdrop-blur-md dark:border-white/15 dark:bg-black/95"
+              class="absolute left-1/2 top-full z-40 mt-2 w-[min(calc(100vw-2rem),24rem)] -translate-x-1/2 border border-black/20 bg-white p-2.5 shadow-[0_24px_56px_-12px_rgba(0,0,0,0.35)] dark:border-white/25 dark:bg-[#0a0a0a] dark:shadow-[0_28px_64px_-12px_rgba(0,0,0,0.92)]"
               data-lenis-prevent
             >
               <legend class="sr-only">Filter by {group.key === "discipline" ? "discipline" : "client"}</legend>

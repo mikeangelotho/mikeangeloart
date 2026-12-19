@@ -2,6 +2,7 @@ import { useLocation } from "@solidjs/router";
 import { createEffect, createSignal, onSettled } from "solid-js";
 import BackToTop from "~/components/BackToTop";
 import Icon from "~/components/Icon";
+import ThemeToggle from "~/components/ThemeToggle";
 import { siteContent } from "~/content/site-content";
 
 export default function Footer() {
@@ -73,19 +74,20 @@ export default function Footer() {
           : "pointer-events-none translate-y-full"
       }`}
     >
-      <div class="mx-auto flex w-full max-w-[100rem] items-center justify-between gap-2 px-6 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] text-black/75 dark:text-white/75 sm:gap-3 sm:py-3.5">
+      <div class="mx-auto flex w-full max-w-[100rem] items-center justify-between gap-2 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] text-black/75 dark:text-white/75 sm:gap-3 sm:px-6 sm:py-3.5">
         <span class="inline-flex min-h-11 items-center whitespace-nowrap text-xs tracking-wider text-black/65 dark:text-white/65">
           © 2026 {siteContent.name}
         </span>
 
         <div class="flex shrink-0 items-center justify-end gap-0.5 sm:gap-1.5">
-          <div class="flex items-center gap-1 text-black dark:text-white">
+          <div class="flex items-center gap-0.5 text-black dark:text-white sm:gap-1">
             <Icon name="linkedin" width={18} height={18} />
             <Icon name="github" width={18} height={18} />
+            <ThemeToggle />
           </div>
           <span
             aria-hidden="true"
-            class="mx-1 h-5 w-px bg-black/15 dark:bg-white/15 sm:mx-1.5"
+            class="mx-0.5 h-5 w-px bg-black/15 dark:bg-white/15 sm:mx-1.5"
           />
           <BackToTop />
         </div>

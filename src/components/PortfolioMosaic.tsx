@@ -25,14 +25,14 @@ export default function PortfolioMosaic(props: {
     <div
       ref={setGridEl}
       id="portfolio-mosaic"
-      class="portfolio-mosaic columns-2 gap-3 sm:gap-4 md:columns-3 xl:columns-4"
+      class="portfolio-mosaic columns-2 gap-1.5 sm:gap-2 md:columns-3 xl:columns-4"
     >
       <For each={props.items}>
         {(item) => (
           <a
             href={`/projects/${item.projectSlug}`}
             aria-label={`View ${item.projectTitle}: ${item.alt}`}
-            class="mosaic-tile group relative mb-3 block break-inside-avoid overflow-hidden border border-black/15 bg-black/3 transition-colors duration-200 hover:border-black/55 focus-visible:outline-2 focus-visible:outline-offset-4 dark:border-white/15 dark:bg-white/3 dark:hover:border-white/55 sm:mb-4 [&>picture]:block [&>picture]:w-full"
+            class="mosaic-tile group relative mb-1.5 block break-inside-avoid overflow-hidden border border-black/15 bg-black/3 transition-colors duration-200 hover:border-black/55 focus-visible:outline-2 focus-visible:outline-offset-4 dark:border-white/15 dark:bg-white/3 dark:hover:border-white/55 sm:mb-2 [&>picture]:block [&>picture]:w-full"
           >
             <MediaCluster
               src={item.src}
@@ -58,7 +58,7 @@ export default function PortfolioMosaic(props: {
                 </span>
               </div>
               <span class="inline-flex shrink-0 items-center justify-center bg-black px-2 py-1 font-mono text-[0.6875rem] font-semibold uppercase leading-none tracking-[0.08em] text-white dark:bg-white dark:text-black">
-                GO
+                VIEW
               </span>
             </div>
           </a>

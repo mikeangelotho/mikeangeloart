@@ -1,6 +1,5 @@
 import { Show } from "solid-js";
 import { PortfolioCollection } from "~/types";
-import CardDitherGlow from "./CardDitherGlow";
 import CardImageSlideshow, { buildProjectCardSlides } from "./CardImageSlideshow";
 
 const TOP_ANCHORED_SLUGS = new Set([
@@ -20,26 +19,22 @@ export function CollectionCell(props: {
 }) {
   return (
     <article
-      data-dither-trigger
       class={`cell-container group relative flex flex-col has-[a[data-card-link]:focus-visible]:outline-2 has-[a[data-card-link]:focus-visible]:outline-offset-4 ${
         !props.enableFull ? "w-72 shrink-0 md:w-96" : "w-full"
       }`}
     >
-      <div class="dither-card relative z-20 aspect-16/10 w-full">
-        <CardDitherGlow blend="normal" />
-        <div class="relative z-2 h-full w-full overflow-hidden border border-black/15 bg-neutral-100 transition-colors group-hover:border-black/55 dark:border-white/15 dark:bg-neutral-950 dark:group-hover:border-white/55">
-          <CardImageSlideshow
-            slides={buildProjectCardSlides(props.data, {
-              topAnchored: TOP_ANCHORED_SLUGS.has(props.data.slug),
-              maxSlides: 4,
-            })}
-            label={props.data.title}
-            href={`/projects/${props.data.slug}`}
-            staggerIndex={props.index ?? 0}
-            eagerFirst={(props.index ?? 99) < 2}
-            fetchPriorityFirst={(props.index ?? 99) === 0 ? "high" : undefined}
-          />
-        </div>
+      <div class="relative z-20 aspect-16/10 w-full overflow-hidden border border-black/15 bg-neutral-100 shadow-[0_16px_38px_-14px_rgba(0,0,0,0.8)] transition-colors group-hover:border-black/55 dark:border-white/15 dark:bg-neutral-950 dark:group-hover:border-white/50">
+        <CardImageSlideshow
+          slides={buildProjectCardSlides(props.data, {
+            topAnchored: TOP_ANCHORED_SLUGS.has(props.data.slug),
+            maxSlides: 4,
+          })}
+          label={props.data.title}
+          href={`/projects/${props.data.slug}`}
+          staggerIndex={props.index ?? 0}
+          eagerFirst={(props.index ?? 99) < 2}
+          fetchPriorityFirst={(props.index ?? 99) === 0 ? "high" : undefined}
+        />
       </div>
 
       <header class="mt-5 flex flex-col gap-1">

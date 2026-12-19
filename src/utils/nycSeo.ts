@@ -10,9 +10,9 @@ const services = [
       "Art direction for brands, integrated campaigns, and interactive digital experiences.",
   },
   {
-    name: "Brand Identity & Systems",
+    name: "Brand Creative & Visual Direction",
     description:
-      "Visual identities and modular design systems across print, motion, and digital touchpoints.",
+      "Brand creative, visual direction, and modular design systems across print, motion, and digital.",
   },
   {
     name: "Creative Technology & Web Development",
