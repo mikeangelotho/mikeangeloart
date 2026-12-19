@@ -1037,6 +1037,10 @@
         ]
       },
       "results": [],
+      "liveUrl": {
+        "label": "Visit 200edgar.com",
+        "href": "https://200edgar.com/"
+      },
       "architecture": {
         "title": "Interactive Studio Showcase & Motion Flow",
         "steps": [
