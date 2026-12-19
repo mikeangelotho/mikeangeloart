@@ -139,7 +139,12 @@ export default function ProjectPage() {
             }`}
             canonical={`https://mikeangelo.art/projects/${p.slug}`}
             ogImage={p.cover}
+            ogImageAlt={p.coverAlt || p.title}
+            ogImageWidth={p.coverWidth}
+            ogImageHeight={p.coverHeight}
             ogType="article"
+            publishedTime={p.dateAdded}
+            modifiedTime={p.lastModified}
             breadcrumbs={[
               { name: "Home", url: "https://mikeangelo.art" },
               { name: "Projects", url: "https://mikeangelo.art/projects" },
@@ -153,7 +158,7 @@ export default function ProjectPage() {
               "@type": "CreativeWork",
               name: p.title,
               description: p.projectObjective,
-              image: p.cover,
+              image: new URL(p.cover, siteContent.url).href,
               url: `https://mikeangelo.art/projects/${p.slug}`,
               creator: {
                 "@type": "Person",

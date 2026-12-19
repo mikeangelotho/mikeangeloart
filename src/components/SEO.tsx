@@ -9,7 +9,11 @@ interface SEOProps {
   canonical?: string;
   ogImage?: string;
   ogImageAlt?: string;
+  ogImageWidth?: number;
+  ogImageHeight?: number;
   ogType?: string;
+  publishedTime?: string;
+  modifiedTime?: string;
   noindex?: boolean;
   jsonLd?: Record<string, unknown>;
   breadcrumbs?: Array<{ name: string; url: string }>;
@@ -23,6 +27,15 @@ const defaultTitle = `${siteContent.name} | ${siteContent.role}`;
 const defaultDescription = siteContent.description;
 const siteName = `${siteContent.name} | ${siteContent.role}`;
 
+function inferImageMimeType(url: string): string | undefined {
+  const clean = url.split(/[?#]/)[0]?.toLowerCase() ?? "";
+  if (clean.endsWith(".png")) return "image/png";
+  if (clean.endsWith(".webp")) return "image/webp";
+  if (clean.endsWith(".jpg") || clean.endsWith(".jpeg")) return "image/jpeg";
+  if (clean.endsWith(".gif")) return "image/gif";
+  return undefined;
+}
+
 function serializeJsonLd(schema: Record<string, unknown>) {
   return JSON.stringify(schema)
     .replace(/</g, "\\u003c")
@@ -33,9 +46,17 @@ function serializeJsonLd(schema: Record<string, unknown>) {
 export default function SEO(props: SEOProps) {
   const title = () => props.title ?? defaultTitle;
   const description = () => props.description ?? defaultDescription;
+  const isDefaultImage = () =>
+    !props.ogImage || props.ogImage === siteContent.ogImage;
   const image = () =>
     new URL(props.ogImage || siteContent.ogImage, siteContent.url).href;
-  const imageAlt = () => props.ogImageAlt || title();
+  const imageAlt = () =>
+    props.ogImageAlt || (isDefaultImage() ? siteContent.ogImageAlt : title());
+  const imageWidth = () =>
+    props.ogImageWidth ?? (isDefaultImage() ? siteContent.ogImageWidth : undefined);
+  const imageHeight = () =>
+    props.ogImageHeight ?? (isDefaultImage() ? siteContent.ogImageHeight : undefined);
+  const imageType = () => inferImageMimeType(image());
   const robots = () =>
     props.noindex ? "noindex, follow" : "index, follow, max-image-preview:large";
 
@@ -62,7 +83,22 @@ export default function SEO(props: SEOProps) {
       <Meta property="og:title" content={title()} />
       <Meta property="og:description" content={description()} />
       <Meta property="og:image" content={image()} />
+      <Show when={imageType()}>
+        <Meta property="og:image:type" content={imageType()!} />
+      </Show>
+      <Show when={imageWidth()}>
+        <Meta property="og:image:width" content={String(imageWidth())} />
+      </Show>
+      <Show when={imageHeight()}>
+        <Meta property="og:image:height" content={String(imageHeight())} />
+      </Show>
       <Meta property="og:image:alt" content={imageAlt()} />
+      <Show when={props.ogType === "article" && props.publishedTime}>
+        <Meta property="article:published_time" content={props.publishedTime!} />
+      </Show>
+      <Show when={props.ogType === "article" && props.modifiedTime}>
+        <Meta property="article:modified_time" content={props.modifiedTime!} />
+      </Show>
       <Show when={props.canonical}>
         <Meta property="og:url" content={props.canonical!} />
       </Show>

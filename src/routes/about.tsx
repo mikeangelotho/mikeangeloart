@@ -252,6 +252,9 @@ export default function About() {
         description={site.aboutPage.description}
         canonical={aboutUrl}
         ogImage={site.ogImage}
+        ogImageAlt={site.ogImageAlt}
+        ogImageWidth={site.ogImageWidth}
+        ogImageHeight={site.ogImageHeight}
         breadcrumbs={[
           { name: "Home", url: site.url },
           { name: "About", url: aboutUrl },
@@ -259,19 +262,31 @@ export default function About() {
         organization={true}
         jsonLd={{
           "@context": "https://schema.org",
-          "@type": "Person",
-          name: site.name,
-          alternateName: site.legalName,
-          jobTitle: site.role,
-          email: `mailto:${site.email}`,
-          sameAs: [site.linkedin, site.github],
-          description: site.aboutPage.description,
-          url: aboutUrl,
-          alumniOf: {
-            "@type": "CollegeOrUniversity",
-            name: site.aboutPage.education.school,
-          },
-          knowsAbout,
+          "@graph": [
+            {
+              "@type": "ProfilePage",
+              "@id": `${aboutUrl}#profile`,
+              name: `About ${site.name}`,
+              description: site.aboutPage.description,
+              url: aboutUrl,
+              mainEntity: { "@id": `${site.url}/#person` },
+            },
+            {
+              "@type": "Person",
+              name: site.name,
+              alternateName: site.legalName,
+              jobTitle: site.role,
+              email: `mailto:${site.email}`,
+              sameAs: [site.linkedin, site.github],
+              description: site.aboutPage.description,
+              url: aboutUrl,
+              alumniOf: {
+                "@type": "CollegeOrUniversity",
+                name: site.aboutPage.education.school,
+              },
+              knowsAbout,
+            },
+          ],
         }}
       />
 

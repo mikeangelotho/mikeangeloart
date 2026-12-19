@@ -80,6 +80,7 @@ export function generateOrganization(): SchemaNode {
     name: `${siteContent.name} — ${siteContent.role}`,
     url: siteContent.url,
     logo: `${baseUrl}/favicon.svg`,
+    image: siteContent.ogImage,
     description: siteContent.description,
     founder: { "@id": PERSON_ID },
     sameAs: [siteContent.linkedin, siteContent.github],
@@ -140,26 +141,22 @@ export function buildSchemaGraph(options: SchemaGraphOptions): SchemaNode {
       continue;
     }
 
-    if (
-      node.creator &&
-      typeof node.creator === "object" &&
-      !Array.isArray(node.creator)
-    ) {
-      const creator = node.creator as SchemaNode;
-      if (
-        creator["@type"] === "Person" &&
-        !creator["@id"] &&
-        creator.name === siteContent.name
-      ) {
-        extraNodes.push({
-          ...node,
-          creator: { "@id": PERSON_ID },
-        });
-        continue;
+    let linkedNode = node;
+    for (const key of ["creator", "author"] as const) {
+      const ref = linkedNode[key];
+      if (ref && typeof ref === "object" && !Array.isArray(ref)) {
+        const person = ref as SchemaNode;
+        if (
+          person["@type"] === "Person" &&
+          !person["@id"] &&
+          person.name === siteContent.name
+        ) {
+          linkedNode = { ...linkedNode, [key]: { "@id": PERSON_ID } };
+        }
       }
     }
 
-    extraNodes.push(node);
+    extraNodes.push(linkedNode);
   }
 
   return {

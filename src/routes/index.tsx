@@ -323,8 +323,11 @@ export default function Home() {
       <SEO
         title={`${site.name} | ${site.role}`}
         description={site.description}
-        canonical={site.url}
+        canonical={`${site.url}/`}
         ogImage={site.ogImage}
+        ogImageAlt={site.ogImageAlt}
+        ogImageWidth={site.ogImageWidth}
+        ogImageHeight={site.ogImageHeight}
         localBusiness={true}
         jsonLd={{
           "@context": "https://schema.org",

@@ -47,6 +47,9 @@ export interface SiteContent {
   readonly resumeUrl: string;
   readonly description: string;
   readonly ogImage: string;
+  readonly ogImageAlt: string;
+  readonly ogImageWidth: number;
+  readonly ogImageHeight: number;
   readonly homePage: {
     readonly introSummary: string;
     readonly projectsIntro: string;
@@ -89,7 +92,11 @@ export const siteContent: SiteContent = {
   resumeUrl: "/resume.pdf",
   description:
     "Creative Technologist and Art Director in New Jersey and New York, building brand creative, engaging web experiences, video and motion, and memorable social content.",
-  ogImage: "https://cdn.mikeangelo.art/og-default.png",
+  ogImage: "https://mikeangelo.art/og-image.png",
+  ogImageAlt:
+    "Mike Angelo 3D dithered halftone monogram logo on a black canvas",
+  ogImageWidth: 1200,
+  ogImageHeight: 630,
   homePage: {
     introSummary:
       "I use design and technology to solve hard problems creatively, building brand creative, engaging web experiences, and memorable social content. Outside of client work, I like tinkering with AI systems and software.",

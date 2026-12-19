@@ -57,10 +57,13 @@ export default function ProjectPage() {
   return (
     <>
       <SEO
-        title="Selected Work | Mike Angelo — Creative Technologist & Art Director"
-        description="Explore client case studies by Mike Angelo across brand creative, multi-channel campaigns, web design & development, motion, and social content."
+        title={`Selected Work | ${siteContent.name} — ${siteContent.role}`}
+        description={siteContent.workPage.description}
         canonical="https://mikeangelo.art/projects"
-        ogImage="https://cdn.mikeangelo.art/og-default.png"
+        ogImage={siteContent.ogImage}
+        ogImageAlt={siteContent.ogImageAlt}
+        ogImageWidth={siteContent.ogImageWidth}
+        ogImageHeight={siteContent.ogImageHeight}
         breadcrumbs={[
           { name: "Home", url: "https://mikeangelo.art" },
           { name: "Projects", url: "https://mikeangelo.art/projects" },

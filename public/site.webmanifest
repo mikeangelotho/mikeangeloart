@@ -1,0 +1,21 @@
+{
+  "name": "Mike Angelo — Creative Technologist & Art Director",
+  "short_name": "Mike Angelo",
+  "description": "Creative Technologist and Art Director in New Jersey and New York, building brand creative, engaging web experiences, video and motion, and memorable social content.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#000000",
+  "theme_color": "#000000",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}

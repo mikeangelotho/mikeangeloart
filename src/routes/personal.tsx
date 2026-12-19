@@ -61,6 +61,9 @@ export default function PersonalProjects() {
         description={copy.description}
         canonical={pageUrl}
         ogImage={site.ogImage}
+        ogImageAlt={site.ogImageAlt}
+        ogImageWidth={site.ogImageWidth}
+        ogImageHeight={site.ogImageHeight}
         breadcrumbs={[
           { name: "Home", url: siteUrl },
           { name: copy.title, url: pageUrl },

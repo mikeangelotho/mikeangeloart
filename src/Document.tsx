@@ -31,7 +31,9 @@ export default function Document(props: { children?: JSX.Element }) {
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="color-scheme" content="dark light" />
         <meta name="theme-color" content="#000000" />
+        <meta name="apple-mobile-web-app-title" content="Mike Angelo" />
         <title>Mike Angelo | Creative Technologist &amp; Art Director</title>
+        <link rel="manifest" href="/site.webmanifest" />
         <link rel="describedby" href="/llms.txt" type="text/plain" />
         <link
           rel="preconnect"
