@@ -357,7 +357,6 @@ export default function Home() {
             "Motion Design",
             "3D Design",
             "GSAP",
-            "D3.js",
             "AI Workflows",
           ],
         }}

@@ -206,27 +206,6 @@ export const siteContent: SiteContent = {
     },
     skills: [
       {
-        group: "Web & Creative Tech",
-        items: [
-          "TypeScript",
-          "SolidJS / SolidStart",
-          "JavaScript",
-          "HTML5 / CSS3",
-          "Tailwind CSS",
-          "Cloudflare Workers / D1 / R2",
-          "Node.js",
-          "REST APIs",
-          "Three.js / WebGL",
-          "GSAP",
-          "D3.js",
-          "Playwright & axe-core",
-          "Squarespace (Custom JS)",
-          "WordPress",
-          "Rust",
-          "Git / GitHub",
-        ],
-      },
-      {
         group: "Design & Motion",
         items: [
           "Art Direction",
@@ -243,6 +222,25 @@ export const siteContent: SiteContent = {
           "HTML5 Rich Media",
           "Blender",
           "Godot",
+        ],
+      },
+      {
+        group: "Web & Creative Tech",
+        items: [
+          "TypeScript",
+          "SolidJS / SolidStart",
+          "JavaScript",
+          "HTML5 / CSS3",
+          "Tailwind CSS",
+          "Cloudflare Workers / D1 / R2",
+          "Node.js",
+          "REST APIs",
+          "Three.js / WebGL",
+          "GSAP",
+          "Playwright & axe-core",
+          "Squarespace (Custom JS)",
+          "WordPress",
+          "Git / GitHub",
         ],
       },
       {
