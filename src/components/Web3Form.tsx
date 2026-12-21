@@ -1,6 +1,17 @@
-import { createSignal, createUniqueId, onSettled, Show } from "solid-js";
+import { createSignal, createUniqueId, onSettled } from "solid-js";
 import ActionIcon from "~/components/ActionIcon";
 import { siteContent } from "~/content/site-content";
+import {
+  CONTACT_COOLDOWN_MS,
+  CONTACT_EMAIL_MAX_LENGTH,
+  CONTACT_MESSAGE_MAX_LENGTH,
+  CONTACT_MESSAGE_MIN_LENGTH,
+  CONTACT_MIN_FILL_MS,
+  CONTACT_REQUEST_TIMEOUT_MS,
+  isWeb3FormsSuccessPayload,
+  validateContactSubmission,
+  web3formsKey,
+} from "~/utils/contact-validation";
 
 const WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";
 
@@ -14,13 +25,18 @@ export const Web3Form = (props: Web3FormProps = {}) => {
   const [result, setResult] = createSignal("");
   const [isSubmitting, setIsSubmitting] = createSignal(false);
   const [hasError, setHasError] = createSignal(false);
-  const accessKey = () => props.accessKey?.trim() || undefined;
+  const accessKey = () => web3formsKey(props.accessKey);
   let request: AbortController | undefined;
   let disposed = false;
+  let mountedAt = 0;
+  let lastSubmittedAt = 0;
 
-  onSettled(() => () => {
-    disposed = true;
-    request?.abort();
+  onSettled(() => {
+    if (!mountedAt) mountedAt = Date.now();
+    return () => {
+      disposed = true;
+      request?.abort();
+    };
   });
 
   const onSubmit = async (
@@ -32,24 +48,67 @@ export const Web3Form = (props: Web3FormProps = {}) => {
     const form = event.currentTarget;
     if (!form.reportValidity()) return;
 
+    const rawForm = new FormData(form);
+    const validation = validateContactSubmission({
+      email: String(rawForm.get("email") ?? ""),
+      message: String(rawForm.get("message") ?? ""),
+      botcheck: rawForm.get("botcheck") !== null,
+    });
+
+    if (!validation.ok) {
+      if (validation.reason === "honeypot") {
+        setHasError(false);
+        setResult("Thanks, your message has been sent.");
+        form.reset();
+        return;
+      }
+      setHasError(true);
+      setResult(validation.error);
+      return;
+    }
+
+    const now = Date.now();
+    if (mountedAt > 0 && now - mountedAt < CONTACT_MIN_FILL_MS) {
+      setHasError(true);
+      setResult("Please take a moment to review your message before sending.");
+      return;
+    }
+    if (lastSubmittedAt > 0 && now - lastSubmittedAt < CONTACT_COOLDOWN_MS) {
+      setHasError(true);
+      setResult("Please wait a moment before sending another message.");
+      return;
+    }
+
     setIsSubmitting(true);
     setHasError(false);
     setResult("Sending your message…");
-    request = new AbortController();
-    const formData = new FormData(form);
-    formData.set("access_key", key);
+    const controller = new AbortController();
+    request = controller;
+    const timeoutId = window.setTimeout(
+      () => controller.abort(),
+      CONTACT_REQUEST_TIMEOUT_MS,
+    );
+
+    const payload = new FormData();
+    payload.set("access_key", key);
+    payload.set("email", validation.email);
+    payload.set("message", validation.message);
 
     try {
       const response = await fetch(WEB3FORMS_ENDPOINT, {
         method: "POST",
         credentials: "omit",
+        referrerPolicy: "strict-origin-when-cross-origin",
         headers: { Accept: "application/json" },
-        body: formData,
-        signal: request.signal,
+        body: payload,
+        signal: controller.signal,
       });
-      const data = await response.json();
-      if (!response.ok || !data.success) throw new Error("Submission failed");
+      const data: unknown = await response.json().catch(() => null);
+      if (!response.ok || !isWeb3FormsSuccessPayload(data)) {
+        throw new Error("Submission failed");
+      }
       if (disposed) return;
+      lastSubmittedAt = Date.now();
       setResult("Thanks, your message has been sent.");
       form.reset();
     } catch {
@@ -59,6 +118,8 @@ export const Web3Form = (props: Web3FormProps = {}) => {
         `Your message could not be sent. Please try again, or email ${siteContent.email}.`,
       );
     } finally {
+      window.clearTimeout(timeoutId);
+      if (request === controller) request = undefined;
       if (!disposed) setIsSubmitting(false);
     }
   };
@@ -71,21 +132,17 @@ export const Web3Form = (props: Web3FormProps = {}) => {
 
   return (
     <form
-      action={WEB3FORMS_ENDPOINT}
       method="post"
       onSubmit={onSubmit}
       aria-label="Contact Mike Angelo"
       aria-busy={isSubmitting() ? "true" : "false"}
       class="flex w-full flex-col gap-5"
     >
-      <Show when={accessKey()}>
-        {(key) => <input type="hidden" name="access_key" value={key()} />}
-      </Show>
-
       <input
         type="checkbox"
         name="botcheck"
         class="hidden"
+        style={{ display: "none" }}
         tabindex={-1}
         autocomplete="off"
         aria-hidden="true"
@@ -99,6 +156,9 @@ export const Web3Form = (props: Web3FormProps = {}) => {
           id={`${fieldId}-email`}
           name="email"
           type="email"
+          inputmode="email"
+          spellcheck={false}
+          maxlength={CONTACT_EMAIL_MAX_LENGTH}
           placeholder="you@company.com"
           autocomplete="email"
           required
@@ -114,6 +174,8 @@ export const Web3Form = (props: Web3FormProps = {}) => {
         <textarea
           id={`${fieldId}-message`}
           name="message"
+          minlength={CONTACT_MESSAGE_MIN_LENGTH}
+          maxlength={CONTACT_MESSAGE_MAX_LENGTH}
           placeholder="Project, role, or idea…"
           required
           rows="5"
@@ -133,7 +195,7 @@ export const Web3Form = (props: Web3FormProps = {}) => {
         <button
           type="submit"
           disabled={!accessKey() || isSubmitting()}
-          class="group inline-flex min-h-11 cursor-pointer items-center justify-center gap-2.5 border border-black bg-transparent px-7 text-base font-medium uppercase tracking-[0.08em] text-black transition-colors duration-200 hover:bg-black hover:text-white disabled:cursor-wait disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-4 dark:border-white dark:text-white dark:hover:bg-white dark:hover:text-black"
+          class="group inline-flex min-h-11 cursor-pointer items-center justify-center gap-2.5 border border-black bg-transparent px-7 text-base font-medium uppercase tracking-[0.08em] text-black transition-colors duration-200 hover:bg-black hover:text-white disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-4 dark:border-white dark:text-white dark:hover:bg-white dark:hover:text-black"
         >
           <span>{isSubmitting() ? "Sending…" : "Send"}</span>
           <ActionIcon

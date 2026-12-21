@@ -360,18 +360,21 @@ export default function About() {
                 </p>
                 <div class="mt-1 flex flex-col gap-3 text-base leading-relaxed text-black/80 dark:text-white/80">
                   <p>
-                    Based in New Jersey, I use design and technology to solve
-                    hard problems creatively across brand creative, engaging web
-                    experiences, video and motion, and memorable social content.
-                    I take projects from early concept through SolidJS,
-                    TypeScript, Cloudflare, and live production.
+                    I use design and technology to solve hard problems
+                    creatively across brand creative, engaging web experiences,
+                    video and motion, and memorable social content. Moving
+                    fluently between design and code lets me carry an idea from
+                    early concept to finished work without losing the feel that
+                    made it worth building.
                   </p>
                   <p>
                     Outside of client work, I like tinkering with AI systems and
-                    software, from spatial workspaces and audio visualizers to
-                    local LLM prototypes. Open to full-time Creative
-                    Technologist, Art Director, or Interactive Design roles
-                    across NYC, NJ, and Remote.
+                    software, from spatial workspaces to audio experiments. Away
+                    from the screen, I’m usually out hiking, writing electric
+                    guitar songs I immediately forget, or attempting to
+                    skateboard. Open to full-time Creative Technologist, Art
+                    Director, or Interactive Design roles across NYC, NJ, and
+                    Remote.
                   </p>
                 </div>
               </div>
