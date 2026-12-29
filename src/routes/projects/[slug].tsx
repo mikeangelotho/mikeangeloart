@@ -19,6 +19,7 @@ import { getProjectVideos } from "~/utils/media";
 import { observeScrollReveals } from "~/utils/scroll-reveal";
 import PageNotFound from "~/components/PageNotFound";
 import { siteContent } from "~/content/site-content";
+import { trackEvent } from "~/foundation/metrics";
 import type { PortfolioKeypoint } from "~/types";
 
 export default function ProjectPage() {
@@ -228,6 +229,13 @@ export default function ProjectPage() {
                         rel="noopener noreferrer"
                         class="hero-enter inline-flex min-h-11 items-center bg-black px-5 py-2.5 text-sm font-semibold text-white transition-opacity hover:opacity-85 focus-visible:outline-2 focus-visible:outline-offset-4 dark:bg-white dark:text-black"
                         style={{ "--enter-delay": "140ms" }}
+                        onClick={() =>
+                          trackEvent("case_study_live_click", {
+                            project_slug: project()?.slug,
+                            project_title: project()?.title,
+                            cta_location: "case_study_detail",
+                          })
+                        }
                       >
                         <span>{liveUrl().label}</span>
                       </a>
@@ -332,6 +340,7 @@ export default function ProjectPage() {
               </section>
               <section class="px-6">
                 <KeypointSection
+                  projectSlug={project()?.slug}
                   projectKeypoints={project()?.projectKeypoints}
                   onOpenMedia={openGalleryByMedia}
                 />
@@ -364,6 +373,7 @@ export default function ProjectPage() {
 }
 
 function KeypointSection(props: {
+  projectSlug?: string;
   projectKeypoints?: PortfolioKeypoint[];
   onOpenMedia: (url: string, alt: string, type: "image" | "video") => void;
 }) {
@@ -560,7 +570,14 @@ function KeypointSection(props: {
                           <button
                             type="button"
                             class="mt-2 inline-flex min-h-11 cursor-pointer items-center px-3 py-2 text-sm font-normal underline underline-offset-4 text-black dark:text-white"
-                            onClick={() => open()}
+                            onClick={() => {
+                              trackEvent("video_play_manual", {
+                                video_title: mediaObj.caption ?? mediaObj.altText,
+                                project_slug: props.projectSlug,
+                                interaction: "lightbox_open",
+                              });
+                              open();
+                            }}
                           >
                             Open video in full view
                           </button>

@@ -1,4 +1,5 @@
 import { createEffect, createMemo, createSignal, For, Show } from "solid-js";
+import { trackEvent } from "~/foundation/metrics";
 import type { Media } from "~/types";
 import { getVideoPoster } from "~/utils/media";
 import { observeScrollReveals } from "~/utils/scroll-reveal";
@@ -25,6 +26,10 @@ export default function VideoLib(props: VideoLibProps) {
   const setVideo = (item: Media) => {
     setUserSelected(true);
     setSelectedUrl(item.url);
+    trackEvent("video_play_manual", {
+      video_title: item.title || item.altText || "Project video",
+      interaction: "library_select",
+    });
   };
   const [isGridView, setIsGridView] = createSignal(true);
   const [sectionEl, setSectionEl] = createSignal<HTMLElement>();

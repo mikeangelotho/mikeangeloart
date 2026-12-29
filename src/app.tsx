@@ -1,5 +1,5 @@
 import { useLocation } from "@solidjs/router";
-import { Errored, Loading, Show, onSettled } from "solid-js";
+import { createEffect, Errored, Loading, Show, onSettled } from "solid-js";
 import { Title } from "@solidjs/meta";
 import type { JSX } from "@solidjs/web";
 import "./app.css";
@@ -9,9 +9,18 @@ import Footer from "./layout/Footer";
 import LenisProvider from "./components/LenisProvider";
 import PageError from "./components/PageError";
 import { attachEqLinkLight } from "./utils/eq-link-light";
+import { createSpaPageTracker } from "./foundation/metrics";
 
 function AppShell(props: { children?: JSX.Element }) {
   const location = useLocation();
+  const trackPage = createSpaPageTracker(200);
+
+  createEffect(
+    () => location.pathname,
+    (pathname) => {
+      trackPage(pathname);
+    },
+  );
 
   return (
     <LenisProvider>

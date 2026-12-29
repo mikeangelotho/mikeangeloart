@@ -1,6 +1,7 @@
 import { createSignal, createUniqueId, For, onSettled, Show } from "solid-js";
 import { Tag } from "~/layout/Cards";
 import ActionIcon from "~/components/ActionIcon";
+import { trackEvent } from "~/foundation/metrics";
 
 type Group = "discipline" | "client";
 
@@ -194,7 +195,16 @@ export default function ProjectFilters(props: {
                     <input
                       type="checkbox"
                       checked={group.selected().includes(value)}
-                      onChange={() => group.change(toggle(group.selected(), value))}
+                      onChange={() => {
+                        const selected = group.selected();
+                        if (!selected.includes(value)) {
+                          trackEvent("portfolio_filter", {
+                            filter_group: group.key,
+                            filter_value: value,
+                          });
+                        }
+                        group.change(toggle(selected, value));
+                      }}
                       class="h-3.5 w-3.5 shrink-0 accent-black dark:accent-white"
                     />
                     <span>{value}</span>

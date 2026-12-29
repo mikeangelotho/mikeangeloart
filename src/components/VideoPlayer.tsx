@@ -1,4 +1,5 @@
 import { createMemo, createSignal, lazy, Loading, onSettled, Show, Switch, Match } from "solid-js";
+import { trackEvent } from "~/foundation/metrics";
 import type { Media } from "~/types";
 import { getMediaKind, getVideoPoster, getVimeoEmbedUrl } from "~/utils/media";
 
@@ -123,6 +124,10 @@ function NativeVideoPlayer(props: {
     if (!props.loop) {
       videoEl.muted = false;
     }
+    trackEvent("video_play_manual", {
+      video_title: props.title,
+      interaction: "manual_play",
+    });
     videoEl.play().catch(() => {
       videoEl.muted = true;
       videoEl.play().catch(() => {});
@@ -195,7 +200,13 @@ export default function VideoPlayer(props: {
         fallback={
           <button
             type="button"
-            onClick={() => setReady(true)}
+            onClick={() => {
+              trackEvent("video_play_manual", {
+                video_title: title(),
+                interaction: "manual_play",
+              });
+              setReady(true);
+            }}
             aria-label={`Load ${title()}`}
             class="relative flex aspect-video w-full cursor-pointer items-center justify-center bg-black text-white focus-visible:outline-2 focus-visible:outline-offset-4"
           >

@@ -1,6 +1,7 @@
 import { createSignal, createUniqueId, onSettled } from "solid-js";
 import ActionIcon from "~/components/ActionIcon";
 import { siteContent } from "~/content/site-content";
+import { trackFormError, trackLead } from "~/foundation/metrics";
 import {
   CONTACT_COOLDOWN_MS,
   CONTACT_EMAIL_MAX_LENGTH,
@@ -46,7 +47,10 @@ export const Web3Form = (props: Web3FormProps = {}) => {
     const key = accessKey();
     if (!key || isSubmitting()) return;
     const form = event.currentTarget;
-    if (!form.reportValidity()) return;
+    if (!form.reportValidity()) {
+      trackFormError("portfolio_contact", "validation");
+      return;
+    }
 
     const rawForm = new FormData(form);
     const validation = validateContactSubmission({
@@ -62,6 +66,7 @@ export const Web3Form = (props: Web3FormProps = {}) => {
         form.reset();
         return;
       }
+      trackFormError("portfolio_contact", "validation");
       setHasError(true);
       setResult(validation.error);
       return;
@@ -109,10 +114,12 @@ export const Web3Form = (props: Web3FormProps = {}) => {
       }
       if (disposed) return;
       lastSubmittedAt = Date.now();
+      trackLead("portfolio_contact");
       setResult("Thanks, your message has been sent.");
       form.reset();
     } catch {
       if (disposed) return;
+      trackFormError("portfolio_contact", "network_or_api");
       setHasError(true);
       setResult(
         `Your message could not be sent. Please try again, or email ${siteContent.email}.`,
