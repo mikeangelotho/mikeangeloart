@@ -10,19 +10,6 @@ const THEME_INIT_SCRIPT = `(function () {
   if (meta) meta.setAttribute('content', dark ? '#000000' : '#fafafa');
 })();`;
 
-const GTAG_INIT_SCRIPT = `window.dataLayer = window.dataLayer || [];
-function gtag(){dataLayer.push(arguments);}
-gtag('js', new Date());
-gtag('config', 'G-WH1W29P097');`;
-
-const GTM_INIT_SCRIPT = `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-NXLD3RCS');`;
-
-const GTM_NOSCRIPT_HTML = `<iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NXLD3RCS" height="0" width="0" style="display:none;visibility:hidden"></iframe>`;
-
 export default function Document(props: { children?: JSX.Element }) {
   return (
     <html lang="en" class="dark">
@@ -66,19 +53,10 @@ export default function Document(props: { children?: JSX.Element }) {
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
         <NoHydration>
           <script innerHTML={THEME_INIT_SCRIPT} />
-          <script
-            async
-            src="https://www.googletagmanager.com/gtag/js?id=G-WH1W29P097"
-          />
-          <script innerHTML={GTAG_INIT_SCRIPT} />
-          <script innerHTML={GTM_INIT_SCRIPT} />
         </NoHydration>
         <HydrationScript />
       </head>
       <body>
-        <NoHydration>
-          <noscript innerHTML={GTM_NOSCRIPT_HTML} />
-        </NoHydration>
         <div id="app">{props.children}</div>
       </body>
     </html>

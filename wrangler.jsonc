@@ -13,6 +13,7 @@
 	"assets": {
 		"binding": "ASSETS"
 	},
+	"workers_dev": false,
 	"observability": {
 		"enabled": true
 	},
