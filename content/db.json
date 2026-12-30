@@ -3677,7 +3677,7 @@
           "title": "Studio overview",
           "caption": "Dark-mode studio overview tracking recent billing momentum, active client balances, invoices, and project activity.",
           "src": "/projects/edgar-dashboard/overview.webp",
-          "alt": "Edgar Dashboard obsidian dark studio overview showing billing KPI rings, 10-day velocity chart, unbilled client progress bars, and invoices ledger using fictional demo clients",
+          "alt": "Edgar Dashboard dark studio overview showing a segmented billing bar for unbilled, billed, and paid balances alongside a 10-day velocity chart, unbilled client share bars, invoices, and recent time using fictional demo clients",
           "width": 1440,
           "height": 900
         },

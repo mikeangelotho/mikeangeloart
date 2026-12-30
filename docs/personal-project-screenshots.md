@@ -101,13 +101,13 @@ Source: [GenJam](https://github.com/mikeangelotho/genjam).
 
 ## Edgar Dashboard
 
-Four desktop captures (`1440 × 900`, Obsidian Smoked-Glass dark mode) taken from the isolated synthetic-client Showcase Mode (`bun run dev:showcase`) using purely fictional clients (Meridian Prep Lab, Vespera Audio, Kestrel Ceramics, Solstice Movement) are stored in `public/projects/edgar-dashboard/` as WebP exports:
+Four desktop captures (`1440 × 900`, tactile dark mode) taken from the isolated synthetic-client Showcase Mode (`bun run dev:showcase`) using purely fictional clients (Meridian Prep Lab, Vespera Audio, Kestrel Ceramics, Solstice Movement) are stored in `public/projects/edgar-dashboard/` as WebP exports:
 
 | Slot | Capture | Purpose |
 | --- | --- | --- |
-| 1. Studio overview | `overview.webp`, 1440 × 900 | Show the Obsidian smoked-glass financial KPI deck, 10-day billing velocity bars, unbilled client share, invoices ledger, and live pulse. |
-| 2. Direct-R2 publishing | `publishing.webp`, 1440 × 900 | Show the split-pane schema-validated CMS with `Verified R3` release badge, live/draft status indicators, and private draft controls. |
-| 3. Site analytics & Web Vitals | `analytics.webp`, 1440 × 900 | Show first-party 30-day telemetry, P75 Core Web Vitals meters (LCP, INP, CLS), organic daily traffic curve, and top pages/referrers. |
+| 1. Studio overview | `overview.webp`, 1440 × 900 | Show the canvas-first segmented billing bar with recessed metallic chips, 10-day billing velocity bars, unbilled client share, invoices ledger, and recent time. |
+| 2. Direct-R2 publishing | `publishing.webp`, 1440 × 900 | Show the split-pane schema-validated CMS with `Verified R3` release badge, live/changes/draft segmented status bar, and private draft controls. |
+| 3. Site analytics & Web Vitals | `analytics.webp`, 1440 × 900 | Show first-party 30-day Cloudflare RUM telemetry, P75 Core Web Vitals meters (LCP, INP, CLS), organic daily traffic curve, and top pages/referrers. |
 | 4. Security, PQC posture & audit trail | `security-settings.webp`, 1440 × 900 | Show studio billing defaults beside the PP-26-4956 post-quantum security posture panel (Hybrid PQ TLS, HMAC-SHA-512 key-ring, algorithm-agile JWKS) and live audit trail. |
 
 ## Presentation
